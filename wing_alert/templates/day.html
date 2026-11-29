@@ -342,11 +342,19 @@
   }).catch(function () {});
 })();
 
-/* Log links only while this page's day is today in Irish time (FR-21.1, FR-21.2). */
+/* Log links only while this page's day is today in Irish time (FR-21.1, FR-21.2). The Best
+   spot button follows this phone: going out, out since…, or after dark just a report (FR-22.7). */
 (function () {
-  var today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" });
+  var today = Beach.irishDay(), sunset = "{{ day.sun.set if day.sun else '' }}";
   if (today !== "{{ day.date }}") return;
   document.querySelectorAll("[data-today-only]").forEach(function (link) { link.hidden = false; });
+  var best = document.querySelector(".log-best"), names = {{ spot_names | tojson }}, open = null;
+  if (!best) return;
+  try { open = JSON.parse(localStorage.getItem("wing-log-open")); } catch (e) {}
+  if (open && Beach.isOut(open, sunset)) {
+    best.textContent = "You're out at " + (open.place || names[open.spot] || open.spot) + " since " + Beach.clock(open.start) + " · I'm done";
+    best.href = "{{ root }}log/";
+  } else if (Beach.isDark(today, sunset)) best.textContent = "Log a session";
 })();
 
 /* Today only: show the live reports, replacing built lines that changed (Back in, a rating),

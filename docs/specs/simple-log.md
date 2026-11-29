@@ -1,8 +1,8 @@
 # A simpler log page
 
-Status: **agreed** (29 Nov 2026), to build.
+Status: **agreed** (29 Nov 2026). Built.
 
-Part of the [wing-alert spec](wing-alert.md): slice 22. Requirement IDs (`FR-22.x`) are unique across all spec files. It changes the log page from slices 14 and 19, and today's log button from slice 21 ([log-links.md](log-links.md)) ([session-log.md](session-log.md), [check-ins.md](check-ins.md)); each FR it changes there has a one-line note pointing back.
+Part of the [wing-alert spec](wing-alert.md): slice 22. Requirement IDs (`FR-22.x`) are unique across all spec files. It changes the log page from slices 14 and 19 ([session-log.md](session-log.md), [check-ins.md](check-ins.md)) and today's log button from slice 21 ([log-links.md](log-links.md)); each FR it changes there has a one-line note pointing back.
 
 David tried slice 19 on his phone on 29 Nov 2026. The form had too many fields (times, wing, readings, meter, wind check), and he wouldn't bother filling them in himself. Going out after dark also started sessions that ended at once, so the page never showed Back in and let him go out again and again. This slice cuts the page down to **stars and a note**: everything else goes in the note, and slice 20 (Groq) can read it out later.
 

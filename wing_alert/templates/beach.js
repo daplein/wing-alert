@@ -25,6 +25,11 @@
     if (sunset) limit = Math.min(limit, at(toUtc(irishDay(at(r.start)), sunset)).getTime() + AFTER_SUNSET_HOURS * HOUR);
     return (now || new Date()).getTime() < limit;
   }
+  /* From an hour after sunset the log takes no Going out (FR-22.1). */
+  function isDark(day, sunset, now) {
+    if (!sunset) return false;
+    return (now || new Date()).getTime() >= at(toUtc(day, sunset)).getTime() + AFTER_SUNSET_HOURS * HOUR;
+  }
   function onWater(sessions, sunset, names, now) {
     var out = sessions.filter(function (r) { return isOut(r, sunset, now); });
     return out.length ? "On the water: " + out.map(function (r) {
@@ -65,5 +70,5 @@
     return item;
   }
 
-  window.Beach = { ZONE: ZONE, at: at, clock: clock, irishDay: irishDay, toUtc: toUtc, isOut: isOut, onWater: onWater, how: how, line: line };
+  window.Beach = { ZONE: ZONE, at: at, clock: clock, irishDay: irishDay, toUtc: toUtc, isOut: isOut, isDark: isDark, onWater: onWater, how: how, line: line };
 })();

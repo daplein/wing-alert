@@ -267,14 +267,10 @@ form.log .big { font: inherit; font-size: 1.1rem; font-weight: 700; padding: 14p
 form.log .going small { color: var(--muted); font-size: 0.8rem; }
 form.log h2.or { font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 6px 0 0; }
 form.log .on-water { margin: 0; }
-/* Wind at the beach (FR-19.6, FR-19.7). */
-form.log fieldset.readings { display: grid; gap: 8px; justify-items: start; }
-form.log .rows { display: grid; gap: 6px; width: 100%; }
-form.log .reading { display: grid; grid-template-columns: 5.6em 3.6em auto 3.6em 4.6em auto; gap: 4px; align-items: center; font-size: 0.85rem; }
-form.log .reading input, form.log .reading select { padding: 6px 4px; min-width: 0; }
-form.log .meter { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
-form.log .meter[hidden] { display: none; }
-form.log .meter input:disabled { opacity: .5; }
+/* After dark, no Going out (FR-22.1); the note grows as you dictate (FR-22.6). */
+form.log .closed { margin: 0; color: var(--muted); }
+form.log textarea[name="note"] { min-height: 8.5em; resize: vertical; overflow: hidden; }
+form.log .status:empty, section.mine .status:empty { display: none; }
 form.log .link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; }
 form.log .status.good { color: #1f7a3a; }
 form.log .status.bad { color: #b3261e; }
@@ -286,6 +282,10 @@ form.log .status.bad { color: #b3261e; }
 /* This phone's reports on the log page (FR-21.4). */
 section.mine { max-width: 560px; margin-bottom: 24px; }
 section.mine ul { padding-left: 18px; display: grid; gap: 6px; }
+section.mine .sure[hidden] { display: none; }
+section.mine .link { font: inherit; background: none; border: 0; padding: 0 4px; color: var(--accent); cursor: pointer; }
+section.mine .status { margin: 2px 0 0; font-size: 0.85rem; }
+section.mine .status.bad { color: #b3261e; }
 section.mine .delete, section.approve .delete { font: inherit; background: none; border: 0; padding: 0 4px; color: #b3261e; cursor: pointer; }
 @media (prefers-color-scheme: dark) { section.mine .delete, section.approve .delete { color: #ff8a80; } }
 
