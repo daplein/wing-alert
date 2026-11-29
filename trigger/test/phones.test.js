@@ -41,9 +41,8 @@ test("fr_18_5 GET /phones lists phones with when they first wrote and their repo
   const response = await answerPhones(request("/phones"), e, NOW);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
-  assert.deepEqual(await response.json(), {
-    phones: [{ id, name: "niall", status: "waiting", first: "2026-11-28T09:00Z", reports: [{ day: "2026-11-28", id: "r1", who: "niall", spot: "brittas", rating: 3 }] }],
-  });
+  const answer = await response.json();
+  assert.deepEqual(answer.phones, [{ id, name: "niall", status: "waiting", first: "2026-11-28T09:00Z", reports: [{ day: "2026-11-28", id: "r1", who: "niall", spot: "brittas", rating: 3 }] }]);
 });
 
 test("fr_18_5 POST /phones/<id> approves or blocks, and back", async () => {
@@ -89,4 +88,15 @@ test("fr_18_5 the Worker routes /phones", async () => {
   const { e } = await env();
   const response = await worker.fetch(request("/phones"), e);
   assert.equal(response.status, 200);
+});
+
+test("fr_21_5 GET /phones also lists every report KV has, with its phone's status", async () => {
+  const { e } = await env();
+  await e.OBS.put("sessions:2026-11-29", JSON.stringify([{ id: "old", who: "dave", rating: 2 }]));
+  const { reports } = await (await answerPhones(request("/phones"), e, NOW)).json();
+  assert.deepEqual(reports.map((r) => [r.day, r.id, r.status, r.phone]), [
+    ["2026-11-29", "old", "approved", undefined],
+    ["2026-11-28", "r1", "waiting", undefined],
+    ["2026-11-28", "r2", "waiting", undefined],
+  ]);
 });

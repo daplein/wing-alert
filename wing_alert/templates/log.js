@@ -165,9 +165,49 @@
     save(KEYS.who, r.who);
     save(KEYS.spot, r.spot);
     var sent = load(KEYS.sent, []).filter(function (s) { return s.id !== id; });
-    sent.push({ id: id, spot: r.spot, day: r.day });
+    sent.push({ id: id, spot: r.spot, place: r.place, day: r.day, start: r.start, rating: r.rating });
     save(KEYS.sent, sent);
     showNickname();
+    showMine();
+  }
+
+  /* The reports this phone sent in the last 7 days, newest first, each with Delete (FR-21.4). */
+  function showMine() {
+    var section = document.querySelector("section.mine"), list = section.querySelector("ul");
+    var sent = load(KEYS.sent, []).filter(function (s) { return s.day >= irishDay(DAYS_BACK); }).reverse();  /* last sent first on ties */
+    sent.sort(function (a, b) { return (b.day + (b.start || "")).localeCompare(a.day + (a.start || "")); });
+    list.replaceChildren.apply(list, sent.map(mineItem));
+    section.hidden = !sent.length;
+  }
+  function mineItem(s) {
+    var item = document.createElement("li"), button = document.createElement("button");
+    var spot = s.place || (f.spot.querySelector('option[value="' + s.spot + '"]') || {}).textContent || s.spot;
+    var how = s.rating == null ? "" : s.rating ? " · " + "★★★★★".slice(0, s.rating) : " · looked, didn't go out";
+    item.textContent = dayLabel(s.day) + " · " + spot + how + " ";
+    button.type = "button";
+    button.className = "link delete";
+    button.textContent = "Delete";
+    button.addEventListener("click", function () { remove(s, button); });
+    item.appendChild(button);
+    return item;
+  }
+  function remove(s, button) {
+    if (!confirm("Delete this report?")) return;
+    button.disabled = true;
+    botToken()
+      .then(function (token) {
+        return fetch(url + "/" + encodeURIComponent(s.id) + "?day=" + s.day, { method: "DELETE",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: phoneKey(), turnstile: token }) });
+      })
+      .then(function (response) { return response.json().then(function (body) { return { ok: response.ok || response.status === 404, body: body }; }); })
+      .then(function (answer) {
+        if (!answer.ok) throw new Error(answer.body.error || "The server said no");
+        save(KEYS.sent, load(KEYS.sent, []).filter(function (old) { return old.id !== s.id; }));
+        status("Deleted.", "good");
+        showMine();
+        showEarlier();
+      })
+      .catch(function (error) { button.disabled = false; status("Not deleted: " + error.message, "bad"); });
   }
 
   form.querySelectorAll(".rating button").forEach(function (button) {
@@ -185,4 +225,5 @@
   showNickname();
   prefill();
   showEarlier();
+  showMine();
 })();

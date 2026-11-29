@@ -150,3 +150,44 @@ def test_fr_18_5_approve_page_exists_but_isnt_linked(tmp_path):
     assert '"arklow": "Arklow South Beach"' in approve
     for page in out.rglob("*.html"):
         assert "approve/" not in page.read_text() or page.parent.name == "approve"
+
+
+def test_fr_21_1_best_spot_card_links_to_the_log_for_its_window(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    button = re.search(
+        r'<a class="log-best" data-today-only hidden href="([^"]+)">([^<]+)</a>', page
+    )
+    assert button, "no log button on the Best spot card"
+    assert button[1] == "../log/?spot=arklow&amp;day=2026-11-06&amp;from=12&amp;to=15"
+    assert button[2] == "Log a session"
+
+
+def test_fr_21_1_no_log_button_when_nothing_is_rideable(tmp_path):
+    run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [5, 5]))], SETTINGS)
+    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], tmp_path / "site")
+    assert "log-best" not in (tmp_path / "site/days/2026-11-06.html").read_text()
+
+
+def test_fr_21_2_log_button_beside_each_spot_name_keeps_the_guide_link(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert '<a href="../spots.html#arklow">Arklow South Beach</a> <a class="log-spot"' in page
+    assert 'href="../log/?spot=arklow&amp;day=2026-11-06" title="Log a session at Arklow' in page
+
+
+def test_fr_21_1_fr_21_2_log_links_show_on_todays_page_only(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert 'if (today !== "2026-11-06") return;' in page
+    assert 'querySelectorAll("[data-today-only]")' in page
+
+
+def test_fr_21_6_todays_page_drops_deleted_reports(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert "answer.deleted || []" in page
+
+
+def test_fr_21_4_fr_21_5_log_and_approve_pages_can_delete(tmp_path):
+    out = build(tmp_path)
+    assert "Sent from this phone" in (out / "log/index.html").read_text()
+    assert 'method: "DELETE"' in (out / "log.js").read_text()
+    assert "Recent reports" in (out / "log/approve/index.html").read_text()
+    assert "Also delete it from data/sessions/ in git." in (out / "approve.js").read_text()

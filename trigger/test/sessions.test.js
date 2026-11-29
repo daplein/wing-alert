@@ -280,7 +280,7 @@ test("fr_18_7 reports from before slice 18 have no phone and stay public", async
 });
 
 test("fr_14_9 GET of an empty day and a bad day", async () => {
-  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], waiting: 0 });
+  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], deleted: [], waiting: 0 });
   assert.equal((await answerSessions(get("yesterday"), env(), NOW)).status, 400);
 });
 

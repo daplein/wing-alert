@@ -50,7 +50,8 @@ function spotOk({ spot, place }) {
   return spot === "other" && typeof place === "string" && place.trim().length >= 1 && place.trim().length <= PLACE_MAX;
 }
 
-function dayOk(day, today) {
+// Today or up to 7 days back: the days a report can be sent, changed or deleted.
+export function dayOk(day, today) {
   if (typeof day !== "string" || !DAY.test(day)) return false;
   const back = (Date.parse(today) - Date.parse(day)) / 86400e3;
   return back >= 0 && back <= DAYS_BACK;

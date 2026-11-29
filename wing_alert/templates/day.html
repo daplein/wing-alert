@@ -28,6 +28,8 @@
   {{ day.best.start[11:] }}–{{ day.best.end[11:] }} ·
   {{ day.best.wind_min }}{% if day.best.wind_max != day.best.wind_min %}–{{ day.best.wind_max }}{% endif %} kn {{ day.best.direction }}, gusts {{ day.best.gust_max }}
   {% if day.best.shore_break %}<div class="warn level{{ day.best.shore_break }}">{{ day.best.shore_break | warning }} Shore break{% if day.best.shore_break == 2 %}: dangerous{% else %}: watch out{% endif %} · {{ day.best.shore_break_reason }}</div>{% endif %}
+  {# Today only, shown by the script below (FR-21.1). #}
+  <a class="log-best" data-today-only hidden href="{{ root }}log/?spot={{ day.best.spot }}&amp;day={{ day.date }}&amp;from={{ day.best.start[11:13] | int }}&amp;to={{ day.best.end[11:13] | int }}">Log a session</a>
 </div>
 {% else %}
 <div class="best none">Nothing rideable</div>
@@ -81,7 +83,7 @@
   {% endif %}
   {% for row in day.rows %}
     <tr class="spot-row hourly" data-spot="{{ row.id }}">
-      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
+      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a> <a class="log-spot" data-today-only hidden href="{{ root }}log/?spot={{ row.id }}&amp;day={{ day.date }}" title="Log a session at {{ row.name }}" aria-label="Log a session at {{ row.name }}">✎</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
       {% for cell in row.cells %}
         {% set logged = row.logged[loop.index0] %}
         {% if cell %}
@@ -337,7 +339,15 @@
   }).catch(function () {});
 })();
 
-/* Today only: add reports sent since the last build, and mark their hours (FR-14.12, FR-14.13). */
+/* Log links only while this page's day is today in Irish time (FR-21.1, FR-21.2). */
+(function () {
+  var today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" });
+  if (today !== "{{ day.date }}") return;
+  document.querySelectorAll("[data-today-only]").forEach(function (link) { link.hidden = false; });
+})();
+
+/* Today only: add reports sent since the last build, mark their hours, and drop deleted
+   ones (FR-14.12, FR-14.13, FR-21.6). */
 (function () {
   var zone = "Europe/Dublin", section = document.querySelector("section.sessions");
   var today = new Date().toLocaleDateString("en-CA", { timeZone: zone });
@@ -376,10 +386,14 @@
   /* Ask past the browser's cache: a report sent a minute ago must show (FR-14.12). */
   fetch("{{ sessions_url }}?day=" + today, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (answer) {
     if (!answer) return;
+    (answer.deleted || []).forEach(function (id) {
+      var gone = list.querySelector('[data-id="' + CSS.escape(id) + '"]');
+      if (gone) gone.remove();
+    });
     answer.sessions.filter(function (r) { return !list.querySelector('[data-id="' + r.id + '"]'); })
       .sort(function (a, b) { return (b.start || b.sent).localeCompare(a.start || a.sent); })
       .forEach(function (r) { list.insertBefore(line(r), list.firstChild); mark(r); });
-    if (list.children.length) section.hidden = false;
+    section.hidden = !list.children.length;
   }).catch(function () {});
 })();
 </script>

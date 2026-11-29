@@ -38,25 +38,30 @@ export async function answerPhones(request, env, now = new Date()) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (!(await isAdmin(request, env))) return reply({ error: "Wrong or missing admin token" }, 401, headers);
   const id = new URL(request.url).pathname.split("/")[2];
-  if (request.method === "GET" && !id) return reply({ phones: await listPhones(env.OBS, now) }, 200, headers);
+  if (request.method === "GET" && !id) return reply(await listAll(env.OBS, now), 200, headers);
   if (request.method === "POST" && id) return setStatus(request, env.OBS, id, headers);
   return reply({ error: "Use GET /phones or POST /phones/<id>" }, 405, headers);
 }
 
 // Hashing both sides first makes the comparison take the same time whatever the guess.
-async function isAdmin(request, env) {
+export async function isAdmin(request, env) {
   const given = (request.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
   if (!env.ADMIN_TOKEN || !given) return false;
   return (await sha256(given)) === (await sha256(env.ADMIN_TOKEN));
 }
 
-async function listPhones(kv, now) {
+// Every phone with its reports, and every report KV still has with its phone's status,
+// newest day first, for deleting (FR-21.5).
+async function listAll(kv, now) {
   const [phones, reports] = await Promise.all([loadPhones(kv), recentReports(kv, irishDay(now))]);
-  return Object.entries(phones).map(([id, phone]) => ({
-    id,
-    ...phone,
-    reports: reports.filter((report) => report.phone === id).map(({ phone: _, ...report }) => report),
-  }));
+  const bare = (report) => {
+    const { phone: _, ...rest } = report;
+    return rest;
+  };
+  return {
+    phones: Object.entries(phones).map(([id, phone]) => ({ id, ...phone, reports: reports.filter((r) => r.phone === id).map(bare) })),
+    reports: reports.map((r) => ({ ...bare(r), status: r.phone ? statusOf(phones, r.phone) : "approved" })),
+  };
 }
 
 async function setStatus(request, kv, id, headers) {
