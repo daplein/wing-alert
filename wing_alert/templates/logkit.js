@@ -4,8 +4,7 @@
   "use strict";
   var script = document.currentScript, url = script.dataset.url, siteKey = script.dataset.turnstile;
   var KEYS = { who: "wing-log-nickname", spot: "wing-log-spot", sent: "wing-log-sent", phone: "wing-log-phone-key",
-    open: "wing-log-open", meter: "wing-log-meter" };
-  var bot = { widget: null, pending: null };
+    open: "wing-log-open" };
 
   function load(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
@@ -23,32 +22,24 @@
     return key;
   }
 
-  /* A fresh Turnstile token for each write, invisible unless Cloudflare wants a tick (FR-18.6). */
-  function botToken() {
+  /* A fresh Turnstile token for each write, from a widget in `box` next to the button that
+     was tapped, so a tick box (if Cloudflare wants one) shows where you're looking (FR-18.6). */
+  function botToken(box) {
     return new Promise(function (resolve, reject) {
       if (!window.turnstile) return reject(new Error("the bot check hasn't loaded yet, try again in a moment"));
-      bot.pending = { resolve: resolve, reject: reject };
-      var box = document.querySelector(".bot-check");
-      if (bot.widget === null) {
-        bot.widget = turnstile.render(box, { sitekey: siteKey, execution: "execute", appearance: "interaction-only",
-          callback: function (token) { settle(null, token); },
-          "error-callback": function () { settle(new Error("the bot check failed, reload the page")); } });
-      } else turnstile.reset(bot.widget);
-      turnstile.execute(box);
+      var widget = turnstile.render(box, { sitekey: siteKey, execution: "execute", appearance: "interaction-only",
+        callback: function (token) { turnstile.remove(widget); resolve(token); },
+        "error-callback": function () { turnstile.remove(widget); reject(new Error("the bot check failed, reload the page")); } });
+      turnstile.execute(widget);
     });
-  }
-  function settle(error, token) {
-    var pending = bot.pending;
-    bot.pending = null;
-    if (pending) error ? pending.reject(error) : pending.resolve(token);
   }
 
   /* POST /sessions for a new report, PUT or DELETE /sessions/<id>?day= for one this phone
      sent (FR-19.2, FR-21.4). A report that's already gone counts as deleted. */
-  function write(method, report) {
+  function write(method, report, box) {
     var address = method === "POST" ? url : url + "/" + encodeURIComponent(report.id) + "?day=" + report.day;
     var body = Object.assign({}, report, { key: phoneKey() });
-    return botToken().then(function (token) {
+    return botToken(box).then(function (token) {
       body.turnstile = token;
       return fetch(address, { method: method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     }).then(function (response) {

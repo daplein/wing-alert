@@ -163,7 +163,6 @@ class SiteBuilder:
             sessions_url=self._sessions_url,
             turnstile_site_key=self._turnstile_site_key,
             sunsets=self._sunsets,
-            compass=COMPASS,
         )
         self._write(out / "log" / "index.html", html)
         self._write_approve_page(out)

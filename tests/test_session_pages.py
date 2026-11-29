@@ -237,7 +237,7 @@ def test_fr_21_1_best_spot_card_links_to_the_log_for_its_window(tmp_path):
 def test_fr_21_1_no_log_button_when_nothing_is_rideable(tmp_path):
     run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [5, 5]))], SETTINGS)
     SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], tmp_path / "site")
-    assert "log-best" not in (tmp_path / "site/days/2026-11-06.html").read_text()
+    assert 'class="log-best"' not in (tmp_path / "site/days/2026-11-06.html").read_text()
 
 
 def test_fr_21_2_log_button_beside_each_spot_name_keeps_the_guide_link(tmp_path):
@@ -265,19 +265,51 @@ def test_fr_21_4_fr_21_5_log_and_approve_pages_can_delete(tmp_path):
     assert "Also delete it from data/sessions/ in git." in (out / "approve.js").read_text()
 
 
-def test_fr_19_1_fr_19_4_log_page_has_going_out_with_the_warning(tmp_path):
+def test_fr_19_4_fr_22_3_log_page_has_going_out_and_im_done(tmp_path):
     log = (build(tmp_path) / "log/index.html").read_text()
     assert '<button type="button" class="big go-out">Going out</button>' in log
     assert "This doesn't watch over you: tell someone ashore when you'll be back." in log
-    assert '<button type="button" class="big back-in">Back in</button>' in log
-    assert log.index("Going out") < log.index("Or send a report")
+    assert '<button type="button" class="big done">I\'m done</button>' in log
+    assert log.index("Going out") < log.index("Forgot to tap Going out? Send a report")
 
 
-def test_fr_19_5_fr_19_6_log_page_takes_wind_checks_and_readings(tmp_path):
+def test_fr_22_1_log_page_says_when_its_closed_after_dark(tmp_path):
     log = (build(tmp_path) / "log/index.html").read_text()
-    assert "Wind check only" in log and "Wind at the beach" in log
-    assert "<option>N</option><option>NNE</option>" in log and "<option>NNW</option>" in log
-    assert "Measured with" in log and ">Estimate</button>" in log
+    assert "The log closes an hour after sunset: send a report below instead." in log
+    assert "Beach.isDark(today(), sunsets[today()])" in (tmp_path / "site/log.js").read_text()
+
+
+def test_fr_22_5_only_stars_and_a_note(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    assert 'class="star"' in log and "Looked, didn't go out" in log
+    for gone in (
+        'name="from"',
+        'name="to"',
+        'name="wing"',
+        "Wind check only",
+        "<legend>Wind at the beach",
+        "Measured with",
+    ):
+        assert gone not in log, gone
+
+
+def test_fr_22_6_note_prompts_what_to_say_one_per_line(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    prompt = re.search(r'<textarea name="note"[^>]*placeholder="([^"]*)"', log)[1]
+    assert prompt.split("&#10;") == [
+        "Wing and board:",
+        "Wind at the beach (meter or a guess):",
+        "Water: chop, waves, shore break:",
+        "Gusts or shifts:",
+        "Who it suits:",
+    ]
+
+
+def test_fr_22_7_todays_button_follows_whether_youre_out(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert 'localStorage.getItem("wing-log-open")' in page
+    assert '"You\'re out at " +' in page and '" · I\'m done"' in page
+    assert 'best.textContent = "Log a session"' in page
 
 
 def test_fr_19_3_log_page_knows_todays_sunset(tmp_path):
