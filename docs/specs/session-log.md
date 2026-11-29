@@ -1,5 +1,7 @@
 # Session log spec
 
+Status: **done** as a spec, not built yet. Don't add to this file: new ideas or changes go in a **new spec file** (as [check-ins.md](check-ins.md) did for slices 18–19), and only a one-line note goes here on each FR they change.
+
 Part of the [wing-alert spec](wing-alert.md), split out so it can change without touching the main file. Same rules: requirement IDs (`FR-14.x`, `FR-15.x`) are unique across both files, and "Setup David does once" stays in the main spec.
 
 ## Slice 14: Session log
