@@ -9,6 +9,17 @@ export async function writeReports(kv, day, reports) {
   await kv.put(dayKey(day), JSON.stringify(reports), { expirationTtl: KEEP_DAYS * 24 * 3600 });
 }
 
+// Ids of deleted reports, kept as long as the reports were, so the daily job drops them
+// from git too (FR-21.6).
+export async function readDeleted(kv, day) {
+  return (await kv.get(`deleted:${day}`, "json")) ?? [];
+}
+
+export async function markDeleted(kv, day, id) {
+  const deleted = await readDeleted(kv, day);
+  await kv.put(`deleted:${day}`, JSON.stringify([...deleted.filter((old) => old !== id), id]), { expirationTtl: KEEP_DAYS * 24 * 3600 });
+}
+
 // Every report KV still has, newest day first, each with its day.
 export async function recentReports(kv, today) {
   const days = daysBack(today, KEEP_DAYS);

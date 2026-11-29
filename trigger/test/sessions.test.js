@@ -65,7 +65,7 @@ const get = (day) => new Request(`https://worker.test/sessions?day=${day}`);
 
 test("fr_14_4 a report needs only the spot, day and rating", () => {
   const { report: stored } = checkReport(fields(), "2026-11-29");
-  assert.deepEqual(stored, { who: "dave", spot: "buckroney", start: null, end: null, rating: 0, wing: null, note: "" });
+  assert.deepEqual(stored, { who: "dave", spot: "buckroney", start: null, end: null, rating: 0, wind_check: false, readings: [], meter: null, wing: null, note: "" });
 });
 
 test("fr_14_4 other spots keep their place name", () => {
@@ -82,8 +82,17 @@ const bad = [
   ["fr_14_7 other with a long place", { spot: "other", place: "x".repeat(41) }, "spot"],
   ["fr_14_7 day in the future", { day: "2026-11-30" }, "Day"],
   ["fr_14_7 day more than 7 days back", { day: "2026-11-21" }, "Day"],
-  ["fr_14_7 rating 6", { rating: 6 }, "Rating"],
-  ["fr_14_7 rating missing", { rating: undefined }, "Rating"],
+  ["fr_14_7 rating 6", { rating: 6 }, "How was it"],
+  ["fr_19_5 no rating, no wind check and no start", { rating: undefined }, "How was it"],
+  ["fr_19_5 a wind check without readings", { rating: null, wind_check: true }, "How was it"],
+  ["fr_19_5 a wind check with a rating", { rating: 3, wind_check: true, readings: [{ time: "2026-11-29T10:00Z", wind: 5 }], meter: "Kestrel" }, "How was it"],
+  ["fr_19_6 eleven readings", { readings: Array(11).fill({ time: "2026-11-29T10:00Z", wind: 5 }), meter: "x" }, "Readings"],
+  ["fr_19_6 wind over 80", { readings: [{ time: "2026-11-29T10:00Z", wind: 81 }], meter: "x" }, "Readings"],
+  ["fr_19_6 gust below the wind", { readings: [{ time: "2026-11-29T10:00Z", wind: 10, gust: 8 }], meter: "x" }, "Readings"],
+  ["fr_19_6 a direction off the compass", { readings: [{ time: "2026-11-29T10:00Z", wind: 10, direction: "SWW" }], meter: "x" }, "Readings"],
+  ["fr_19_6 a reading in Irish time", { readings: [{ time: "2026-11-29T10:00", wind: 10 }], meter: "x" }, "Readings"],
+  ["fr_19_7 readings without a meter", { readings: [{ time: "2026-11-29T10:00Z", wind: 10 }] }, "measured"],
+  ["fr_19_7 a meter name over 40 characters", { readings: [{ time: "2026-11-29T10:00Z", wind: 10 }], meter: "x".repeat(41) }, "measured"],
   ["fr_14_7 wing too big", { wing: 16 }, "Wing"],
   ["fr_14_7 times out of order", { start: "2026-11-29T11:00Z", end: "2026-11-29T10:00Z" }, "Times"],
   ["fr_14_7 local times", { start: "2026-11-29T10:00" }, "Times"],
@@ -94,6 +103,28 @@ for (const [name, change, reason] of bad) {
     assert.match(checkReport(report(change), "2026-11-29").error, new RegExp(reason));
   });
 }
+
+test("fr_19_5 fr_19_6 fr_19_7 a wind check keeps its readings in time order", () => {
+  const readings = [{ time: "2026-11-29T10:40Z", wind: 3, gust: 7 }, { time: "2026-11-29T10:00Z", wind: 5, gust: 10, direction: "SW" }];
+  const { report: stored } = checkReport(report({ rating: null, wind_check: true, readings, meter: " Kestrel 2000 " }), "2026-11-29");
+  assert.equal(stored.rating, null);
+  assert.equal(stored.wind_check, true);
+  assert.equal(stored.meter, "Kestrel 2000");
+  assert.deepEqual(stored.readings, [
+    { time: "2026-11-29T10:00Z", wind: 5, gust: 10, direction: "SW" },
+    { time: "2026-11-29T10:40Z", wind: 3, gust: 7, direction: null },
+  ]);
+});
+
+test("fr_19_1 a session from Going out has a start and no end or rating yet", () => {
+  const { report: stored } = checkReport(report({ rating: null, start: "2026-11-29T10:00Z" }), "2026-11-29");
+  assert.deepEqual([stored.start, stored.end, stored.rating], ["2026-11-29T10:00Z", null, null]);
+});
+
+test("fr_19_7 any report can carry readings, an estimate too", () => {
+  const { report: stored } = checkReport(report({ rating: 2, readings: [{ time: "2026-11-29T10:00Z", wind: 12 }], meter: "estimate" }), "2026-11-29");
+  assert.equal(stored.meter, "estimate");
+});
 
 test("fr_18_2 names can be in any language, with spaces and apostrophes", () => {
   for (const who of ["Siobhán Ó Briain", "Niall O'Neill", "Zoë_2", "Łukasz-K"]) {
@@ -115,7 +146,7 @@ test("fr_14_8 stores the report under its day with the phone's hash, kept 14 day
   const { id, phone } = await response.json();
   assert.equal(phone, "approved");
   const stored = await e.OBS.get("sessions:2026-11-29", "json");
-  assert.deepEqual(stored, [{ id, who: "dave", spot: "buckroney", start: null, end: null, rating: 0, wing: null, note: "too light", sent: "2026-11-29T12:00Z", phone: await sha256(KEY) }]);
+  assert.deepEqual(stored, [{ id, who: "dave", spot: "buckroney", start: null, end: null, rating: 0, wind_check: false, readings: [], meter: null, wing: null, note: "too light", sent: "2026-11-29T12:00Z", phone: await sha256(KEY) }]);
   assert.equal(e.OBS.options.get("sessions:2026-11-29").expirationTtl, 14 * 24 * 3600);
 });
 
@@ -224,7 +255,7 @@ test("fr_18_6 Turnstile not answering counts as a failed check", async () => {
 test("fr_14_7 a bad report gets a 400 with the reason", async () => {
   const response = await send(report({ rating: 9 }), env());
   assert.equal(response.status, 400);
-  assert.match((await response.json()).error, /Rating/);
+  assert.match((await response.json()).error, /How was it/);
 });
 
 test("fr_14_7 other sites can't post", async () => {
@@ -259,13 +290,13 @@ test("fr_18_7 waiting phones get at most 20 of the day's writes", async () => {
   assert.equal((await send(report({ key: OTHER_KEY }), e)).status, 200);
 });
 
-test("fr_18_7 GET returns approved reports only, without the phone", async () => {
+test("fr_18_7 fr_19_3 GET returns approved reports only, without the phone, cached 1 minute", async () => {
   const e = await approved();
   await send(report(), e);
   await send(report({ key: OTHER_KEY, who: "stranger" }), e);
   const response = await answerSessions(get("2026-11-29"), e, NOW);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
-  assert.equal(response.headers.get("Cache-Control"), "public, max-age=300");
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=60");
   const answer = await response.json();
   assert.equal(answer.day, "2026-11-29");
   assert.deepEqual(answer.sessions.map((s) => s.who), ["dave"]);
@@ -280,7 +311,7 @@ test("fr_18_7 reports from before slice 18 have no phone and stay public", async
 });
 
 test("fr_14_9 GET of an empty day and a bad day", async () => {
-  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], waiting: 0 });
+  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], deleted: [], waiting: 0 });
   assert.equal((await answerSessions(get("yesterday"), env(), NOW)).status, 400);
 });
 

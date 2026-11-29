@@ -2,10 +2,11 @@
 import { checkReport } from "./check.js";
 import { allowedOrigin, readHeaders, reply, utcMinute, writeHeaders } from "./http.js";
 import { loadPhones, notePhone, phoneId, statusOf, waitingCount } from "./phones.js";
-import { irishDay, readReports, writeReports } from "./store.js";
+import { irishDay, readDeleted, readReports, writeReports } from "./store.js";
 import { passesBotCheck } from "./turnstile.js";
 
 const DAILY_CAP = 100;
+const LIVE_CACHE_SECONDS = 60; // who's on the water should be fresh (FR-19.3)
 const WAITING_CAP = 20;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -34,6 +35,15 @@ async function logReport(request, env, now, origin, fetchFn) {
 // The checks in order: who may write at all, the bot check, the phone, then the report
 // (FR-18.6). Returns { status, error } or what to store.
 async function vet(body, env, now, origin, fetchFn) {
+  const vetted = await vetPhone(body, env, origin, fetchFn);
+  if (vetted.error) return vetted;
+  const checked = checkReport(body, irishDay(now));
+  return checked.error ? { status: 400, error: checked.error } : { ...vetted, report: checked.report };
+}
+
+// What every write from a phone needs: the Pages site, logging open, the bot check, a
+// phone key, and a phone that isn't blocked (FR-18.3, FR-18.4, FR-18.6).
+export async function vetPhone(body, env, origin, fetchFn) {
   if (!origin) return { status: 403, error: "Not allowed from this site" };
   if (env.SESSIONS_OPEN === "false") return { status: 503, error: "Logging is closed for now" };
   if (!(await passesBotCheck(body?.turnstile, env.TURNSTILE_SECRET, fetchFn))) {
@@ -43,12 +53,11 @@ async function vet(body, env, now, origin, fetchFn) {
   if (!phone) return { status: 400, error: "No phone key: reload the page and try again" };
   const phones = await loadPhones(env.OBS);
   if (statusOf(phones, phone) === "blocked") return { status: 403, error: "This phone can't send reports" };
-  const checked = checkReport(body, irishDay(now));
-  return checked.error ? { status: 400, error: checked.error } : { phone, phones, report: checked.report };
+  return { phone, phones };
 }
 
 // At most DAILY_CAP writes a day, of which WAITING_CAP from waiting phones (FR-18.7).
-async function underCap(kv, now, status) {
+export async function underCap(kv, now, status) {
   const day = utcMinute(now).slice(0, 10);
   const counts = { all: `sessions-count:${day}`, waiting: `sessions-waiting:${day}` };
   const all = Number((await kv.get(counts.all)) ?? 0);
@@ -75,12 +84,13 @@ export async function store(kv, day, id, phone, report) {
 }
 
 // Approved phones' reports only, without the phone's id (FR-18.7); reports from before
-// slice 18 have no phone and stay public. `waiting` counts phones for the daily run (FR-18.5).
+// slice 18 have no phone and stay public. `waiting` counts phones for the daily run (FR-18.5),
+// and `deleted` lists ids the daily job must drop from git (FR-21.6).
 async function readDay(url, kv) {
   const day = url.searchParams.get("day") ?? "";
   if (!DAY.test(day)) return reply({ error: "Use /sessions?day=YYYY-MM-DD" }, 400, readHeaders());
-  const [reports, phones] = await Promise.all([readReports(kv, day), loadPhones(kv)]);
+  const [reports, phones, deleted] = await Promise.all([readReports(kv, day), loadPhones(kv), readDeleted(kv, day)]);
   const shown = reports.filter((report) => !report.phone || statusOf(phones, report.phone) === "approved");
   const sessions = shown.map(({ phone: _, ...report }) => report);
-  return reply({ day, sessions, waiting: waitingCount(phones) }, 200, readHeaders());
+  return reply({ day, sessions, deleted, waiting: waitingCount(phones) }, 200, readHeaders(LIVE_CACHE_SECONDS));
 }

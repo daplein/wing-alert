@@ -1,6 +1,6 @@
 # Log links and deleting
 
-Status: **agreed** (29 Nov 2026), to build.
+Status: **agreed** (29 Nov 2026). Built.
 
 Part of the [wing-alert spec](wing-alert.md): slice 21. Requirement IDs (`FR-21.x`) are unique across all spec files. It builds on the session log ([session-log.md](session-log.md), slice 14) and the open log ([check-ins.md](check-ins.md), slice 18), and comes before slice 19, so the order is 14, 18, 21, 19. Each FR here that changes an earlier FR says so, and that FR has a one-line note pointing back.
 

@@ -112,17 +112,13 @@ class DailyJob:
         for back in range(DAYS_FETCHED):
             day = now.date() - timedelta(days=back)
             try:
-                self._session_archive.merge(day, self._sessions.fetch(day))
+                answer = self._sessions.fetch(day)
             except SessionError as error:
                 print(error, file=sys.stderr)
                 return
-        self._note_waiting(now)
-
-    def _note_waiting(self, now: datetime) -> None:
-        try:
-            note_waiting(self._sessions.waiting_phones(now.date()), self._summary)
-        except SessionError as error:
-            print(error, file=sys.stderr)
+            self._session_archive.merge(day, answer.sessions, answer.deleted)
+            if back == 0:
+                note_waiting(answer.waiting, self._summary)
 
     def _station_tides(self, now: datetime) -> dict[str, StationTides]:
         """Each station once per run; a failing one is left out (FR-6.7)."""

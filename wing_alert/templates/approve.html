@@ -2,7 +2,7 @@
 {% block title %}Wing alert · Approve phones{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-{# Not linked from any page: David approves or blocks phones here (FR-18.5). #}
+{# Not linked from any page: David approves or blocks phones (FR-18.5) and deletes reports (FR-21.5) here. #}
 <section class="approve">
   <h1>Approve phones</h1>
   <form class="token" hidden>
@@ -15,6 +15,9 @@
     <h2>{{ title }} <span class="count" data-count="{{ status }}"></span></h2>
     <ul class="phones" data-status="{{ status }}"></ul>
     {% endfor %}
+    {# Every report KV still has, from any phone, for deleting (FR-21.5). #}
+    <h2>Recent reports <span class="count" data-count="reports"></span></h2>
+    <ul class="all-reports"></ul>
     <button type="button" class="link forget">Forget the token on this phone</button>
   </div>
   <p class="status" role="status"></p>

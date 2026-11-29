@@ -1,0 +1,5 @@
+{# One line per report from the beach (FR-19.9), on day pages and /reports/. beach.js
+   draws the same line in the browser. #}
+{% macro report_line(r) -%}
+<li data-id="{{ r.id }}" data-changed="{{ r.changed }}" data-spot="{{ r.spot }}" data-who="{{ r.who }}"><b>{{ r.spot }}</b>{% if r.times %} {{ r.times }}{% endif %} · <span class="how">{{ r.how }}</span>{% if r.wing %} · {{ r.wing }}{% endif %}{% if r.readings %} · {{ r.readings }}{% endif %} · <span class="who">{{ r.who }}</span>{% if r.note %}{% if r.short != r.note %}: <details><summary>{{ r.short }}</summary>{{ r.note }}</details>{% else %}: {{ r.note }}{% endif %}{% endif %}</li>
+{%- endmacro %}

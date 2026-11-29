@@ -1,6 +1,8 @@
 """Session reports from the Worker, kept in git one file per day (FR-14.9)."""
 
 import json
+from collections.abc import Collection
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -17,17 +19,27 @@ class SessionError(Exception):
     """The Worker could not be reached or answered something unexpected."""
 
 
+@dataclass(frozen=True)
+class DayAnswer:
+    """One day from the Worker: its approved reports, the ids deleted that day (FR-21.6)
+    and how many phones wait for David's OK (FR-18.5)."""
+
+    sessions: list[Report]
+    deleted: list[str] = field(default_factory=list)
+    waiting: int = 0
+
+
 class SessionClient:
     def __init__(self, http: httpx.Client, url: str = SESSIONS_URL) -> None:
         self._http = http
         self._url = url
 
-    def fetch(self, day: date) -> list[Report]:
-        return self._answer(day)["sessions"]
-
-    def waiting_phones(self, day: date) -> int:
-        """How many phones wait for David's OK (FR-18.5): a count, no names."""
-        return int(self._answer(day).get("waiting") or 0)
+    def fetch(self, day: date) -> DayAnswer:
+        answer = self._answer(day)
+        deleted = answer.get("deleted") or []
+        return DayAnswer(
+            answer["sessions"], [str(i) for i in deleted], int(answer.get("waiting") or 0)
+        )
 
     def _answer(self, day: date) -> dict[str, Any]:
         try:
@@ -45,14 +57,17 @@ class SessionArchive:
     def __init__(self, root: Path) -> None:
         self._root = root
 
-    def merge(self, day: date, reports: list[Report]) -> Path | None:
-        """Add the Worker's reports to what's kept, by id; KV forgets after 14 days, git
-        doesn't. A day with no reports at all gets no file."""
+    def merge(self, day: date, reports: list[Report], deleted: Collection[str] = ()) -> Path | None:
+        """Add the Worker's reports to what's kept, by id, and drop deleted ones; KV forgets
+        after 14 days, git doesn't (FR-21.6). A day with no reports gets no file."""
         path = self._root / f"{day.isoformat()}.json"
         kept = json.loads(path.read_text())["sessions"] if path.exists() else []
-        merged = merge_reports(kept, reports)
-        if not merged or merged == kept:
+        merged = [r for r in merge_reports(kept, reports) if r["id"] not in deleted]
+        if merged == kept:
             return None
+        if not merged:
+            path.unlink()
+            return path
         path.parent.mkdir(parents=True, exist_ok=True)
         record = {"day": day.isoformat(), "sessions": merged}
         path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")

@@ -3,7 +3,7 @@ import re
 from tests.helpers import ARKLOW, MORNING, SEAPOINT, SETTINGS, forecast, hours, window
 from wing_alert.archive import build_snapshot
 from wing_alert.message import format_alert
-from wing_alert.reports import covered_hours, report_lines, stars, times
+from wing_alert.reports import covered_hours, how, readings, report_days, report_lines, times
 from wing_alert.site import SiteBuilder, log_url, make_env
 
 NOON = MORNING.replace(hour=12)
@@ -54,13 +54,15 @@ def test_fr_14_12_a_line_per_report_newest_first():
         "id": "r1",
         "spot": "Arklow South Beach",
         "times": "12:30–14:00",
-        "rating": "★★★",
+        "how": "★★★",
         "wing": "4.5 m",
+        "readings": "",
         "who": "dave",
+        "changed": "2026-11-06T15:00Z",
         "note": None,
         "short": None,
     }
-    assert (lines[0]["times"], lines[0]["rating"], lines[0]["wing"]) == (
+    assert (lines[0]["times"], lines[0]["how"], lines[0]["wing"]) == (
         "15:00",
         "looked, didn't go out",
         "",
@@ -73,7 +75,76 @@ def test_fr_14_12_irish_summer_time_and_other_places():
     other = report_lines([report(spot="other", place="Kilcoole")], [ARKLOW])[0]
     assert other["spot"] == "Kilcoole"
     assert times(report(start=None, end=None)) == ""
-    assert stars(5) == "★★★★★"
+    assert how(report(rating=5)) == "★★★★★"
+
+
+def test_fr_19_5_how_it_was():
+    assert how(report(rating=0)) == "looked, didn't go out"
+    assert how(report(rating=None, wind_check=True)) == "wind check"
+    assert how(report(rating=None, end=None)) == "no check-out"
+    assert how(report(rating=None)) == "not rated yet"
+
+
+def test_fr_19_9_readings_in_irish_time_with_the_meter():
+    readings_29_nov = [
+        {"time": "2026-11-29T10:00Z", "wind": 5, "gust": 10, "direction": "SW"},
+        {"time": "2026-11-29T10:40Z", "wind": 3, "gust": 7, "direction": None},
+    ]
+    assert readings(report(readings=readings_29_nov, meter="Kestrel 2000")) == (
+        "10:00 5/10 kn SW, 10:40 3/7 kn (Kestrel 2000)"
+    )
+    summer = [{"time": "2026-07-04T08:30Z", "wind": 14.5, "gust": None, "direction": "SSW"}]
+    assert readings(report(readings=summer, meter="estimate")) == "09:30 14.5 kn SSW (estimate)"
+    assert readings(report()) == ""
+
+
+def test_fr_19_9_from_the_beach_lines_on_the_day_page(tmp_path):
+    check = report(
+        "w1",
+        rating=None,
+        wind_check=True,
+        start="2026-11-06T09:30Z",
+        end=None,
+        wing=None,
+        note="",
+        readings=[{"time": "2026-11-06T09:30Z", "wind": 14, "gust": 19, "direction": "SSW"}],
+        meter="estimate",
+        who="niall",
+    )
+    page = (build(tmp_path, {"2026-11-06": [check]}) / "days/2026-11-06.html").read_text()
+    assert "<h2>From the beach</h2>" in page
+    assert (
+        '<b>Arklow South Beach</b> 09:30 · <span class="how">wind check</span> · '
+        '09:30 14/19 kn SSW (estimate) · <span class="who">niall</span></li>'
+    ) in page
+
+
+def test_fr_19_3_todays_page_says_whos_on_the_water(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert '<p class="on-water" hidden></p>' in page
+    assert "Beach.onWater(answer.sessions, sunset, names)" in page
+    assert 'src="../beach.js"' in page
+
+
+def test_fr_19_10_all_reports_page_newest_first_grouped_by_day(tmp_path):
+    sessions = {
+        "2026-11-05": [report("old", who="niall")],
+        "2026-11-06": [report("new"), report("other", spot="other", place="Kilcoole")],
+    }
+    out = build(tmp_path, sessions)
+    page = (out / "reports/index.html").read_text()
+    assert page.index('data-id="new"') < page.index('data-id="old"')
+    assert '<a href="../days/2026-11-06.html">Friday 6 November</a>' in page
+    assert "<h2>Thursday 5 November</h2>" in page  # no day page for it
+    assert "<option>Arklow South Beach</option><option>Kilcoole</option>" in page
+    assert "<option>dave</option><option>niall</option>" in page
+    for html in out.rglob("*.html"):
+        assert re.search(r'href="(\.\./)*reports/">Reports</a>', html.read_text()), html
+
+
+def test_fr_19_10_report_days_skips_empty_days():
+    days = report_days({"2026-11-06": [], "2026-11-05": [report()]}, [ARKLOW], set())
+    assert [(d["day"], d["link"]) for d in days] == [("2026-11-05", None)]
 
 
 def test_fr_14_12_long_notes_fold_after_their_first_words():
@@ -118,6 +189,7 @@ def test_fr_18_1_log_page_is_linked_from_every_page(tmp_path):
     log = (out / "log/index.html").read_text()
     assert 'name="robots"' not in log
     assert 'data-url="http://w/s"' in log and (out / "log.js").exists()
+    assert (out / "logkit.js").exists() and (out / "beach.js").exists()
     assert '<option value="arklow">Arklow South Beach</option>' in log
     assert '<option value="other">' in log
     for page in out.rglob("*.html"):
@@ -139,7 +211,7 @@ def test_fr_18_6_log_page_loads_turnstile_with_the_site_key(tmp_path):
     builder.build([run], tmp_path / "site")
     log = (tmp_path / "site/log/index.html").read_text()
     assert "challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" in log
-    assert 'data-turnstile="0xKEY"' in log
+    assert 'logkit.js" data-url="http://w/s" data-turnstile="0xKEY"' in log
 
 
 def test_fr_18_5_approve_page_exists_but_isnt_linked(tmp_path):
@@ -150,3 +222,65 @@ def test_fr_18_5_approve_page_exists_but_isnt_linked(tmp_path):
     assert '"arklow": "Arklow South Beach"' in approve
     for page in out.rglob("*.html"):
         assert "approve/" not in page.read_text() or page.parent.name == "approve"
+
+
+def test_fr_21_1_best_spot_card_links_to_the_log_for_its_window(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    button = re.search(
+        r'<a class="log-best" data-today-only hidden href="([^"]+)">([^<]+)</a>', page
+    )
+    assert button, "no log button on the Best spot card"
+    assert button[1] == "../log/?spot=arklow&amp;day=2026-11-06&amp;from=12&amp;to=15"
+    assert button[2] == "I'm going out at Arklow South Beach · Log a session"
+
+
+def test_fr_21_1_no_log_button_when_nothing_is_rideable(tmp_path):
+    run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [5, 5]))], SETTINGS)
+    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], tmp_path / "site")
+    assert "log-best" not in (tmp_path / "site/days/2026-11-06.html").read_text()
+
+
+def test_fr_21_2_log_button_beside_each_spot_name_keeps_the_guide_link(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert '<a href="../spots.html#arklow">Arklow South Beach</a> <a class="log-spot"' in page
+    assert 'href="../log/?spot=arklow&amp;day=2026-11-06" title="Log a session at Arklow' in page
+
+
+def test_fr_21_1_fr_21_2_log_links_show_on_todays_page_only(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert 'if (today !== "2026-11-06") return;' in page
+    assert 'querySelectorAll("[data-today-only]")' in page
+
+
+def test_fr_21_6_todays_page_drops_deleted_reports(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert "answer.deleted || []" in page
+
+
+def test_fr_21_4_fr_21_5_log_and_approve_pages_can_delete(tmp_path):
+    out = build(tmp_path)
+    assert "Sent from this phone" in (out / "log/index.html").read_text()
+    assert 'LogKit.write("DELETE"' in (out / "log.js").read_text()
+    assert "Recent reports" in (out / "log/approve/index.html").read_text()
+    assert "Also delete it from data/sessions/ in git." in (out / "approve.js").read_text()
+
+
+def test_fr_19_1_fr_19_4_log_page_has_going_out_with_the_warning(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    assert '<button type="button" class="big go-out">Going out</button>' in log
+    assert "This doesn't watch over you: tell someone ashore when you'll be back." in log
+    assert '<button type="button" class="big back-in">Back in</button>' in log
+    assert log.index("Going out") < log.index("Or send a report")
+
+
+def test_fr_19_5_fr_19_6_log_page_takes_wind_checks_and_readings(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    assert "Wind check only" in log and "Wind at the beach" in log
+    assert "<option>N</option><option>NNE</option>" in log and "<option>NNW</option>" in log
+    assert "Measured with" in log and ">Estimate</button>" in log
+
+
+def test_fr_19_3_log_page_knows_todays_sunset(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    sunsets = re.search(r'<script type="application/json" id="sunsets">(.*?)</script>', log)
+    assert sunsets and sunsets[1].startswith("{")

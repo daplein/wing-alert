@@ -12,6 +12,7 @@ from tests.helpers import SETTINGS
 from wing_alert.main import DailyJob
 from wing_alert.sessions import (
     SESSIONS_URL,
+    DayAnswer,
     SessionArchive,
     SessionClient,
     SessionError,
@@ -35,7 +36,7 @@ def test_fr_14_9_client_asks_the_worker_for_one_day():
         json={"day": "2026-11-29", "sessions": [report("a")]}
     )
     with httpx.Client() as http:
-        assert SessionClient(http).fetch(DAY) == [report("a")]
+        assert SessionClient(http).fetch(DAY) == DayAnswer([report("a")])
     assert route.called
 
 
@@ -76,21 +77,18 @@ def test_fr_14_9_load_sessions_by_day(tmp_path):
 
 
 class FakeSessions:
-    def __init__(self, fail: bool = False, waiting: int = 0) -> None:
+    def __init__(self, fail: bool = False, waiting: int = 0, deleted: list[str] = ()) -> None:
         self.days: list[date] = []
         self._fail = fail
         self._waiting = waiting
+        self._deleted = list(deleted)
 
-    def waiting_phones(self, day: date) -> int:
-        if self._waiting < 0:
-            raise SessionError(f"No session reports for {day}: down")
-        return self._waiting
-
-    def fetch(self, day: date) -> list[dict]:
+    def fetch(self, day: date) -> DayAnswer:
         self.days.append(day)
         if self._fail:
             raise SessionError(f"No session reports for {day}: down")
-        return [report(f"r-{day}")] if day == DAY else []
+        reports = [report(f"r-{day}")] if day == DAY else []
+        return DayAnswer(reports, self._deleted, self._waiting)
 
 
 class NoForecasts:
@@ -128,17 +126,46 @@ def test_fr_14_9_daily_job_carries_on_without_the_worker(tmp_path, capsys):
 
 
 @respx.mock
-def test_fr_18_5_client_reads_the_waiting_count():
-    respx.get(SESSIONS_URL).respond(json={"day": "2026-11-29", "sessions": [], "waiting": 2})
+def test_fr_18_5_fr_21_6_client_reads_the_waiting_count_and_deleted_ids():
+    answer = {"day": "2026-11-29", "sessions": [], "deleted": ["x"], "waiting": 2}
+    respx.get(SESSIONS_URL).respond(json=answer)
     with httpx.Client() as http:
-        assert SessionClient(http).waiting_phones(DAY) == 2
+        assert SessionClient(http).fetch(DAY) == DayAnswer([], ["x"], 2)
 
 
 @respx.mock
-def test_fr_18_5_an_older_worker_without_the_count_means_none_waiting():
+def test_fr_18_5_an_older_worker_without_them_means_none():
     respx.get(SESSIONS_URL).respond(json={"day": "2026-11-29", "sessions": []})
     with httpx.Client() as http:
-        assert SessionClient(http).waiting_phones(DAY) == 0
+        assert SessionClient(http).fetch(DAY) == DayAnswer([], [], 0)
+
+
+def test_fr_21_6_archive_drops_deleted_reports(tmp_path):
+    archive = SessionArchive(tmp_path)
+    archive.merge(DAY, [report("a"), report("b", sent="2026-11-29T12:00Z")])
+    path = archive.merge(DAY, [], ["a"])
+    assert [r["id"] for r in json.loads(path.read_text())["sessions"]] == ["b"]
+    assert archive.merge(DAY, [], ["a"]) is None
+
+
+def test_fr_21_6_a_deleted_report_doesnt_come_back_from_the_worker(tmp_path):
+    archive = SessionArchive(tmp_path)
+    archive.merge(DAY, [report("b")])
+    archive.merge(DAY, [report("a"), report("b")], ["a"])
+    assert [r["id"] for r in load_sessions(tmp_path)["2026-11-29"]] == ["b"]
+
+
+def test_fr_21_6_the_file_goes_when_its_last_report_is_deleted(tmp_path):
+    archive = SessionArchive(tmp_path)
+    path = archive.merge(DAY, [report("a")])
+    assert archive.merge(DAY, [], ["a"]) == path
+    assert not path.exists()
+
+
+def test_fr_21_6_daily_job_drops_deleted_ids_from_git(tmp_path):
+    SessionArchive(tmp_path / "sessions").merge(DAY, [report("gone")])
+    _job(tmp_path, FakeSessions(deleted=["gone"])).run(datetime(2026, 11, 29, 17))
+    assert [r["id"] for r in load_sessions(tmp_path / "sessions")["2026-11-29"]] == ["r-2026-11-29"]
 
 
 def test_fr_18_5_run_summary_counts_waiting_phones(tmp_path, capsys):
@@ -155,9 +182,10 @@ def test_fr_18_5_nothing_said_when_no_phone_waits(tmp_path):
     assert note_waiting(1, None) == "1 phone waiting for approval"
 
 
-def test_fr_18_5_no_count_if_the_worker_fails(tmp_path, capsys):
-    _job(tmp_path, FakeSessions(waiting=-1)).run(datetime(2026, 11, 29, 17))
-    assert "down" in capsys.readouterr().err
+def test_fr_18_5_no_count_if_the_worker_fails(tmp_path):
+    summary = tmp_path / "summary.md"
+    _job(tmp_path, FakeSessions(fail=True, waiting=2), summary).run(datetime(2026, 11, 29, 17))
+    assert not summary.exists()
 
 
 def test_fr_14_7_worker_knows_every_spot_in_the_config():
@@ -171,3 +199,13 @@ def test_fr_14_8_hand_written_reports_have_the_stored_shape():
     for day, reports in load_sessions(ROOT / "data/sessions").items():
         for kept in reports:
             assert {"id", "who", "spot", "rating", "sent"} <= kept.keys(), day
+
+
+def test_fr_19_8_the_29_nov_readings_moved_from_the_note():
+    kept = load_sessions(ROOT / "data/sessions")["2026-11-29"][0]
+    assert [(r["time"], r["wind"], r["gust"]) for r in kept["readings"]] == [
+        ("2026-11-29T10:00Z", 5, 10),
+        ("2026-11-29T10:40Z", 3, 7),
+    ]
+    assert kept["meter"] == "Kestrel 2000"
+    assert "5 kt gusting 10" not in kept["note"]  # the buoy numbers stay in the note

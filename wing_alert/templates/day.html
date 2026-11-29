@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_beach.html" import report_line %}
 {% block title %}Wing alert · {{ day.date | day_label }}{% endblock %}
 {% block content %}
 <nav class="strip" aria-label="Days">
@@ -28,11 +29,14 @@
   {{ day.best.start[11:] }}–{{ day.best.end[11:] }} ·
   {{ day.best.wind_min }}{% if day.best.wind_max != day.best.wind_min %}–{{ day.best.wind_max }}{% endif %} kn {{ day.best.direction }}, gusts {{ day.best.gust_max }}
   {% if day.best.shore_break %}<div class="warn level{{ day.best.shore_break }}">{{ day.best.shore_break | warning }} Shore break{% if day.best.shore_break == 2 %}: dangerous{% else %}: watch out{% endif %} · {{ day.best.shore_break_reason }}</div>{% endif %}
+  {# Today only, shown by the script below (FR-21.1). #}
+  <a class="log-best" data-today-only hidden href="{{ root }}log/?spot={{ day.best.spot }}&amp;day={{ day.date }}&amp;from={{ day.best.start[11:13] | int }}&amp;to={{ day.best.end[11:13] | int }}">I'm going out at {{ day.best.spot_name }} · Log a session</a>
 </div>
 {% else %}
 <div class="best none">Nothing rideable</div>
 {% endif %}
 <p class="now" hidden></p>
+<p class="on-water" hidden></p>
 
 {% if maps.hours %}
 {# Stepping past the day's first or last map goes on to the day before or after (FR-9.7). #}
@@ -81,7 +85,7 @@
   {% endif %}
   {% for row in day.rows %}
     <tr class="spot-row hourly" data-spot="{{ row.id }}">
-      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
+      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a> <a class="log-spot" data-today-only hidden href="{{ root }}log/?spot={{ row.id }}&amp;day={{ day.date }}" title="Log a session at {{ row.name }}" aria-label="Log a session at {{ row.name }}">✎</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
       {% for cell in row.cells %}
         {% set logged = row.logged[loop.index0] %}
         {% if cell %}
@@ -133,16 +137,17 @@
 </div>
 <p class="legend"><span class="light">&lt;10</span> <span class="good">10–20</span> <span class="strong">20–30</span> <span class="wild">30+</span> kn · outlined = rideable hour · small number = gusts · 🌊 ≈ = waves (m) and their period{% if measured %} · measured = buoy readings, not at the spot{% endif %}{% if reports %} · <span class="logged-key">underlined</span> = someone was out{% endif %}</p>
 
-{# Crew reports for the day, newest first (FR-14.12). Today's page fills in new ones live. #}
+{# Reports for the day, newest first (FR-14.12, FR-19.9). Today's page fills in new ones live. #}
 <section class="sessions"{% if not reports %} hidden{% endif %}>
-  <h2>Sessions</h2>
+  <h2>From the beach</h2>
   <ul>
   {% for r in reports %}
-    <li data-id="{{ r.id }}"><b>{{ r.spot }}</b>{% if r.times %} {{ r.times }}{% endif %} · <span class="rating">{{ r.rating }}</span>{% if r.wing %} · {{ r.wing }}{% endif %} · <span class="who">{{ r.who }}</span>{% if r.note %}{% if r.short != r.note %}: <details><summary>{{ r.short }}</summary>{{ r.note }}</details>{% else %}: {{ r.note }}{% endif %}{% endif %}</li>
+    {{ report_line(r) }}
   {% endfor %}
   </ul>
 </section>
 
+<script src="{{ root }}beach.js"></script>
 <script>
 /* A different Back to the Future line on each visit (FR-11.7). */
 (function () {
@@ -337,50 +342,49 @@
   }).catch(function () {});
 })();
 
-/* Today only: add reports sent since the last build, and mark their hours (FR-14.12, FR-14.13). */
+/* Log links only while this page's day is today in Irish time (FR-21.1, FR-21.2). */
 (function () {
-  var zone = "Europe/Dublin", section = document.querySelector("section.sessions");
-  var today = new Date().toLocaleDateString("en-CA", { timeZone: zone });
+  var today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" });
+  if (today !== "{{ day.date }}") return;
+  document.querySelectorAll("[data-today-only]").forEach(function (link) { link.hidden = false; });
+})();
+
+/* Today only: show the live reports, replacing built lines that changed (Back in, a rating),
+   mark their hours, drop deleted ones, and say who's on the water (FR-14.12, FR-14.13,
+   FR-19.3, FR-21.6). */
+(function () {
+  var section = document.querySelector("section.sessions"), today = Beach.irishDay();
   if (!section || today !== "{{ day.date }}") return;
-  var names = {{ spot_names | tojson }}, list = section.querySelector("ul");
-  var table = document.querySelector("table.hours[data-first]");
-  function at(time) { return new Date(time.replace("Z", ":00Z")); }
-  function clock(time) { return at(time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }); }
-  function hourOf(time) { return Number(at(time).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: zone })); }
-  /* Same shape as the built lines; text only, never HTML from a report. */
-  function line(r) {
-    var item = document.createElement("li");
-    item.dataset.id = r.id;
-    function add(tag, text, cls) {
-      var node = tag ? document.createElement(tag) : document.createTextNode(text);
-      if (tag) { node.textContent = text; if (cls) node.className = cls; }
-      item.appendChild(node);
-    }
-    add("b", r.place || names[r.spot] || r.spot);
-    add(null, (r.start ? " " + clock(r.start) + (r.end ? "–" + clock(r.end) : "") : "") + " · ");
-    add("span", r.rating ? "★★★★★".slice(0, r.rating) : "looked, didn't go out", "rating");
-    add(null, (r.wing ? " · " + r.wing + " m" : "") + " · ");
-    add("span", r.who, "who");
-    if (r.note) add(null, ": " + r.note);
-    return item;
-  }
+  var names = {{ spot_names | tojson }}, list = section.querySelector("ul"), sunset = "{{ day.sun.set if day.sun else '' }}";
+  var table = document.querySelector("table.hours[data-first]"), onWater = document.querySelector("p.on-water");
+  function hourOf(time) { return Number(Beach.at(time).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: Beach.ZONE })); }
   function mark(r) {
     var row = table && table.querySelector('tr.spot-row[data-spot="' + r.spot + '"]');
     if (!row || !r.start || !r.end) return;
-    var first = Number(table.dataset.first), end = at(r.end), last = hourOf(r.end) + (end.getUTCMinutes() ? 1 : 0);
+    var first = Number(table.dataset.first), last = hourOf(r.end) + (Beach.at(r.end).getUTCMinutes() ? 1 : 0);
     for (var hour = hourOf(r.start); hour < last; hour++) {
       var cell = hour >= first ? row.cells[hour - first + 1] : null;  /* never the name cell */
       if (cell) cell.classList.add("logged");
     }
   }
+  function show(answer) {
+    (answer.deleted || []).forEach(function (id) {
+      var gone = list.querySelector('[data-id="' + CSS.escape(id) + '"]');
+      if (gone) gone.remove();
+    });
+    answer.sessions.slice().sort(function (a, b) { return (a.start || a.sent).localeCompare(b.start || b.sent); }).forEach(function (r) {
+      var built = list.querySelector('[data-id="' + CSS.escape(r.id) + '"]'), fresh = Beach.line(r, names, sunset);
+      var same = built && built.dataset.changed === fresh.dataset.changed && built.querySelector(".how").textContent === Beach.how(r, sunset);
+      if (built && !same) list.replaceChild(fresh, built); else if (!built) list.insertBefore(fresh, list.firstChild);
+      mark(r);
+    });
+    section.hidden = !list.children.length;
+    onWater.textContent = Beach.onWater(answer.sessions, sunset, names);
+    onWater.hidden = !onWater.textContent;
+  }
   /* Ask past the browser's cache: a report sent a minute ago must show (FR-14.12). */
-  fetch("{{ sessions_url }}?day=" + today, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (answer) {
-    if (!answer) return;
-    answer.sessions.filter(function (r) { return !list.querySelector('[data-id="' + r.id + '"]'); })
-      .sort(function (a, b) { return (b.start || b.sent).localeCompare(a.start || a.sent); })
-      .forEach(function (r) { list.insertBefore(line(r), list.firstChild); mark(r); });
-    if (list.children.length) section.hidden = false;
-  }).catch(function () {});
+  fetch("{{ sessions_url }}?day=" + today, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (answer) { if (answer) show(answer); }).catch(function () {});
 })();
 </script>
 {% endblock %}

@@ -2,7 +2,7 @@
    approves or blocks them. Everything from a report is shown as text, never HTML. */
 (function () {
   "use strict";
-  var TOKEN = "wing-admin-token", ZONE = "Europe/Dublin";
+  var TOKEN = "wing-admin-token", ZONE = "Europe/Dublin", DAYS_IN_GIT_REACH = 8;
   var worker = document.currentScript.dataset.worker;
   var names = JSON.parse(document.getElementById("spot-names").textContent);
   var page = document.querySelector("section.approve"), tokenForm = page.querySelector("form.token");
@@ -16,7 +16,10 @@
     options.headers = { Authorization: "Bearer " + token(), "Content-Type": "application/json" };
     return fetch(worker + path, options).then(function (response) {
       if (response.status === 401) { localStorage.removeItem(TOKEN); askToken("That token didn't work."); throw new Error("401"); }
-      return response.json();
+      return response.json().then(function (body) {
+        if (!response.ok) throw new Error(body.error || "the Worker answered " + response.status);
+        return body;
+      });
     });
   }
   function askToken(why) {
@@ -52,7 +55,29 @@
     return item;
   }
 
-  function show(phones) {
+  /* A report past the daily job's 8 days stays in git after this (FR-21.7). */
+  function reportItem(r) {
+    var item = element("li", reportText(r) + (r.status === "approved" ? "" : " (" + r.status + ")") + " ");
+    var button = item.appendChild(element("button", "Delete", "delete"));
+    button.type = "button";
+    button.addEventListener("click", function () { remove(r); });
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: ZONE });
+    if ((Date.parse(today) - Date.parse(r.day)) / 864e5 >= DAYS_IN_GIT_REACH) {
+      item.appendChild(element("small", "Also delete it from data/sessions/ in git.", "by-hand"));
+    }
+    return item;
+  }
+  function remove(r) {
+    if (!confirm("Delete this report by " + r.who + "?")) return;
+    status("Deleting…");
+    call("/sessions/" + encodeURIComponent(r.id) + "?day=" + r.day, { method: "DELETE" }).then(refresh)
+      .catch(function (error) { if (error.message !== "401") status("Not deleted: " + error.message); });
+  }
+
+  function show(phones, reports) {
+    var all = page.querySelector("ul.all-reports");
+    all.replaceChildren.apply(all, reports.map(reportItem));
+    page.querySelector('[data-count="reports"]').textContent = "(" + reports.length + ")";
     Object.keys(ACTIONS).forEach(function (state) {
       var list = page.querySelector('ul[data-status="' + state + '"]'), mine = phones.filter(function (p) { return p.status === state; });
       list.replaceChildren.apply(list, mine.map(phoneItem));
@@ -63,7 +88,7 @@
   }
   function refresh() {
     status("Loading…");
-    call("/phones").then(function (answer) { show(answer.phones); status(""); })
+    call("/phones").then(function (answer) { show(answer.phones, answer.reports || []); status(""); })
       .catch(function (error) { if (error.message !== "401") status("Couldn't load: " + error.message); });
   }
   function setStatus(phone, to) {
