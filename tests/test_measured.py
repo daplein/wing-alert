@@ -87,7 +87,7 @@ def site(tmp_path, observations, issued=MORNING):
 def test_fr_11_1_measured_rows_under_the_spots_never_outlined(tmp_path):
     readings = [reading("2026-11-06T12:30Z", 22, wave_height=0.8), reading("2026-11-06T13:00Z")]
     page = site(tmp_path, obs("2026-11-06", {"dublin_bay": readings}))
-    assert page.index('<tr class="spot-row hourly">') < page.index("Measured")
+    assert page.index('<tr class="spot-row hourly" data-spot=') < page.index("Measured")
     row = page[
         page.index('data-station="dublin_bay"') : page.index("</tr>", page.index("dublin_bay"))
     ]

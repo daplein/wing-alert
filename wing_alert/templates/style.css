@@ -214,3 +214,43 @@ table.week th { padding: 6px 12px 6px 0; vertical-align: top; }
 /* Going from page to page cross-fades instead of blanking, so stepping the large map into
    the next day looks like one move (FR-9.7). Browsers without view transitions just load. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Session reports (FR-14.12, FR-14.13). */
+:root { --logged: #5b3fd9; }
+@media (prefers-color-scheme: dark) { :root { --logged: #9b87ff; } }
+table.hours td.logged { box-shadow: inset 0 -3px 0 var(--logged); }
+.legend .logged-key { box-shadow: inset 0 -3px 0 var(--logged); border-radius: 0; }
+.sessions h2 { font-size: 1.05rem; margin: 18px 0 6px; }
+.sessions ul { list-style: none; padding: 0; margin: 0; }
+.sessions li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.sessions .rating { color: #c98a00; }
+.sessions .who { color: var(--muted); }
+.sessions details { display: inline; }
+.sessions summary { display: inline; cursor: pointer; list-style: none; }
+.sessions details[open] summary { display: none; }
+/* The log page (FR-14.1 to FR-14.6). */
+form.log { max-width: 560px; display: grid; gap: 12px; margin-bottom: 24px; }
+form.log h1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+form.log .you { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+form.log label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+form.log label small, form.log .public, form.log .again { font-weight: 400; color: var(--muted); font-size: 0.8rem; margin: 0; }
+form.log .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+form.log input, form.log select, form.log textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; }
+form.log [hidden] { display: none; }
+form.log label.wing { display: flex; align-items: center; gap: 8px; }
+form.log input[name="wing"] { width: 6em; }
+form.log fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+form.log legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+form.log .star { font-size: 1.8rem; line-height: 1; background: none; border: 0; padding: 2px; color: #c98a00; cursor: pointer; }
+form.log .nogo { font: inherit; font-size: 0.85rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer; }
+form.log .nogo.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+form.log .send { font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 10px; background: var(--accent); color: var(--bg); cursor: pointer; }
+form.log .send:disabled { opacity: .6; }
+form.log .link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; }
+form.log .status.good { color: #1f7a3a; }
+form.log .status.bad { color: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  form.log .status.good { color: #6fd38c; }
+  form.log .status.bad { color: #ff8a80; }
+}

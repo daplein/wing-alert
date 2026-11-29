@@ -18,6 +18,7 @@ from wing_alert.forecast import OpenMeteoClient
 from wing_alert.main import DailyJob, main
 from wing_alert.marine import MarineClient
 from wing_alert.observations import OBS_URL
+from wing_alert.sessions import SESSIONS_URL
 from wing_alert.state import AlertState
 from wing_alert.tides import TideClient
 from wing_alert.whatsapp import CallMeBotSender
@@ -94,6 +95,7 @@ def test_fr_1_6_main_sends_to_recipients_and_saves_state(tmp_path, monkeypatch, 
     respx.get(MarineClient.URL).respond(json=_sea_day())
     respx.get(url__startswith=TideClient.URL).respond(text=_tide_day())
     respx.get(OBS_URL).respond(json=_readings())
+    respx.get(SESSIONS_URL).respond(json={"sessions": []})
     whatsapp = respx.get(CallMeBotSender.URL).respond(text="ok")
     state = tmp_path / "state.json"
     assert (
@@ -115,6 +117,7 @@ def test_fr_1_6_main_without_recipients_prints_only(tmp_path, monkeypatch, capsy
     respx.get(MarineClient.URL).respond(json=_sea_day())
     respx.get(url__startswith=TideClient.URL).respond(text=_tide_day())
     respx.get(OBS_URL).respond(json=_readings())
+    respx.get(SESSIONS_URL).respond(json={"sessions": []})
     state = tmp_path / "state.json"
     assert (
         main(
@@ -133,6 +136,7 @@ def test_fr_1_8_main_fails_cleanly_when_forecast_is_down(tmp_path, monkeypatch, 
     respx.get(OpenMeteoClient.URL).respond(503)
     respx.get(url__startswith=TideClient.URL).respond(text=_tide_day())
     respx.get(OBS_URL).respond(json=_readings())
+    respx.get(SESSIONS_URL).respond(json={"sessions": []})
     assert (
         main(
             [
@@ -161,6 +165,7 @@ def test_fr_2_1_main_archives_and_links_unless_dry_run(tmp_path, monkeypatch, ca
     respx.get(MarineClient.URL).respond(json=_sea_day())
     respx.get(url__startswith=TideClient.URL).respond(text=_tide_day())
     respx.get(OBS_URL).respond(json=_readings())
+    respx.get(SESSIONS_URL).respond(json={"sessions": []})
     data = tmp_path / "data"
     args = ["--config", str(REPO_CONFIG), "--state", str(tmp_path / "s.json"), "--data", str(data)]
     assert main(args, now=MORNING) == 0
@@ -199,6 +204,7 @@ def test_fr_6_7_tide_outage_still_alerts(tmp_path, monkeypatch, capsys):
     respx.get(MarineClient.URL).respond(json=_sea_day())
     respx.get(url__startswith=TideClient.URL).respond(500)
     respx.get(OBS_URL).respond(json=_readings())
+    respx.get(SESSIONS_URL).respond(json={"sessions": []})
     args = ["--config", str(REPO_CONFIG), "--state", str(tmp_path / "s.json")]
     assert main([*args, "--data", str(tmp_path / "d")], now=MORNING) == 0
     captured = capsys.readouterr()

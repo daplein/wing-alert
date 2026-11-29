@@ -80,15 +80,16 @@
     </tr>
   {% endif %}
   {% for row in day.rows %}
-    <tr class="spot-row hourly">
+    <tr class="spot-row hourly" data-spot="{{ row.id }}">
       <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
       {% for cell in row.cells %}
+        {% set logged = row.logged[loop.index0] %}
         {% if cell %}
-        <td class="{{ cell.band }}{% if cell.good %} ok{% endif %}" title="{{ cell.wind | round | int }} kn, gusts {{ cell.gust | round | int }}, from {{ cell.direction | round | int }}°{{ sea_title(cell) }}">
+        <td class="{{ cell.band }}{% if cell.good %} ok{% endif %}{% if logged %} logged{% endif %}" title="{{ cell.wind | round | int }} kn, gusts {{ cell.gust | round | int }}, from {{ cell.direction | round | int }}°{{ sea_title(cell) }}">
           <span class="arrow" style="transform: rotate({{ cell.arrow | round | int }}deg)">↑</span>{{ cell.wind | round | int }}<small>{{ cell.gust | round | int }}</small>{{ sea(cell) }}
           {% if cell.tide %}<span class="tide-tag {{ cell.tide.kind }}" title="{{ cell.tide.kind | capitalize }} tide {{ cell.tide.time }}">{{ cell.tide.kind | capitalize }}</span>{% endif %}
         </td>
-        {% else %}<td></td>{% endif %}
+        {% else %}<td{% if logged %} class="logged"{% endif %}></td>{% endif %}
       {% endfor %}
     </tr>
   {% endfor %}
@@ -130,7 +131,17 @@
 </table>
 </div>
 </div>
-<p class="legend"><span class="light">&lt;10</span> <span class="good">10–20</span> <span class="strong">20–30</span> <span class="wild">30+</span> kn · outlined = rideable hour · small number = gusts · 🌊 ≈ = waves (m) and their period{% if measured %} · measured = buoy readings, not at the spot{% endif %}</p>
+<p class="legend"><span class="light">&lt;10</span> <span class="good">10–20</span> <span class="strong">20–30</span> <span class="wild">30+</span> kn · outlined = rideable hour · small number = gusts · 🌊 ≈ = waves (m) and their period{% if measured %} · measured = buoy readings, not at the spot{% endif %}{% if reports %} · <span class="logged-key">underlined</span> = someone was out{% endif %}</p>
+
+{# Crew reports for the day, newest first (FR-14.12). Today's page fills in new ones live. #}
+<section class="sessions"{% if not reports %} hidden{% endif %}>
+  <h2>Sessions</h2>
+  <ul>
+  {% for r in reports %}
+    <li data-id="{{ r.id }}"><b>{{ r.spot }}</b>{% if r.times %} {{ r.times }}{% endif %} · <span class="rating">{{ r.rating }}</span>{% if r.wing %} · {{ r.wing }}{% endif %} · <span class="who">{{ r.who }}</span>{% if r.note %}{% if r.short != r.note %}: <details><summary>{{ r.short }}</summary>{{ r.note }}</details>{% else %}: {{ r.note }}{% endif %}{% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
 
 <script>
 /* A different Back to the Future line on each visit (FR-11.7). */
@@ -323,6 +334,52 @@
       if (row) answer.stations[id].forEach(function (r) { fill(row, r); });
     });
     showNow(answer.stations, (answer.about || []).map(function (s) { return s.id; }));
+  }).catch(function () {});
+})();
+
+/* Today only: add reports sent since the last build, and mark their hours (FR-14.12, FR-14.13). */
+(function () {
+  var zone = "Europe/Dublin", section = document.querySelector("section.sessions");
+  var today = new Date().toLocaleDateString("en-CA", { timeZone: zone });
+  if (!section || today !== "{{ day.date }}") return;
+  var names = {{ spot_names | tojson }}, list = section.querySelector("ul");
+  var table = document.querySelector("table.hours[data-first]");
+  function at(time) { return new Date(time.replace("Z", ":00Z")); }
+  function clock(time) { return at(time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }); }
+  function hourOf(time) { return Number(at(time).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: zone })); }
+  /* Same shape as the built lines; text only, never HTML from a report. */
+  function line(r) {
+    var item = document.createElement("li");
+    item.dataset.id = r.id;
+    function add(tag, text, cls) {
+      var node = tag ? document.createElement(tag) : document.createTextNode(text);
+      if (tag) { node.textContent = text; if (cls) node.className = cls; }
+      item.appendChild(node);
+    }
+    add("b", r.place || names[r.spot] || r.spot);
+    add(null, (r.start ? " " + clock(r.start) + (r.end ? "–" + clock(r.end) : "") : "") + " · ");
+    add("span", r.rating ? "★★★★★".slice(0, r.rating) : "looked, didn't go out", "rating");
+    add(null, (r.wing ? " · " + r.wing + " m" : "") + " · ");
+    add("span", r.who, "who");
+    if (r.note) add(null, ": " + r.note);
+    return item;
+  }
+  function mark(r) {
+    var row = table && table.querySelector('tr.spot-row[data-spot="' + r.spot + '"]');
+    if (!row || !r.start || !r.end) return;
+    var first = Number(table.dataset.first), end = at(r.end), last = hourOf(r.end) + (end.getUTCMinutes() ? 1 : 0);
+    for (var hour = hourOf(r.start); hour < last; hour++) {
+      var cell = hour >= first ? row.cells[hour - first + 1] : null;  /* never the name cell */
+      if (cell) cell.classList.add("logged");
+    }
+  }
+  /* Ask past the browser's cache: a report sent a minute ago must show (FR-14.12). */
+  fetch("{{ sessions_url }}?day=" + today, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (answer) {
+    if (!answer) return;
+    answer.sessions.filter(function (r) { return !list.querySelector('[data-id="' + r.id + '"]'); })
+      .sort(function (a, b) { return (b.start || b.sent).localeCompare(a.start || a.sent); })
+      .forEach(function (r) { list.insertBefore(line(r), list.firstChild); mark(r); });
+    if (list.children.length) section.hidden = false;
   }).catch(function () {});
 })();
 </script>

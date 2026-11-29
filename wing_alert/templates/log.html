@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Wing alert · Log a session{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+{# Not linked from any page: only people sent the link find it (FR-14.2). #}
+<form class="log" novalidate>
+  <h1>Log a session <span class="you" hidden>you: <b></b> <button type="button" class="link change">change</button></span></h1>
+
+  <label class="nickname">Nickname
+    <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave" pattern="[A-Za-z0-9_-]{1,20}">
+    <small>1–20 letters, digits, - or _. Kept on this phone.</small>
+  </label>
+
+  <div class="pair">
+    <label>Spot
+      <select name="spot">
+        {% for spot in spots %}<option value="{{ spot.id }}">{{ spot.name }}</option>{% endfor %}
+        <option value="other">Other…</option>
+      </select>
+    </label>
+    <label>Day <select name="day"></select></label>
+  </div>
+  <label class="place" hidden>Place <input name="place" maxlength="40" placeholder="e.g. Kilcoole"></label>
+
+  <div class="pair">
+    <label>From <input type="time" name="from" step="300"></label>
+    <label>To <input type="time" name="to" step="300"></label>
+  </div>
+
+  <fieldset class="rating">
+    <legend>How was it?</legend>
+    {% for n in range(1, 6) %}<button type="button" class="star" data-rating="{{ n }}" aria-label="{{ n }} of 5">☆</button>{% endfor %}
+    <button type="button" class="nogo" data-rating="0">Looked, didn't go out</button>
+  </fieldset>
+
+  <label class="wing">Wing <input type="number" name="wing" min="1" max="15" step="0.5" inputmode="decimal"> m <small>(optional)</small></label>
+
+  <label class="note">Notes
+    <textarea name="note" maxlength="1000" rows="4" placeholder="Chop, shore break, gusts, who it suits… type or dictate"></textarea>
+  </label>
+
+  <p class="public">Everything here is public on the site, under your nickname.</p>
+  <p class="again" hidden></p>
+  <button type="submit" class="send">Send</button>
+  <p class="status" role="status"></p>
+</form>
+<script src="{{ root }}log.js" data-url="{{ sessions_url }}"></script>
+{% endblock %}

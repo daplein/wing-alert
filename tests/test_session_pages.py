@@ -1,0 +1,125 @@
+import re
+
+from tests.helpers import ARKLOW, MORNING, SEAPOINT, SETTINGS, forecast, hours, window
+from wing_alert.archive import build_snapshot
+from wing_alert.message import format_alert
+from wing_alert.reports import covered_hours, report_lines, stars, times
+from wing_alert.site import SiteBuilder, log_url, make_env
+
+NOON = MORNING.replace(hour=12)
+SITE = "https://daplein.github.io/wing-alert/"
+LONG_NOTE = "Full on chop, shore break medium, stable wind. " * 5
+
+
+def report(id="r1", rating=3, **extra) -> dict:
+    return {
+        "id": id,
+        "who": "dave",
+        "spot": "arklow",
+        "start": "2026-11-06T12:30Z",
+        "end": "2026-11-06T14:00Z",
+        "rating": rating,
+        "wing": 4.5,
+        "note": "full on chop",
+        "sent": "2026-11-06T15:00Z",
+        **extra,
+    }
+
+
+def build(tmp_path, sessions=None):
+    run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [18, 20, 18]))], SETTINGS)
+    out = tmp_path / "site"
+    builder = SiteBuilder(make_env(), [ARKLOW, SEAPOINT], tmp_path, sessions_url="http://w/s")
+    builder.build([run], out, sessions=sessions or {})
+    return out
+
+
+def test_fr_14_3_alert_ends_with_the_log_link_for_the_best_window():
+    best = window(ARKLOW, NOON, [20, 20])
+    link = log_url(SITE, best)
+    assert link == f"{SITE}log/?spot=arklow&day=2026-11-06&from=12&to=14"
+    text = format_alert([best], f"{SITE}days/2026-11-06.html", link)
+    assert text.endswith(f"\nWent out? Log it: {link}")
+
+
+def test_fr_14_3_no_log_link_without_a_site():
+    assert "Log it" not in format_alert([window(ARKLOW, NOON, [20, 20])])
+
+
+def test_fr_14_12_a_line_per_report_newest_first():
+    later = report("r2", rating=0, start="2026-11-06T15:00Z", end=None, wing=None, note="")
+    lines = report_lines([report(), later], [ARKLOW])
+    assert [line["id"] for line in lines] == ["r2", "r1"]
+    assert lines[1] | {"note": None, "short": None} == {
+        "id": "r1",
+        "spot": "Arklow South Beach",
+        "times": "12:30–14:00",
+        "rating": "★★★",
+        "wing": "4.5 m",
+        "who": "dave",
+        "note": None,
+        "short": None,
+    }
+    assert (lines[0]["times"], lines[0]["rating"], lines[0]["wing"]) == (
+        "15:00",
+        "looked, didn't go out",
+        "",
+    )
+
+
+def test_fr_14_12_irish_summer_time_and_other_places():
+    summer = report(start="2026-07-04T14:00Z", end="2026-07-04T15:30Z")
+    assert times(summer) == "15:00–16:30"
+    other = report_lines([report(spot="other", place="Kilcoole")], [ARKLOW])[0]
+    assert other["spot"] == "Kilcoole"
+    assert times(report(start=None, end=None)) == ""
+    assert stars(5) == "★★★★★"
+
+
+def test_fr_14_12_long_notes_fold_after_their_first_words():
+    line = report_lines([report(note=LONG_NOTE.strip())], [ARKLOW])[0]
+    assert line["short"].endswith("…") and len(line["short"]) <= 121
+    assert line["note"] == LONG_NOTE.strip()
+
+
+def test_fr_14_13_hours_a_report_covers_per_spot():
+    assert covered_hours([report()]) == {"arklow": {12, 13}}
+    assert covered_hours([report(end="2026-11-06T14:15Z")]) == {"arklow": {12, 13, 14}}
+    assert covered_hours([report(start=None)]) == {}
+
+
+def test_fr_14_12_day_page_lists_the_days_reports(tmp_path):
+    page = (build(tmp_path, {"2026-11-06": [report()]}) / "days/2026-11-06.html").read_text()
+    section = page[page.index('<section class="sessions"') :]
+    assert section.startswith('<section class="sessions">')
+    assert re.search(r"<b>Arklow South Beach</b> 12:30–14:00 · .*★★★.* · 4.5 m · .*dave", section)
+    assert "full on chop" in section
+    assert "http://w/s?day=" in page  # today's page fetches new reports live
+
+
+def test_fr_14_12_section_hidden_without_reports(tmp_path):
+    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
+    assert '<section class="sessions" hidden>' in page
+    assert "someone was out" not in page
+
+
+def test_fr_14_13_marker_under_the_hours_someone_was_out(tmp_path):
+    page = (build(tmp_path, {"2026-11-06": [report()]}) / "days/2026-11-06.html").read_text()
+    row = re.search(r'<tr class="spot-row hourly" data-spot="arklow">(.*?)</tr>', page, re.S)
+    cells = re.findall(r"<td[^>]*>", row.group(1))
+    logged = [i for i, cell in enumerate(cells) if "logged" in cell]
+    first = int(re.search(r'data-first="(\d+)"', page).group(1))
+    assert [first + i for i in logged] == [12, 13]
+    assert "someone was out" in page
+
+
+def test_fr_14_2_log_page_exists_but_isnt_linked(tmp_path):
+    out = build(tmp_path)
+    log = (out / "log/index.html").read_text()
+    assert 'name="robots" content="noindex"' in log
+    assert 'data-url="http://w/s"' in log and (out / "log.js").exists()
+    assert '<option value="arklow">Arklow South Beach</option>' in log
+    assert '<option value="other">' in log
+    for page in out.rglob("*.html"):
+        if page.parent.name != "log":
+            assert "/log/" not in page.read_text() and 'href="log/' not in page.read_text()
