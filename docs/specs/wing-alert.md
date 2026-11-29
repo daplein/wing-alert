@@ -7,6 +7,7 @@ New work gets its own spec file next to this one, with requirement IDs that carr
 - [session-log.md](session-log.md): slices 14–15, session log
 - [check-ins.md](check-ins.md): slices 18–19, open log with approved phones, check-ins and wind readings from the beach
 - [notes-groq.md](notes-groq.md): slice 20, reading the session notes with a free Groq model
+- [log-links.md](log-links.md): slice 21, links to the log from today's page, and deleting reports
 - [strip-where-when.md](strip-where-when.md): slice 17, where and when at a glance
 
 ## Goal
