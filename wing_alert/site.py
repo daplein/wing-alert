@@ -445,10 +445,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--guides", type=Path, default=Path("docs/spots"))
     parser.add_argument("--out", type=Path, default=Path("_site"))
     parser.add_argument("--sessions-url", default=SESSIONS_URL, help="the Worker's /sessions")
+    parser.add_argument("--turnstile-site-key", help="e.g. Cloudflare's test key for local runs")
     args = parser.parse_args(argv)
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
-    key = load_settings(args.config / "settings.yaml").turnstile_site_key
+    key = args.turnstile_site_key or load_settings(args.config / "settings.yaml").turnstile_site_key
     builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")

@@ -273,6 +273,13 @@ def test_fr_2_2_site_command_builds_from_the_archive(tmp_path, capsys):
     ]
     assert main([*args, "--out", str(out)]) == 0
     assert "Arklow" in (out / "spots.html").read_text()
+    assert 'data-turnstile="0x4' in (out / "log/index.html").read_text()  # the real widget
+    local = ["--turnstile-site-key", "1x00000000000000000000AA"]
+    assert main([*args, *local, "--out", str(tmp_path / "local")]) == 0
+    assert (
+        'data-turnstile="1x00000000000000000000AA"'
+        in (tmp_path / "local/log/index.html").read_text()
+    )
 
 
 def test_fr_12_1_tags_the_hour_nearest_each_tide():
