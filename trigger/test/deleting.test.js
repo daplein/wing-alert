@@ -72,6 +72,7 @@ test("fr_21_4 a report older than 7 days: 403 for the phone", async () => {
 test("fr_21_4 unknown id 404, bad day 400, no bot check 403", async () => {
   env.current = await env();
   assert.equal((await del("nope", "2026-11-29")).status, 404);
+  assert.equal((await del("nope", "2026-11-29", { token: TOKEN })).status, 404);
   assert.equal((await del("mine", "today")).status, 400);
   assert.equal((await del("mine", "2026-11-29", { bot: "bad" })).status, 403);
 });

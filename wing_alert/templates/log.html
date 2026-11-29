@@ -1,27 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Wing alert · Log a session{% endblock %}
+{% block title %}Wing alert · Wing log{% endblock %}
 {% block head %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>{% endblock %}
 {% block content %}
-{# Open to anyone (FR-18.1): a new phone's reports wait for David's OK (FR-18.4). #}
+{# Open to anyone (FR-18.1): a new phone's reports wait for David's OK (FR-18.4).
+   Going out and sending a report stay on this one page (FR-19.1, FR-21.3). #}
 <form class="log" novalidate>
-  <h1>Log a session <span class="you" hidden>you: <b></b> <button type="button" class="link change">change</button></span></h1>
+  <h1>Wing log <span class="you" hidden>you: <b></b> <button type="button" class="link change">change</button></span></h1>
 
   <label class="nickname">Name or nickname
     <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave">
     <small>Shown on the site, so a nickname is fine. Up to 20 letters, digits, spaces, - _ or '. Kept on this phone.</small>
   </label>
 
-  <div class="pair">
-    <label>Spot
-      <select name="spot">
-        {% for spot in spots %}<option value="{{ spot.id }}">{{ spot.name }}</option>{% endfor %}
-        <option value="other">Other…</option>
-      </select>
-    </label>
-    <label>Day <select name="day"></select></label>
-  </div>
+  <p class="on-water" hidden></p>
+
+  <label>Spot
+    <select name="spot">
+      {% for spot in spots %}<option value="{{ spot.id }}">{{ spot.name }}</option>{% endfor %}
+      <option value="other">Other…</option>
+    </select>
+  </label>
   <label class="place" hidden>Place <input name="place" maxlength="40" placeholder="e.g. Kilcoole"></label>
 
+  <div class="going">
+    <button type="button" class="big go-out">Going out</button>
+    <small>This doesn't watch over you: tell someone ashore when you'll be back.</small>
+  </div>
+  <div class="out" hidden>
+    <p>You're out at <b class="out-spot"></b> since <b class="out-since"></b></p>
+    <button type="button" class="big back-in">Back in</button>
+  </div>
+
+  <h2 class="or">Or send a report</h2>
+  <div class="pair">
+    <label>Day <select name="day"></select></label>
+    <span></span>
+  </div>
   <div class="pair">
     <label>From <input type="time" name="from" step="300"></label>
     <label>To <input type="time" name="to" step="300"></label>
@@ -30,7 +44,18 @@
   <fieldset class="rating">
     <legend>How was it?</legend>
     {% for n in range(1, 6) %}<button type="button" class="star" data-rating="{{ n }}" aria-label="{{ n }} of 5">☆</button>{% endfor %}
-    <button type="button" class="nogo" data-rating="0">Looked, didn't go out</button>
+    <button type="button" class="choice nogo" data-rating="0">Looked, didn't go out</button>
+    <button type="button" class="choice check" data-rating="check">Wind check only</button>
+  </fieldset>
+
+  <fieldset class="readings">
+    <legend>Wind at the beach <small>(optional)</small></legend>
+    <div class="rows"></div>
+    <button type="button" class="link add-reading">+ reading</button>
+    <div class="meter" hidden>
+      <label>Measured with <input name="meter" maxlength="40" placeholder="e.g. Kestrel 2000"></label>
+      <button type="button" class="choice estimate" aria-pressed="false">Estimate</button>
+    </div>
   </fieldset>
 
   <label class="wing">Wing <input type="number" name="wing" min="1" max="15" step="0.5" inputmode="decimal"> m <small>(optional)</small></label>
@@ -45,9 +70,24 @@
   <button type="submit" class="send">Send</button>
   <p class="status" role="status"></p>
 </form>
+
+<template id="reading-row">
+  <div class="reading">
+    <input type="time" name="r-time" step="300" aria-label="Time">
+    <input type="number" name="r-wind" min="0" max="80" inputmode="numeric" placeholder="kn" aria-label="Wind in knots">
+    <span>gusting</span>
+    <input type="number" name="r-gust" min="0" max="80" inputmode="numeric" placeholder="kn" aria-label="Gusts in knots">
+    <select name="r-direction" aria-label="Wind from"><option value="">from</option>{% for point in compass %}<option>{{ point }}</option>{% endfor %}</select>
+    <button type="button" class="link remove-reading" aria-label="Remove this reading">✕</button>
+  </div>
+</template>
+
 <section class="mine" hidden>
   <h2>Sent from this phone</h2>
   <ul></ul>
 </section>
-<script src="{{ root }}log.js" data-url="{{ sessions_url }}" data-turnstile="{{ turnstile_site_key }}"></script>
+<script type="application/json" id="sunsets">{{ sunsets | tojson }}</script>
+<script src="{{ root }}beach.js"></script>
+<script src="{{ root }}logkit.js" data-url="{{ sessions_url }}" data-turnstile="{{ turnstile_site_key }}"></script>
+<script src="{{ root }}log.js"></script>
 {% endblock %}

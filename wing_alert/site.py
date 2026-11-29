@@ -24,14 +24,14 @@ from wing_alert.measured import (
 )
 from wing_alert.month_grid import months
 from wing_alert.observations import OBS_URL
-from wing_alert.reports import covered_hours, report_lines
+from wing_alert.reports import covered_hours, report_days, report_lines
 from wing_alert.scoring import COMPASS, Window
 from wing_alert.sessions import SESSIONS_URL, load_sessions
 from wing_alert.tidechart import tide_chart
 
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
-ASSETS = ("style.css", "logo.svg", "windmap.js", "log.js", "approve.js")
+ASSETS = ("style.css", "logo.svg", "windmap.js", "beach.js", "logkit.js", "log.js", "approve.js")
 STRIP_BEFORE, STRIP_AFTER = 2, 3  # days either side of the current page in the day strip
 
 
@@ -83,6 +83,7 @@ class SiteBuilder:
         self._observations = observations or {}
         self._sessions = sessions or {}
         self._today = max((snapshot["issued"][:10] for snapshot in snapshots), default=None)
+        self._sunsets = _sunsets(snapshots)
         (out / "days").mkdir(parents=True, exist_ok=True)
         self._write_coast(out)
         self._summaries = {day: _summary(pages[day], day) for day in days}
@@ -96,6 +97,7 @@ class SiteBuilder:
         self._write(out / "days.html", self._archive_page(weeks or []))
         self._write(out / "spots.html", self._spots_page())
         self._write_log_page(out)
+        self._write_reports_page(out, set(days))
         self._week_pages(weeks or [], out)
         for asset in ASSETS:
             shutil.copy(TEMPLATES / asset, out / asset)
@@ -160,6 +162,8 @@ class SiteBuilder:
             spots=self._spots,
             sessions_url=self._sessions_url,
             turnstile_site_key=self._turnstile_site_key,
+            sunsets=self._sunsets,
+            compass=COMPASS,
         )
         self._write(out / "log" / "index.html", html)
         self._write_approve_page(out)
@@ -171,6 +175,19 @@ class SiteBuilder:
             worker_url=self._sessions_url.rsplit("/", 1)[0],
         )
         self._write(out / "log" / "approve" / "index.html", approve)
+
+    def _write_reports_page(self, out: Path, pages: set[str]) -> None:
+        """Every report in data/sessions/, with filters by spot and name (FR-19.10)."""
+        days = report_days(self._sessions, self._spots, pages)
+        lines = [line for day in days for line in day["lines"]]
+        (out / "reports").mkdir(parents=True, exist_ok=True)
+        html = self._env.get_template("reports.html").render(
+            root="../",
+            days=days,
+            spots=sorted({line["spot"] for line in lines}),
+            names=sorted({line["who"] for line in lines}, key=str.casefold),
+        )
+        self._write(out / "reports" / "index.html", html)
 
     def _spots_page(self) -> str:
         guides = [(spot, guide_html(self._guides / f"{spot.id}.md")) for spot in self._spots]
@@ -190,6 +207,13 @@ def pages_by_date(snapshots: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         for day in _covered_dates(snapshot):
             pages[day] = snapshot
     return pages
+
+
+def _sunsets(snapshots: list[dict[str, Any]]) -> dict[str, str]:
+    """Irish sunset time per day from the newest run, for who's on the water (FR-19.3)."""
+    newest = max(snapshots, key=lambda snapshot: snapshot["issued"], default={})
+    daylight = newest.get("daylight") or {}
+    return {day: times["sunset"][11:] for day, times in daylight.items()}
 
 
 def _covered_dates(snapshot: dict[str, Any]) -> list[str]:
@@ -421,10 +445,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--guides", type=Path, default=Path("docs/spots"))
     parser.add_argument("--out", type=Path, default=Path("_site"))
     parser.add_argument("--sessions-url", default=SESSIONS_URL, help="the Worker's /sessions")
+    parser.add_argument("--turnstile-site-key", help="e.g. Cloudflare's test key for local runs")
     args = parser.parse_args(argv)
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
-    key = load_settings(args.config / "settings.yaml").turnstile_site_key
+    key = args.turnstile_site_key or load_settings(args.config / "settings.yaml").turnstile_site_key
     builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")

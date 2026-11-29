@@ -80,6 +80,8 @@ tr.measured-head th { padding: 14px 0 2px; border-top: 1px solid var(--line); }
 tr.measured-head small { display: inline; margin-left: 6px; }
 tr.measured-note td { text-align: left; color: var(--muted); font-size: 0.85rem; padding: 2px 0 8px; }
 .now { margin: -6px 0 14px; font-size: 0.9rem; color: var(--muted); }
+/* Who's out right now (FR-19.3). */
+.on-water { margin: -6px 0 14px; font-weight: 700; color: var(--accent); }
 .now b { color: var(--fg); }
 tr.tide-legend td { text-align: left; font-size: 0.75rem; color: var(--muted); padding: 2px 0 10px; }
 .key::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--key); vertical-align: middle; margin-right: 4px; }
@@ -252,11 +254,27 @@ form.log input[name="wing"] { width: 6em; }
 form.log fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 form.log legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
 form.log .star { font-size: 1.8rem; line-height: 1; background: none; border: 0; padding: 2px; color: #c98a00; cursor: pointer; }
-form.log .nogo { font: inherit; font-size: 0.85rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+form.log .choice { font: inherit; font-size: 0.85rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); cursor: pointer; }
-form.log .nogo.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+form.log .choice.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
 form.log .send { font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 10px; background: var(--accent); color: var(--bg); cursor: pointer; }
-form.log .send:disabled { opacity: .6; }
+form.log .send:disabled, form.log .big:disabled { opacity: .6; }
+/* Going out and Back in (FR-19.1, FR-19.2). */
+form.log .going, form.log .out { display: grid; gap: 6px; }
+form.log .going[hidden], form.log .out[hidden] { display: none; }
+form.log .out p { margin: 0; }
+form.log .big { font: inherit; font-size: 1.1rem; font-weight: 700; padding: 14px; border: 0; border-radius: 12px; background: var(--accent); color: var(--bg); cursor: pointer; }
+form.log .going small { color: var(--muted); font-size: 0.8rem; }
+form.log h2.or { font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 6px 0 0; }
+form.log .on-water { margin: 0; }
+/* Wind at the beach (FR-19.6, FR-19.7). */
+form.log fieldset.readings { display: grid; gap: 8px; justify-items: start; }
+form.log .rows { display: grid; gap: 6px; width: 100%; }
+form.log .reading { display: grid; grid-template-columns: 5.6em 3.6em auto 3.6em 4.6em auto; gap: 4px; align-items: center; font-size: 0.85rem; }
+form.log .reading input, form.log .reading select { padding: 6px 4px; min-width: 0; }
+form.log .meter { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+form.log .meter[hidden] { display: none; }
+form.log .meter input:disabled { opacity: .5; }
 form.log .link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; }
 form.log .status.good { color: #1f7a3a; }
 form.log .status.bad { color: #b3261e; }
@@ -285,3 +303,9 @@ section.approve .link { border: 0; padding: 0; color: var(--accent); background:
 section.approve .count { color: var(--muted); font-weight: 400; }
 section.approve ul.all-reports { padding-left: 18px; display: grid; gap: 6px; overflow-wrap: anywhere; }
 section.approve .by-hand { display: block; color: var(--muted); }
+
+/* All reports (FR-19.10). */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 4px; }
+.filters label { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+.filters select { font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; }
+section.report-day[hidden], section.report-day li[hidden] { display: none; }

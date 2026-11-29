@@ -199,3 +199,13 @@ def test_fr_14_8_hand_written_reports_have_the_stored_shape():
     for day, reports in load_sessions(ROOT / "data/sessions").items():
         for kept in reports:
             assert {"id", "who", "spot", "rating", "sent"} <= kept.keys(), day
+
+
+def test_fr_19_8_the_29_nov_readings_moved_from_the_note():
+    kept = load_sessions(ROOT / "data/sessions")["2026-11-29"][0]
+    assert [(r["time"], r["wind"], r["gust"]) for r in kept["readings"]] == [
+        ("2026-11-29T10:00Z", 5, 10),
+        ("2026-11-29T10:40Z", 3, 7),
+    ]
+    assert kept["meter"] == "Kestrel 2000"
+    assert "5 kt gusting 10" not in kept["note"]  # the buoy numbers stay in the note
