@@ -6,6 +6,7 @@ New work gets its own spec file next to this one, with requirement IDs that carr
 
 - [session-log.md](session-log.md): slices 14–15, session log
 - [check-ins.md](check-ins.md): slices 18–19, open log with approved phones, check-ins and wind readings from the beach
+- [notes-groq.md](notes-groq.md): slice 20, reading the session notes with a free Groq model
 - [strip-where-when.md](strip-where-when.md): slice 17, where and when at a glance
 
 ## Goal
@@ -408,7 +409,7 @@ Python 3.12+, `uv`, `httpx`, `pyyaml`, `pytest`, `respx`, `ruff`. Later: `jinja2
 4. Create a fine-grained GitHub token (Settings → Developer settings → Fine-grained tokens): repository access **only `daplein/wing-alert`**, permission **Actions: Read and write**, the longest expiry allowed. Put its expiry date in a calendar (slice 7).
 5. Create a free Cloudflare account. In `trigger/`, run `npx wrangler login`, then `npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN` (paste the token) (slice 7).
 6. In `trigger/`, run `npx wrangler kv namespace create OBS` and put the id it prints in `wrangler.toml` (slice 10). The id isn't secret.
-7. Add the repo secret `ANTHROPIC_API_KEY`, from console.anthropic.com, with a low monthly spend limit (slice 15). Session reports (slice 14) reuse the same KV namespace, so they need no setup.
+7. Create a free account at console.groq.com, make an API key, and add it as the repo secret `GROQ_API_KEY` (slice 15, via slice 20). Session reports (slice 14) reuse the same KV namespace, so they need no setup.
 8. In the Cloudflare dashboard, add a Turnstile widget for `daplein.github.io` in invisible mode. Put its site key in `config/settings.yaml` (it's public), and in `trigger/` run `npx wrangler secret put TURNSTILE_SECRET` with its secret (slice 18).
 9. In `trigger/`, run `npx wrangler secret put ADMIN_TOKEN` with a long random string, e.g. from `openssl rand -hex 24`. Keep it in your password manager; the approve page asks for it once (slice 18).
 
@@ -471,6 +472,10 @@ The day strip names the best spot, its hours and the wind direction; the phone t
 ## Slices 18–19: Check-ins and beach reports
 
 The log page opens to anyone, with new phones approved by David; riders check in and out, and reports carry wind readings from a meter at the beach. Spec in its own file: [check-ins.md](check-ins.md).
+
+## Slice 20: Reading the notes with Groq
+
+Slice 15 reads the notes with a free model on Groq instead of Claude Haiku, so no paid key is needed. Spec in its own file: [notes-groq.md](notes-groq.md).
 
 ## Non-goals
 

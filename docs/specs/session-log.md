@@ -148,7 +148,7 @@ flowchart LR
     classDef ext fill:#5B3FD9,stroke:#3A2899,stroke-width:3px,color:#fff,font-weight:bold
 ```
 
-- **FR-15.1** The daily job sends each note that has no extracted fields yet, or fields from an older `prompt_version`, to Claude Haiku (`claude-haiku-5-5`) with a fixed JSON schema. The fields, each `null` when the note doesn't say:
+- **FR-15.1** The daily job sends each note that has no extracted fields yet, or fields from an older `prompt_version`, to Claude Haiku (`claude-haiku-5-5`) with a fixed JSON schema. The fields, each `null` when the note doesn't say: *Slice 20 uses a model on Groq instead (FR-20.1).*
   - `power`: under, right or over
   - `wind_feel`: steady or gusty
   - `wind_shift`: free text, e.g. "backed N after 3pm"
@@ -159,9 +159,9 @@ flowchart LR
   - `hazards`: free text
 - **FR-15.2** The fields are stored under `extracted` in the report, with the `model` and `prompt_version` that produced them. The note is never changed.
 - **FR-15.3** The prompt and schema live in one file (`wing_alert/notes_prompt.md`); changing them means bumping `prompt_version`, and the next run reads every note again.
-- **FR-15.4** The API key lives in the GitHub secret `ANTHROPIC_API_KEY`. Without it, or if the API fails, the run skips extraction and tries again next time; the report is still shown, just without the fields.
+- **FR-15.4** The API key lives in the GitHub secret `ANTHROPIC_API_KEY`. Without it, or if the API fails, the run skips extraction and tries again next time; the report is still shown, just without the fields. *Slice 20 uses `GROQ_API_KEY` instead (FR-20.4).*
 - **FR-15.5** On the day page, the extracted fields show as small tags after the note (`chop` `shore break: medium` `gusty`), so wrong readings are easy to spot and fix in the prompt.
-- **FR-15.6** Cost: a handful of short notes a week is well under €1 a year.
+- **FR-15.6** Cost: a handful of short notes a week is well under €1 a year. *Slice 20 makes it free (FR-20.5).*
 
 ### Open questions (slices 14 and 15)
 
