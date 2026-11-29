@@ -112,8 +112,8 @@ While you're out, the page opens on `You're out at Buckroney since 10:00  [ Back
 
 ### Checking in and out
 
-- **FR-19.1** **Going out:** pick a spot from the list or "Other" with a place name (as in FR-14.4) and tap **Going out**. That creates a report for today with the start set to now, no end and no rating. A phone has at most one open session, and the page shows it in place of the Going out button.
-- **FR-19.2** **Back in:** sets the end to now and opens the report form with the spot, day and times filled in, ready to rate it and add readings, a wing size and a note. Rating can wait: the report can be changed for 7 days. Changes go to `PUT /sessions/<id>?day=<day>` with the phone key (FR-18.3), and each report gets a `changed` time (UTC) next to `sent`. A report stays on its day.
+- **FR-19.1** **Going out:** pick a spot from the list or "Other" with a place name (as in FR-14.4) and tap **Going out**. That creates a report for today with the start set to now, no end and no rating. A phone has at most one open session, and the page shows it in place of the Going out button. *Slice 22 allows it only in daylight, one at a time (FR-22.1, FR-22.2).*
+- **FR-19.2** **Back in:** sets the end to now and opens the report form with the spot, day and times filled in, ready to rate it and add readings, a wing size and a note. Rating can wait: the report can be changed for 7 days. Changes go to `PUT /sessions/<id>?day=<day>` with the phone key (FR-18.3), and each report gets a `changed` time (UTC) next to `sent`. A report stays on its day. *Slice 22 calls it I'm done and asks only for stars and a note (FR-22.3).*
 - **FR-19.3** **On the water now:** the log page and today's day page show who from an approved phone has gone out and isn't back yet, e.g. `On the water: dave at Buckroney since 10:00`. It's fetched from `/sessions` when the page opens, and that response is cached 1 minute instead of 5.
   - A session with no Back in drops off the list 6 hours after it started or an hour after sunset, whichever comes first. It keeps no end time and shows as "no check-out".
   - *Changes FR-14.9's cache time.*
@@ -126,15 +126,15 @@ While you're out, the page opens on `You're out at Buckroney since 10:00  [ Back
   - **Looked, didn't go out**: rating 0, as in FR-14.4;
   - **Wind check only**: no rating. Someone at the beach sends readings without deciding whether to ride, such as a friend who lives by the sea. It needs at least one reading.
 
-  A session started with Going out has no rating until it's rated. A wind check is stored as `wind_check: true` with no rating. *Changes FR-14.4, which always needed a rating.*
+  A session started with Going out has no rating until it's rated. A wind check is stored as `wind_check: true` with no rating. *Changes FR-14.4, which always needed a rating.* *Slice 22 drops Wind check only from the page (FR-22.5).*
 - **FR-19.6** **Readings:** any report can carry up to 10, each with:
   - a time, typed in Irish time and stored in UTC;
   - the wind in knots, 0–80;
   - the gust (optional), not below the wind;
   - the direction it comes from, on 16 compass points (optional).
 
-  For example, Buckroney on 29 Nov 2026 read 5 kn gusting 10 at 10:00, then 3 gusting 7 at 10:40. The Worker checks readings like the other fields in FR-14.7.
-- **FR-19.7** **What measured it:** a report with readings says what took them, in up to 40 characters ("Kestrel 2000", "WeatherFlow on phone"), or **Estimate** for a guess from the water and the flags. The page remembers the last one used on that phone.
+  For example, Buckroney on 29 Nov 2026 read 5 kn gusting 10 at 10:00, then 3 gusting 7 at 10:40. The Worker checks readings like the other fields in FR-14.7. *Slice 22 drops readings from the page; they go in the note (FR-22.5).*
+- **FR-19.7** **What measured it:** a report with readings says what took them, in up to 40 characters ("Kestrel 2000", "WeatherFlow on phone"), or **Estimate** for a guess from the water and the flags. The page remembers the last one used on that phone. *Slice 22 drops this from the page (FR-22.5).*
   - *Why:* handheld meters read differently, and how high you hold one changes the reading. Knowing which meter took a reading lets us compare meters later and keeps guesses apart from measurements ("Checking the meters" in [Future work](wing-alert.md#future-work)).
 - **FR-19.8** The 29 Nov 2026 report, written by hand before this slice, gets its readings moved from the note into `readings`.
 
