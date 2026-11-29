@@ -6,6 +6,7 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 import jinja2
 
@@ -23,17 +24,32 @@ from wing_alert.measured import (
 )
 from wing_alert.month_grid import months
 from wing_alert.observations import OBS_URL
-from wing_alert.scoring import COMPASS
+from wing_alert.reports import covered_hours, report_lines
+from wing_alert.scoring import COMPASS, Window
+from wing_alert.sessions import SESSIONS_URL, load_sessions
 from wing_alert.tidechart import tide_chart
 
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
-ASSETS = ("style.css", "logo.svg", "windmap.js")
+ASSETS = ("style.css", "logo.svg", "windmap.js", "log.js")
 STRIP_BEFORE, STRIP_AFTER = 2, 3  # days either side of the current page in the day strip
 
 
 def day_url(site_url: str, day: date) -> str:
     return f"{site_url.rstrip('/')}/days/{day.isoformat()}.html"
+
+
+def log_url(site_url: str, window: Window) -> str:
+    """The log page, filled in for an alert's best window (FR-14.3)."""
+    query = urlencode(
+        {
+            "spot": window.spot.id,
+            "day": window.date.isoformat(),
+            "from": window.start.hour,
+            "to": window.end.hour,
+        }
+    )
+    return f"{site_url.rstrip('/')}/log/?{query}"
 
 
 class SiteBuilder:
@@ -43,11 +59,13 @@ class SiteBuilder:
         spots: list[Spot],
         guides: Path,
         station_links: dict[str, dict[str, str]] | None = None,
+        sessions_url: str = SESSIONS_URL,
     ) -> None:
         self._env = env
         self._spots = spots
         self._guides = guides
         self._links = station_links or {}
+        self._sessions_url = sessions_url
         env.globals["live_sources"] = live_sources(self._links)
 
     def build(
@@ -56,10 +74,12 @@ class SiteBuilder:
         out: Path,
         weeks: list[dict[str, Any]] | None = None,
         observations: dict[str, dict[str, Any]] | None = None,
+        sessions: dict[str, list[dict[str, Any]]] | None = None,
     ) -> None:
         pages = pages_by_date(snapshots)
         days = sorted(pages)
         self._observations = observations or {}
+        self._sessions = sessions or {}
         self._today = max((snapshot["issued"][:10] for snapshot in snapshots), default=None)
         (out / "days").mkdir(parents=True, exist_ok=True)
         self._write_coast(out)
@@ -73,12 +93,14 @@ class SiteBuilder:
             self._write(out / "index.html", self._env.get_template("empty.html").render(root=""))
         self._write(out / "days.html", self._archive_page(weeks or []))
         self._write(out / "spots.html", self._spots_page())
+        self._write_log_page(out)
         self._week_pages(weeks or [], out)
         for asset in ASSETS:
             shutil.copy(TEMPLATES / asset, out / asset)
 
     def _render_day(self, path: Path, root: str, snapshot: dict, day: str, days: list) -> None:
-        forecast = _forecast_day(snapshot, day)
+        reports = self._sessions.get(day, [])
+        forecast = _forecast_day(snapshot, day, covered_hours(reports))
         measured = self._measured(snapshot, day, forecast["hours"])
         html = self._env.get_template("day.html").render(
             root=root,
@@ -87,6 +109,9 @@ class SiteBuilder:
             measured=measured,
             measured_note=None if measured else measured_note(day, self._today, self._observations),
             obs_url=OBS_URL,
+            sessions_url=self._sessions_url,
+            reports=report_lines(reports, self._spots),
+            spot_names={spot.id: spot.name for spot in self._spots},
             outlook=day > _next_day(snapshot["issued"][:10]),
             maps=map_data(snapshot, day),
             strip=_strip(days, day, self._summaries),
@@ -124,6 +149,14 @@ class SiteBuilder:
         """One coastline for every page; the browser draws the maps from it (FR-3.5)."""
         (out / "maps").mkdir(parents=True, exist_ok=True)
         (out / "maps" / "coast.json").write_text(json.dumps(coast_data(load_coast())))
+
+    def _write_log_page(self, out: Path) -> None:
+        """The log page: not linked from any page (FR-14.2)."""
+        (out / "log").mkdir(parents=True, exist_ok=True)
+        html = self._env.get_template("log.html").render(
+            root="../", spots=self._spots, sessions_url=self._sessions_url
+        )
+        self._write(out / "log" / "index.html", html)
 
     def _spots_page(self) -> str:
         guides = [(spot, guide_html(self._guides / f"{spot.id}.md")) for spot in self._spots]
@@ -200,7 +233,9 @@ def forecast_days(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     return [_forecast_day(snapshot, day) for day in _covered_dates(snapshot)]
 
 
-def _forecast_day(snapshot: dict[str, Any], day: str) -> dict[str, Any]:
+def _forecast_day(
+    snapshot: dict[str, Any], day: str, logged: dict[str, set[int]] | None = None
+) -> dict[str, Any]:
     windows = [window for window in snapshot["windows"] if window["date"] == day]
     hours = _daylight_hours(snapshot["daylight"].get(day))
     return {
@@ -209,7 +244,10 @@ def _forecast_day(snapshot: dict[str, Any], day: str) -> dict[str, Any]:
         "tide": tide_chart(_stations_in_spot_order(snapshot), day, _rideable(windows), hours),
         "hours": hours,
         "sun": _sun(snapshot["daylight"].get(day), hours),
-        "rows": [_row(spot, day, hours, windows) for spot in _ranked_spots(snapshot, windows)],
+        "rows": [
+            _row(spot, day, hours, windows, (logged or {}).get(spot["id"], set()))
+            for spot in _ranked_spots(snapshot, windows)
+        ],
     }
 
 
@@ -268,7 +306,9 @@ def _ranked_spots(snapshot: dict[str, Any], windows: list[dict]) -> list[dict[st
     return sorted(snapshot["spots"], key=lambda spot: position.get(spot["id"], len(order)))
 
 
-def _row(spot: dict, day: str, hours: list[int], windows: list[dict]) -> dict[str, Any]:
+def _row(
+    spot: dict, day: str, hours: list[int], windows: list[dict], logged: set[int]
+) -> dict[str, Any]:
     by_hour = {int(h["time"][11:13]): h for h in spot["hours"] if h["time"][:10] == day}
     tags = _tide_tags(spot, day)
     return {
@@ -276,6 +316,7 @@ def _row(spot: dict, day: str, hours: list[int], windows: list[dict]) -> dict[st
         "name": spot["name"],
         "windows": [window for window in windows if window["spot"] == spot["id"]],
         "cells": [_cell(by_hour.get(hour), tags.get(hour)) for hour in hours],
+        "logged": [hour in logged for hour in hours],  # someone was out (FR-14.13)
     }
 
 
@@ -365,13 +406,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, default=Path("config"))
     parser.add_argument("--guides", type=Path, default=Path("docs/spots"))
     parser.add_argument("--out", type=Path, default=Path("_site"))
+    parser.add_argument("--sessions-url", default=SESSIONS_URL, help="the Worker's /sessions")
     args = parser.parse_args(argv)
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
-    builder = SiteBuilder(make_env(), spots, args.guides, links)
+    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")
-    builder.build(load_snapshots(args.data), args.out, weeks, observations)
+    sessions = load_sessions(args.data / "sessions")
+    builder.build(load_snapshots(args.data), args.out, weeks, observations, sessions)
     print(f"Site built in {args.out}")
     return 0
 

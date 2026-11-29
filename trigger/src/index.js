@@ -1,5 +1,6 @@
 import { jobFor } from "./jobs.js";
 import { answerObs, recordAll } from "./obs.js";
+import { answerSessions } from "./sessions.js";
 
 const DISPATCH_URL =
   "https://api.github.com/repos/daplein/wing-alert/actions/workflows/daily.yml/dispatches";
@@ -43,6 +44,7 @@ export default {
   },
 
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/sessions") return answerSessions(request, env);
     return answerObs(request, env.OBS);
   },
 };

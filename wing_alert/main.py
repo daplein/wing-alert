@@ -23,8 +23,15 @@ from wing_alert.observations import (
     ObservationError,
 )
 from wing_alert.scoring import Window, find_windows, rank
+from wing_alert.sessions import (
+    DAYS_FETCHED,
+    SESSIONS_URL,
+    SessionArchive,
+    SessionClient,
+    SessionError,
+)
 from wing_alert.shorebreak import rate_window
-from wing_alert.site import SITE_URL, day_url
+from wing_alert.site import SITE_URL, day_url, log_url
 from wing_alert.state import AlertState
 from wing_alert.tides import StationTides, TideClient, TideError
 from wing_alert.whatsapp import CallMeBotSender, DeliveryError, DrySender, parse_recipients
@@ -51,6 +58,8 @@ class DailyJob:
         tides: TideClient | None = None,
         observations: ObservationClient | None = None,
         obs_archive: ObservationArchive | None = None,
+        sessions: SessionClient | None = None,
+        session_archive: SessionArchive | None = None,
     ) -> None:
         self._spots = spots
         self._settings = settings
@@ -64,11 +73,14 @@ class DailyJob:
         self._tides = tides
         self._observations = observations
         self._obs_archive = obs_archive
+        self._sessions = sessions
+        self._session_archive = session_archive
 
     def run(self, now: datetime) -> str | None:
         """Archive the forecast, then alert on new or changed windows.
         Returns the message, or None if there was nothing to send."""
         self._keep_readings(now)
+        self._keep_sessions(now)
         stations = self._station_tides(now)
         forecasts = [self._conditions(spot, stations) for spot in self._spots]
         self._keep_record(now, forecasts, stations)
@@ -89,6 +101,18 @@ class DailyJob:
                 self._obs_archive.merge(day, self._observations.fetch(day))
             except ObservationError as error:
                 print(error, file=sys.stderr)
+
+    def _keep_sessions(self, now: datetime) -> None:
+        """The last 8 days of reports; without the Worker the run carries on (FR-14.9)."""
+        if not (self._sessions and self._session_archive):
+            return
+        for back in range(DAYS_FETCHED):
+            day = now.date() - timedelta(days=back)
+            try:
+                self._session_archive.merge(day, self._sessions.fetch(day))
+            except SessionError as error:
+                print(error, file=sys.stderr)
+                return
 
     def _station_tides(self, now: datetime) -> dict[str, StationTides]:
         """Each station once per run; a failing one is left out (FR-6.7)."""
@@ -130,7 +154,8 @@ class DailyJob:
         fresh = [window for window in windows if window.date in changed]
         if not fresh:
             return None
-        text = format_alert(rank(fresh, self._settings), self._day_link(now))
+        ranked = rank(fresh, self._settings)
+        text = format_alert(ranked, self._day_link(now), self._log_link(ranked[0]))
         self._sender.send(text)
         if self._persist:
             self._state.record(fresh, now.date())
@@ -139,6 +164,9 @@ class DailyJob:
 
     def _day_link(self, now: datetime) -> str | None:
         return day_url(self._site_url, now.date()) if self._site_url else None
+
+    def _log_link(self, best: Window) -> str | None:
+        return log_url(self._site_url, best) if self._site_url else None
 
 
 def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
@@ -173,6 +201,8 @@ def build_job(args: argparse.Namespace, http: httpx.Client) -> DailyJob:
         tides=TideClient(http, settings.forecast_days),
         observations=ObservationClient(http, args.obs_url),
         obs_archive=None if args.dry_run else ObservationArchive(args.data / "obs"),
+        sessions=SessionClient(http, args.sessions_url),
+        session_archive=None if args.dry_run else SessionArchive(args.data / "sessions"),
     )
 
 
@@ -183,5 +213,6 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--site-url", default=SITE_URL)
     parser.add_argument("--obs-url", default=OBS_URL, help="the Worker's /obs address")
+    parser.add_argument("--sessions-url", default=SESSIONS_URL, help="the Worker's /sessions")
     parser.add_argument("--dry-run", action="store_true", help="print only: no send, no files")
     return parser.parse_args(argv)

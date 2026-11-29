@@ -7,9 +7,9 @@ from wing_alert.scoring import Window
 from wing_alert.shorebreak import EMOJI, sheltered_options
 
 
-def format_alert(ranked: list[Window], link: str | None = None) -> str:
+def format_alert(ranked: list[Window], link: str | None = None, log_link: str | None = None) -> str:
     """Group by day (earliest first), keeping the ranked order inside each day.
-    The link to the day page goes last (FR-2.5)."""
+    The link to the day page comes next (FR-2.5), and the log link last (FR-14.3)."""
     lines = ["🪁 Wing alert"]
     by_day = sorted(ranked, key=lambda window: window.date)
     for day, windows in groupby(by_day, key=lambda window: window.date):
@@ -19,6 +19,8 @@ def format_alert(ranked: list[Window], link: str | None = None) -> str:
         lines.extend(_sheltered_lines(day_windows))
     if link:
         lines.append(link)
+    if log_link:
+        lines.append(f"Went out? Log it: {log_link}")
     return "\n".join(lines)
 
 

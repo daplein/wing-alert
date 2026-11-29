@@ -88,7 +88,7 @@ def test_fr_9_6_table_knows_its_first_hour_for_the_hover_link(tmp_path):
     out = site_from(tmp_path, [run_covering(MORNING, 6)])
     page = (out / "index.html").read_text()
     assert 'class="hours sun"' in page and 'data-first="7"' in page
-    assert '<tr class="spot-row hourly">' in page
+    assert '<tr class="spot-row hourly" data-spot=' in page
 
 
 def test_fr_9_4_day_strip_names_the_shore_break_and_why():
@@ -308,7 +308,7 @@ def test_fr_13_1_hours_sit_in_a_pinned_header_with_the_same_columns(tmp_path):
 
 def test_fr_13_2_every_hourly_row_takes_part_in_the_hour_cursor(tmp_path):
     page = (site_from(tmp_path, [run_covering(MORNING, 6)]) / "index.html").read_text()
-    assert '<tr class="spot-row hourly">' in page and 'closest("tr.hourly td")' in page
+    assert '<tr class="spot-row hourly" data-spot=' in page and 'closest("tr.hourly td")' in page
 
 
 def test_fr_13_3_sun_times_and_how_far_into_the_hour():
