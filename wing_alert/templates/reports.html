@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_beach.html" import report_line %}
+{% block title %}Wing alert · All reports{% endblock %}
+{% block content %}
+{# Every report in data/sessions/, newest first, grouped by day (FR-19.10). #}
+<h1>All reports</h1>
+<p class="issued">Every report from the beach up to the last run, newest first. New ones from today are on <a href="{{ root }}index.html">today's page</a> straight away.</p>
+<div class="filters">
+  <label>Spot <select name="spot"><option value="">All spots</option>{% for spot in spots %}<option>{{ spot }}</option>{% endfor %}</select></label>
+  <label>Name <select name="who"><option value="">Everyone</option>{% for who in names %}<option>{{ who }}</option>{% endfor %}</select></label>
+</div>
+{% for group in days %}
+<section class="report-day sessions">
+  <h2>{% if group.link %}<a href="{{ root }}{{ group.link }}">{{ group.day | iso_label }}</a>{% else %}{{ group.day | iso_label }}{% endif %}</h2>
+  <ul>
+  {% for r in group.lines %}
+    {{ report_line(r) }}
+  {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>No reports yet.</p>
+{% endfor %}
+<p class="none-match" hidden>No reports match.</p>
+<script>
+/* Filter by spot and by name, in the browser (FR-19.10). */
+(function () {
+  var spot = document.querySelector('select[name="spot"]'), who = document.querySelector('select[name="who"]');
+  function filter() {
+    var any = false;
+    document.querySelectorAll("section.report-day").forEach(function (day) {
+      var shown = 0;
+      day.querySelectorAll("li[data-id]").forEach(function (item) {
+        var ok = (!spot.value || item.dataset.spot === spot.value) && (!who.value || item.dataset.who === who.value);
+        item.hidden = !ok;
+        shown += ok ? 1 : 0;
+      });
+      day.hidden = !shown;
+      any = any || shown > 0;
+    });
+    document.querySelector(".none-match").hidden = any || !document.querySelector("section.report-day");
+  }
+  spot.addEventListener("change", filter);
+  who.addEventListener("change", filter);
+})();
+</script>
+{% endblock %}

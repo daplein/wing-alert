@@ -1,6 +1,6 @@
 # Check-ins and beach reports
 
-Status: **agreed** (29 Nov 2026). Slice 18 built.
+Status: **agreed** (29 Nov 2026). Slices 18 and 19 built.
 
 Part of the [wing-alert spec](wing-alert.md): slices 18–19. Requirement IDs (`FR-18.x`, `FR-19.x`) are unique across all spec files. Both build on the session log ([session-log.md](session-log.md), slice 14), so the order is 14, 18, 19. Each FR here that changes a slice 14 FR says so, and that FR has a one-line note pointing back.
 
@@ -113,7 +113,7 @@ While you're out, the page opens on `You're out at Buckroney since 10:00  [ Back
 ### Checking in and out
 
 - **FR-19.1** **Going out:** pick a spot from the list or "Other" with a place name (as in FR-14.4) and tap **Going out**. That creates a report for today with the start set to now, no end and no rating. A phone has at most one open session, and the page shows it in place of the Going out button.
-- **FR-19.2** **Back in:** sets the end to now and opens the report form with the spot, day and times filled in, ready to rate it and add readings, a wing size and a note. Rating can wait: the report can be changed for 7 days. Changes go to `PUT /sessions/<id>` with the phone key (FR-18.3), and each report gets a `changed` time (UTC) next to `sent`.
+- **FR-19.2** **Back in:** sets the end to now and opens the report form with the spot, day and times filled in, ready to rate it and add readings, a wing size and a note. Rating can wait: the report can be changed for 7 days. Changes go to `PUT /sessions/<id>?day=<day>` with the phone key (FR-18.3), and each report gets a `changed` time (UTC) next to `sent`. A report stays on its day.
 - **FR-19.3** **On the water now:** the log page and today's day page show who from an approved phone has gone out and isn't back yet, e.g. `On the water: dave at Buckroney since 10:00`. It's fetched from `/sessions` when the page opens, and that response is cached 1 minute instead of 5.
   - A session with no Back in drops off the list 6 hours after it started or an hour after sunset, whichever comes first. It keeps no end time and shows as "no check-out".
   - *Changes FR-14.9's cache time.*
@@ -126,7 +126,7 @@ While you're out, the page opens on `You're out at Buckroney since 10:00  [ Back
   - **Looked, didn't go out**: rating 0, as in FR-14.4;
   - **Wind check only**: no rating. Someone at the beach sends readings without deciding whether to ride, such as a friend who lives by the sea. It needs at least one reading.
 
-  A session started with Going out has no rating until it's rated. *Changes FR-14.4, which always needed a rating.*
+  A session started with Going out has no rating until it's rated. A wind check is stored as `wind_check: true` with no rating. *Changes FR-14.4, which always needed a rating.*
 - **FR-19.6** **Readings:** any report can carry up to 10, each with:
   - a time, typed in Irish time and stored in UTC;
   - the wind in knots, 0–80;
@@ -144,7 +144,7 @@ While you're out, the page opens on `You're out at Buckroney since 10:00  [ Back
   - `Buckroney 10:00–10:45 · looked, didn't go out · 10:00 5/10 kn SW, 10:40 3/7 kn (Kestrel 2000) · dave: good swell…`
   - `Brittas 09:30 · wind check · 09:30 14/19 kn SSW (estimate) · niall`
 
-  *Changes FR-14.12.*
+  A session still out shows "on the water", one back in but not rated yet "not rated yet", and one that dropped off (FR-19.3) "no check-out". *Changes FR-14.12.*
 - **FR-19.10** **All reports page:** `/reports/`, linked from every page's header next to "Log", lists every report in `data/sessions/`, newest first and grouped by day, in the same one-line form. Each day links to its day page, and two drop-downs filter by spot and by name, in the browser. The daily job builds it, so it covers reports up to the last run; reports from today also show on today's day page.
 
 ## Open questions

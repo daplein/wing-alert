@@ -6,6 +6,7 @@ import { irishDay, readDeleted, readReports, writeReports } from "./store.js";
 import { passesBotCheck } from "./turnstile.js";
 
 const DAILY_CAP = 100;
+const LIVE_CACHE_SECONDS = 60; // who's on the water should be fresh (FR-19.3)
 const WAITING_CAP = 20;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -91,5 +92,5 @@ async function readDay(url, kv) {
   const [reports, phones, deleted] = await Promise.all([readReports(kv, day), loadPhones(kv), readDeleted(kv, day)]);
   const shown = reports.filter((report) => !report.phone || statusOf(phones, report.phone) === "approved");
   const sessions = shown.map(({ phone: _, ...report }) => report);
-  return reply({ day, sessions, deleted, waiting: waitingCount(phones) }, 200, readHeaders());
+  return reply({ day, sessions, deleted, waiting: waitingCount(phones) }, 200, readHeaders(LIVE_CACHE_SECONDS));
 }

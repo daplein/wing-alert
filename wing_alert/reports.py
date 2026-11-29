@@ -1,4 +1,4 @@
-"""Session reports as the day page shows them (FR-14.12, FR-14.13)."""
+"""Reports from the beach as the pages show them (FR-14.12, FR-14.13, FR-19.9)."""
 
 from typing import Any
 
@@ -16,6 +16,22 @@ def report_lines(reports: list[Report], spots: list[Spot]) -> list[dict[str, Any
     return [_line(report, names) for report in newest_first]
 
 
+def report_days(
+    sessions: dict[str, list[Report]], spots: list[Spot], pages: set[str]
+) -> list[dict[str, Any]]:
+    """Every day with reports, newest first, linked to its day page if there is one
+    (FR-19.10)."""
+    return [
+        {
+            "day": day,
+            "link": f"days/{day}.html" if day in pages else None,
+            "lines": report_lines(reports, spots),
+        }
+        for day, reports in sorted(sessions.items(), reverse=True)
+        if reports
+    ]
+
+
 def _when(report: Report) -> str:
     return report.get("start") or report.get("sent") or ""
 
@@ -26,9 +42,11 @@ def _line(report: Report, names: dict[str, str]) -> dict[str, Any]:
         "id": report["id"],
         "spot": report.get("place") or names.get(report["spot"], report["spot"]),
         "times": times(report),
-        "rating": stars(report["rating"]),
+        "how": how(report),
         "wing": f"{report['wing']:g} m" if report.get("wing") else "",
+        "readings": readings(report),
         "who": report["who"],
+        "changed": report.get("changed") or report.get("sent") or "",
         "note": note,
         "short": note if len(note) <= SHORT_NOTE else note[:SHORT_NOTE].rsplit(" ", 1)[0] + "…",
     }
@@ -43,9 +61,31 @@ def times(report: Report) -> str:
     return f"{text}–{local_time(end):%H:%M}" if end else text
 
 
-def stars(rating: int) -> str:
-    """0 means they looked and didn't go out (FR-14.4)."""
+def how(report: Report) -> str:
+    """How it was (FR-19.5). A session with no Back in and no rating is "no check-out";
+    today's page says "on the water" instead while it's still open (FR-19.3)."""
+    if report.get("wind_check"):
+        return "wind check"
+    rating = report.get("rating")
+    if rating is None:
+        return "not rated yet" if report.get("end") else "no check-out"
     return "★" * rating if rating else "looked, didn't go out"
+
+
+def readings(report: Report) -> str:
+    """e.g. 10:00 5/10 kn SW, 10:40 3/7 kn (Kestrel 2000)."""
+    shown = [_reading(reading) for reading in report.get("readings") or []]
+    if not shown:
+        return ""
+    meter = report.get("meter")
+    return ", ".join(shown) + (f" ({meter})" if meter else "")
+
+
+def _reading(reading: dict[str, Any]) -> str:
+    gust = reading.get("gust")
+    wind = f"{reading['wind']:g}" + (f"/{gust:g}" if gust is not None else "")
+    text = f"{local_time(reading['time']):%H:%M} {wind} kn"
+    return f"{text} {reading['direction']}" if reading.get("direction") else text
 
 
 def covered_hours(reports: list[Report]) -> dict[str, set[int]]:

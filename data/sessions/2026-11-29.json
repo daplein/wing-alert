@@ -8,8 +8,24 @@
    "start": "2026-11-29T10:00Z",
    "end": "2026-11-29T10:45Z",
    "rating": 0,
+   "wind_check": false,
+   "readings": [
+    {
+     "time": "2026-11-29T10:00Z",
+     "wind": 5,
+     "gust": 10,
+     "direction": "SW"
+    },
+    {
+     "time": "2026-11-29T10:40Z",
+     "wind": 3,
+     "gust": 7,
+     "direction": null
+    }
+   ],
+   "meter": "Kestrel 2000",
    "wing": null,
-   "note": "Looked, didn't go out. Very light: 5 kt gusting 10 at 10:00, then 3–7 kt at 10:40 after a 45-minute walk, so I left. It may have picked up later. The swell looked really good, lovely waves, just not enough wind to ride them. The forecast had a Buckroney window 09:00–15:00 at 12–15 kt SW (220–238°), read 3–5 km offshore. The buoys agreed out at sea (Dublin Bay Buoy 16–19 kt gusting 22–25 at 09:00–10:00), so the wind was there offshore; from the SW it comes off the land at Buckroney and the beach got much less.",
+   "note": "Looked, didn't go out. Very light, and lighter still after a 45-minute walk, so I left. It may have picked up later. The swell looked really good, lovely waves, just not enough wind to ride them. The forecast had a Buckroney window 09:00–15:00 at 12–15 kt SW (220–238°), read 3–5 km offshore. The buoys agreed out at sea (Dublin Bay Buoy 16–19 kt gusting 22–25 at 09:00–10:00), so the wind was there offshore; from the SW it comes off the land at Buckroney and the beach got much less.",
    "sent": "2026-11-29T11:50Z"
   }
  ]

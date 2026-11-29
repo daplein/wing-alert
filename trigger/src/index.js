@@ -1,6 +1,7 @@
 import { jobFor } from "./jobs.js";
 import { answerObs, recordAll } from "./obs.js";
 import { answerPhones } from "./phones.js";
+import { answerChange } from "./changing.js";
 import { answerDelete } from "./deleting.js";
 import { answerSessions } from "./sessions.js";
 
@@ -48,7 +49,7 @@ export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === "/sessions") return answerSessions(request, env);
-    if (path.startsWith("/sessions/")) return answerDelete(request, env);
+    if (path.startsWith("/sessions/")) return request.method === "PUT" ? answerChange(request, env) : answerDelete(request, env);
     if (path === "/phones" || path.startsWith("/phones/")) return answerPhones(request, env);
     return answerObs(request, env.OBS);
   },
