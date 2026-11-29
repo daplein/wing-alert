@@ -16,8 +16,8 @@ long_period_s: 10
 forecast_days: 4
 alert_days: 2
 
-# Cloudflare Turnstile site key for the log page's bot check (FR-18.6). Public; the
-# secret is the Worker secret TURNSTILE_SECRET. Until David creates the widget this is
-# Cloudflare's always-pass test key, which the real secret refuses. Keep the quotes:
-# unquoted, a 0x… key reads as a number.
-turnstile_site_key: "1x00000000000000000000AA"
+# Cloudflare Turnstile site key for the log page's bot check (FR-18.6): the wing-alert
+# widget, Managed mode, for daplein.github.io. Public; the secret is the Worker secret
+# TURNSTILE_SECRET. Keep the quotes: unquoted, a 0x… key reads as a number. For local
+# runs, Cloudflare's always-pass test key is "1x00000000000000000000AA".
+turnstile_site_key: "0x4AAAAAAGYs5VvyevWCjXv3"

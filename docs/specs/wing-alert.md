@@ -410,7 +410,7 @@ Python 3.12+, `uv`, `httpx`, `pyyaml`, `pytest`, `respx`, `ruff`. Later: `jinja2
 5. Create a free Cloudflare account. In `trigger/`, run `npx wrangler login`, then `npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN` (paste the token) (slice 7).
 6. In `trigger/`, run `npx wrangler kv namespace create OBS` and put the id it prints in `wrangler.toml` (slice 10). The id isn't secret.
 7. Create a free account at console.groq.com, make an API key, and add it as the repo secret `GROQ_API_KEY` (slice 15, via slice 20). Session reports (slice 14) reuse the same KV namespace, so they need no setup.
-8. In the Cloudflare dashboard, add a Turnstile widget for `daplein.github.io` in invisible mode. Put its site key in `config/settings.yaml` (it's public), and in `trigger/` run `npx wrangler secret put TURNSTILE_SECRET` with its secret (slice 18).
+8. In the Cloudflare dashboard, add a Turnstile widget for `daplein.github.io` in Managed mode (Invisible needs a privacy policy). Put its site key in `config/settings.yaml` (it's public), and in `trigger/` run `npx wrangler secret put TURNSTILE_SECRET` with its secret (slice 18).
 9. In `trigger/`, run `npx wrangler secret put ADMIN_TOKEN` with a long random string, e.g. from `openssl rand -hex 24`. Keep it in your password manager; the approve page asks for it once (slice 18).
 
 ## Slices 14–15: Session log
