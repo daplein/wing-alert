@@ -2,7 +2,7 @@
 
 [Google Maps](https://maps.app.goo.gl/i2gcyacrq77MrT9u9)
 
-**Works from:** WSW round through south to E. WSW is cross-shore. Northerly doesn't work.
+**Works from:** WSW round through south to E. WSW is cross-shore. Northerly doesn't work. A SW comes off the land, so the beach gets much less than the forecast: on 29 Nov 2026 it said 12–15 kn SW, the beach had 3–10 kn.
 
 ## Hazards
 
