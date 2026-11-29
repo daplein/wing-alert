@@ -5,6 +5,7 @@ Status: **done** (slices 1–16; later slices in their own files). Slices are bu
 New work gets its own spec file next to this one, with requirement IDs that carry on from here (unique across all files). This file stays the reference for spots, data sources, setup and future work, and its FRs say when a later spec changed them.
 
 - [session-log.md](session-log.md): slices 14–15, session log
+- [check-ins.md](check-ins.md): slices 18–19, open log with approved phones, check-ins and wind readings from the beach
 - [strip-where-when.md](strip-where-when.md): slice 17, where and when at a glance
 
 ## Goal
@@ -408,6 +409,8 @@ Python 3.12+, `uv`, `httpx`, `pyyaml`, `pytest`, `respx`, `ruff`. Later: `jinja2
 5. Create a free Cloudflare account. In `trigger/`, run `npx wrangler login`, then `npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN` (paste the token) (slice 7).
 6. In `trigger/`, run `npx wrangler kv namespace create OBS` and put the id it prints in `wrangler.toml` (slice 10). The id isn't secret.
 7. Add the repo secret `ANTHROPIC_API_KEY`, from console.anthropic.com, with a low monthly spend limit (slice 15). Session reports (slice 14) reuse the same KV namespace, so they need no setup.
+8. In the Cloudflare dashboard, add a Turnstile widget for `daplein.github.io` in invisible mode. Put its site key in `config/settings.yaml` (it's public), and in `trigger/` run `npx wrangler secret put TURNSTILE_SECRET` with its secret (slice 18).
+9. In `trigger/`, run `npx wrangler secret put ADMIN_TOKEN` with a long random string, e.g. from `openssl rand -hex 24`. Keep it in your password manager; the approve page asks for it once (slice 18).
 
 ## Slices 14–15: Session log
 
@@ -465,6 +468,10 @@ November 2026 · 5 rideable days · mostly Arklow
 
 The day strip names the best spot, its hours and the wind direction; the phone table gets its wind arrows back; Magheramore goes. Spec in its own file: [strip-where-when.md](strip-where-when.md).
 
+## Slices 18–19: Check-ins and beach reports
+
+The log page opens to anyone, with new phones approved by David; riders check in and out, and reports carry wind readings from a meter at the beach. Spec in its own file: [check-ins.md](check-ins.md).
+
 ## Non-goals
 
 - No app, no server, no accounts.
@@ -483,7 +490,10 @@ The day strip names the best spot, its hours and the wind direction; the phone t
 - **Forecast vs actual, and patterns:** a script reads `data/` (forecast runs and readings) and works out how far off the forecast is per spot, wind direction and lead time, and patterns such as "the wind backs northerly in spring afternoons" (likely sea breeze). Results as a static page. ERDDAP's buoy history and Open-Meteo's historical forecast API let this start on past years.
 - Day length in the best box, e.g. `9 h 18 of light, 4 min less than yesterday`.
 - A faint sun arc behind the tide chart, with the sun at the current time on today's page.
-- **Crew session log** (where, when, how it was) to tune thresholds per spot. Store each report next to the forecast run that covered it, e.g. Arklow on 4 Nov 2026, 15:45–16:30: "full on chop, shore break medium, stable wind, 4.5–5.0 m, 3/5 for average+ riders, 0/5 for beginners". These reports are what any score below would be checked against.
+- **Crew session log**: specced as slice 14 ([session-log.md](session-log.md)).
+- **Checking the meters:** once there are beach readings (FR-19.6), compare them by meter (FR-19.7), against each other on the same day and spot and against the forecast, to see which meters read high or low and how far the beach is off the forecast per spot and wind direction.
+- **Beach readings in the table:** show readings from the beach (FR-19.6) in the day table's cells, under the spot's forecast, like the buoy rows (slice 11).
+- **Off the land:** when the wind blows from the land side of a spot's range (e.g. SW at Buckroney), the forecast read 3–5 km out (FR-1.11) overstates the beach: on 29 Nov 2026 it said 12–15 kn and the beach had 3–10. Flag those windows or lower the wind, once beach readings show by how much.
 - **Last light (proposed change to FR-1.2):** an hour now counts only if it ends by sunset − 30 min, so on 4 Nov 2026 (sunset 16:48) the Arklow window ended at 16:00 while a crew member rode 15:45–16:30. Option: end the last window at sunset − 30 min (16:18) instead of dropping the whole hour, or make the margin smaller.
 - **Spot notes (local knowledge):** a few lines per spot in `spots.yaml`, written by riders who know it, keyed by wind direction or sea state where it matters (e.g. "Arklow: shore break makes getting out tricky with an easterly sea", "sheltered in a SW"). Shown on the spot and day pages next to the forecast.
 - **Say why, in words:** turn data we already have into a short reason per window: chop vs waves (height and period: 1 m at 4 s is wind chop, no swell), gusty vs steady (gust minus base), how long the wind has been blowing from this direction (hours before the window), shore break. E.g. "Full on chop, steady ENE since morning, careful getting out."
@@ -494,4 +504,4 @@ The day strip names the best spot, its hours and the wind direction; the phone t
 - Seasonal notes from the spot guide to test against the data, e.g. Arklow spring north-westerlies that last for weeks, mostly southerly summers.
 - Animated wind map, or a full wind field over the sea.
 - WhatsApp images and groups through Meta's official Cloud API.
-- **Who logged it, for real:** if the session log (slice 14) is ever abused or the crew grows, give each person their own link with a secret token (or a real login) instead of a free nickname.
+- **Who logged it, for real:** slice 18 approves phones, not people (FR-18.4). If that's ever not enough, give each person their own link with a secret token, or a real login.

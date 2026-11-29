@@ -1,5 +1,7 @@
 # Session log spec
 
+Status: **done** as a spec, not built yet. Don't add to this file: new ideas or changes go in a **new spec file** (as [check-ins.md](check-ins.md) did for slices 18–19), and only a one-line note goes here on each FR they change.
+
 Part of the [wing-alert spec](wing-alert.md), split out so it can change without touching the main file. Same rules: requirement IDs (`FR-14.x`, `FR-15.x`) are unique across both files, and "Setup David does once" stays in the main spec.
 
 ## Slice 14: Session log
@@ -54,25 +56,25 @@ Notes  ┌───────────────────────�
 
 For now this is just the crew, so we trust each other: no accounts, no passwords, no tokens. Login can come later if we ever need it ([Future work](wing-alert.md#future-work)).
 
-- **FR-14.1** The first time you open the log page, it asks for a **nickname** (1–20 letters, digits, `-` or `_`) and keeps it in the phone's browser (`localStorage`). Every later report uses it; "change" next to it lets you pick another. Nicknames aren't checked or reserved.
-- **FR-14.2** The log page is at `/log/` on the site and **isn't linked from any page**. Only people who are sent the link can find it easily. The repo is public, so this keeps casual visitors out, not someone who reads the source; the guards in FR-14.7 cover the rest.
+- **FR-14.1** The first time you open the log page, it asks for a **nickname** (1–20 letters, digits, `-` or `_`) and keeps it in the phone's browser (`localStorage`). Every later report uses it; "change" next to it lets you pick another. Nicknames aren't checked or reserved. *Slice 18 allows names too (FR-18.2).*
+- **FR-14.2** The log page is at `/log/` on the site and **isn't linked from any page**. Only people who are sent the link can find it easily. The repo is public, so this keeps casual visitors out, not someone who reads the source; the guards in FR-14.7 cover the rest. *Slice 18 makes the page open and linked (FR-18.1).*
 
 ### Logging a session
 
 - **FR-14.3** **The link in the alert:** every WhatsApp alert ends with `Went out? Log it: https://daplein.github.io/wing-alert/log/?spot=arklow&day=2026-11-04&from=14&to=16`, for the alert's best window. The page fills in the spot, day and times from the link; with no link values it picks today, the last spot used, and no times.
-- **FR-14.4** **A report** is: spot (from `spots.yaml`, or "other" with a place name), day, start and end time (optional), a rating 1–5 or **"Looked, didn't go out"** (stored as 0, because the days we skip matter as much as the good ones), wing size in m (optional), and a free-text note (optional, up to 1000 characters). Only the spot, day and rating are required, so a report can be two taps.
+- **FR-14.4** **A report** is: spot (from `spots.yaml`, or "other" with a place name), day, start and end time (optional), a rating 1–5 or **"Looked, didn't go out"** (stored as 0, because the days we skip matter as much as the good ones), wing size in m (optional), and a free-text note (optional, up to 1000 characters). Only the spot, day and rating are required, so a report can be two taps. *Slice 19 adds "Wind check only" with no rating, and wind readings (FR-19.5, FR-19.6).*
 - **FR-14.5** **The note is free text on purpose.** Riders type or dictate it with the phone keyboard's microphone; there are no fields for chop, shore break or gusts. The text is always kept as written; slice 15 reads the fields out of it.
-- **FR-14.6** **Fixing a report:** the page remembers the reports it sent (their ids, in `localStorage`). Sending again from the same phone for the same spot and day replaces the earlier report, for up to 7 days. Anything else (deleting one, fixing an old one) David does by hand in `data/sessions/`.
+- **FR-14.6** **Fixing a report:** the page remembers the reports it sent (their ids, in `localStorage`). Sending again from the same phone for the same spot and day replaces the earlier report, for up to 7 days. Anything else (deleting one, fixing an old one) David does by hand in `data/sessions/`. *Slice 18 ties changes to a phone key (FR-18.3).*
 
 ### Storing it
 
-- **FR-14.7** The Worker answers `POST /sessions` and **checks every report** before storing it: the spot is known (or "other" with a place name up to 40 characters), the day is today or up to 7 days back, the rating is 0–5, the wing is 1–15 m, the times are in order, the note is no longer than 1000 characters, and the nickname follows FR-14.1. Anything else gets a 400 with the reason, and the page shows it. These guards are there from day one:
+- **FR-14.7** The Worker answers `POST /sessions` and **checks every report** before storing it: the spot is known (or "other" with a place name up to 40 characters), the day is today or up to 7 days back, the rating is 0–5, the wing is 1–15 m, the times are in order, the note is no longer than 1000 characters, and the nickname follows FR-14.1. Anything else gets a 400 with the reason, and the page shows it. These guards are there from day one: *Slice 18 adds the bot check and phone approval and raises the cap to 100 (FR-18.6, FR-18.7).*
   - At most 50 reports a day across everyone. More than that is abuse or a bug, so the Worker answers 429 and logs it.
   - A Worker variable `SESSIONS_OPEN`; set it to `false` and the Worker refuses every report (the page says logging is closed). That's the off switch if it's ever abused.
   - CORS only allows the Pages site, so other web pages can't post from a visitor's browser.
 - **FR-14.8** Reports are stored in Cloudflare KV under one key per day (`sessions:2026-11-04`, the day of the session), each with an `id`, the fields above, `who` (nickname) and `sent` (UTC). Times are stored in UTC, like the readings ([FR-10.8](wing-alert.md#slice-10-live-readings)); the page converts them from and to Irish time. Keys expire 14 days after their last write; git keeps the history (FR-14.9).
-- **FR-14.9** The Worker answers `GET /sessions?day=2026-11-04` like `/obs` ([FR-10.5](wing-alert.md#slice-10-live-readings)): public JSON, CORS `*`, cached 5 minutes. The daily job fetches the last 8 days and merges them into `data/sessions/<day>.json` by `id`, so a replaced report (FR-14.6) replaces the old one. If the Worker doesn't answer, the run carries on without them.
-- **FR-14.10** **What's never stored:** IP addresses, phone numbers, real names. The nickname is all we know about who sent a report.
+- **FR-14.9** The Worker answers `GET /sessions?day=2026-11-04` like `/obs` ([FR-10.5](wing-alert.md#slice-10-live-readings)): public JSON, CORS `*`, cached 5 minutes. The daily job fetches the last 8 days and merges them into `data/sessions/<day>.json` by `id`, so a replaced report (FR-14.6) replaces the old one. If the Worker doesn't answer, the run carries on without them. *Slice 18 returns approved reports only; slice 19 caches 1 minute (FR-18.7, FR-19.3).*
+- **FR-14.10** **What's never stored:** IP addresses, phone numbers, real names. The nickname is all we know about who sent a report. *Slice 18 adds phone keys (FR-18.7).*
 
 ### How it joins up with the forecast
 
@@ -117,7 +119,7 @@ erDiagram
 
 ### Showing it
 
-- **FR-14.12** **Sessions on the day page:** under the table, a "Sessions" list for that day, one line per report, newest first: spot, times, rating as stars (or "looked, didn't go out"), wing, nickname and note, e.g. `Arklow 15:45–16:30 · ★★★ · 4.5 m · dave: full on chop, shore break medium…`. Hidden when there are none. Past days are built from `data/sessions/`; today's page also fetches `/sessions` when it opens, like the Now line ([FR-11.4](wing-alert.md#slice-11-measured-rows-and-now)).
+- **FR-14.12** **Sessions on the day page:** under the table, a "Sessions" list for that day, one line per report, newest first: spot, times, rating as stars (or "looked, didn't go out"), wing, nickname and note, e.g. `Arklow 15:45–16:30 · ★★★ · 4.5 m · dave: full on chop, shore break medium…`. Hidden when there are none. Past days are built from `data/sessions/`; today's page also fetches `/sessions` when it opens, like the Now line ([FR-11.4](wing-alert.md#slice-11-measured-rows-and-now)). *Slice 19 renames it "From the beach" and adds readings (FR-19.9).*
 - **FR-14.13** In the table, the hours a report covers get a thin marker under the spot's row, so you can read the forecast and the readings for exactly the time someone was out.
 
 ## Slice 15: Reading the notes

@@ -5,7 +5,7 @@ Personal, open-source project: a scheduled GitHub Action that checks wingfoiling
 ## How we work
 
 - **Spec first.** Behaviour changes go into the spec (and get agreed) before code. If the code needs to differ from the spec, say so and update the spec in the same PR.
-- **One spec file per new feature** in `docs/specs/`, slice numbers and FR IDs carrying on from the last. Link it from the main spec's list, and add a one-line note to any older FR it changes. Ideas still go to the main spec's "Future work".
+- **One spec file per new feature** in `docs/specs/`, with slice numbers and FR IDs carrying on from the last. This holds even when the feature builds on a spec that isn't built yet: never grow an existing spec with new asks. A spec marked done is closed, except for a one-line note on each of its FRs that a later spec changes. Link the new file from the main spec's list. Ideas still go to the main spec's "Future work".
 - **One branch and one PR per slice** (see the spec's slice table). Merge with a merge commit, not squash.
 - **Merge as you go.** David gave standing approval (2026-11-01): once a PR's work is done and tests pass, merge it (merge commit) without asking. Say what was merged in the wrap-up.
 - **Keep it simple.** Build what the spec asks; put ideas in the spec's "Future work" instead of building them.
