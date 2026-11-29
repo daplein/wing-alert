@@ -17,6 +17,7 @@ from wing_alert.sessions import (
     SessionError,
     load_sessions,
     merge_reports,
+    note_waiting,
 )
 from wing_alert.state import AlertState
 
@@ -75,9 +76,15 @@ def test_fr_14_9_load_sessions_by_day(tmp_path):
 
 
 class FakeSessions:
-    def __init__(self, fail: bool = False) -> None:
+    def __init__(self, fail: bool = False, waiting: int = 0) -> None:
         self.days: list[date] = []
         self._fail = fail
+        self._waiting = waiting
+
+    def waiting_phones(self, day: date) -> int:
+        if self._waiting < 0:
+            raise SessionError(f"No session reports for {day}: down")
+        return self._waiting
 
     def fetch(self, day: date) -> list[dict]:
         self.days.append(day)
@@ -91,7 +98,7 @@ class NoForecasts:
         raise AssertionError("not needed")
 
 
-def _job(tmp_path, sessions) -> DailyJob:
+def _job(tmp_path, sessions, summary=None) -> DailyJob:
     return DailyJob(
         [],
         SETTINGS,
@@ -101,6 +108,7 @@ def _job(tmp_path, sessions) -> DailyJob:
         persist=False,
         sessions=sessions,
         session_archive=SessionArchive(tmp_path / "sessions"),
+        summary=summary,
     )
 
 
@@ -117,6 +125,39 @@ def test_fr_14_9_daily_job_carries_on_without_the_worker(tmp_path, capsys):
     assert _job(tmp_path, sessions).run(datetime(2026, 11, 29, 17)) is None
     assert sessions.days == [DAY]
     assert "No session reports for 2026-11-29: down" in capsys.readouterr().err
+
+
+@respx.mock
+def test_fr_18_5_client_reads_the_waiting_count():
+    respx.get(SESSIONS_URL).respond(json={"day": "2026-11-29", "sessions": [], "waiting": 2})
+    with httpx.Client() as http:
+        assert SessionClient(http).waiting_phones(DAY) == 2
+
+
+@respx.mock
+def test_fr_18_5_an_older_worker_without_the_count_means_none_waiting():
+    respx.get(SESSIONS_URL).respond(json={"day": "2026-11-29", "sessions": []})
+    with httpx.Client() as http:
+        assert SessionClient(http).waiting_phones(DAY) == 0
+
+
+def test_fr_18_5_run_summary_counts_waiting_phones(tmp_path, capsys):
+    summary = tmp_path / "summary.md"
+    _job(tmp_path, FakeSessions(waiting=2), summary).run(datetime(2026, 11, 29, 17))
+    assert summary.read_text() == "2 phones waiting for approval\n"
+    assert "2 phones waiting for approval" in capsys.readouterr().out
+
+
+def test_fr_18_5_nothing_said_when_no_phone_waits(tmp_path):
+    summary = tmp_path / "summary.md"
+    _job(tmp_path, FakeSessions(), summary).run(datetime(2026, 11, 29, 17))
+    assert not summary.exists()
+    assert note_waiting(1, None) == "1 phone waiting for approval"
+
+
+def test_fr_18_5_no_count_if_the_worker_fails(tmp_path, capsys):
+    _job(tmp_path, FakeSessions(waiting=-1)).run(datetime(2026, 11, 29, 17))
+    assert "down" in capsys.readouterr().err
 
 
 def test_fr_14_7_worker_knows_every_spot_in_the_config():

@@ -1,93 +1,86 @@
-// Session reports: POST to log one, GET to read a day (FR-14.6 to FR-14.9).
+// Session reports: POST to log one, GET to read a day (FR-14.6 to FR-14.9, FR-18.3 to FR-18.7).
 import { checkReport } from "./check.js";
+import { allowedOrigin, readHeaders, reply, utcMinute, writeHeaders } from "./http.js";
+import { loadPhones, notePhone, phoneId, statusOf, waitingCount } from "./phones.js";
+import { irishDay, readReports, writeReports } from "./store.js";
+import { passesBotCheck } from "./turnstile.js";
 
-const KEEP_SECONDS = 14 * 24 * 3600;
-const DAILY_CAP = 50;
+const DAILY_CAP = 100;
+const WAITING_CAP = 20;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-export async function answerSessions(request, env, now = new Date()) {
+export async function answerSessions(request, env, now = new Date(), fetchFn = fetch) {
   const origin = allowedOrigin(request, env);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: writeHeaders(origin) });
-  if (request.method === "POST") return logReport(request, env, now, origin);
+  if (request.method === "POST") return logReport(request, env, now, origin, fetchFn);
   if (request.method === "GET") return readDay(new URL(request.url), env.OBS);
   return reply({ error: "Use GET or POST" }, 405, readHeaders());
 }
 
-async function logReport(request, env, now, origin) {
+async function logReport(request, env, now, origin, fetchFn) {
   const headers = writeHeaders(origin);
-  if (!origin) return reply({ error: "Not allowed from this site" }, 403, headers);
-  if (env.SESSIONS_OPEN === "false") return reply({ error: "Logging is closed for now" }, 503, headers);
   const body = await request.json().catch(() => null);
-  const checked = checkReport(body, irishDay(now));
-  if (checked.error) return reply({ error: checked.error }, 400, headers);
-  if (!(await underCap(env.OBS, now))) {
-    console.warn("Session cap reached: more than 50 reports today");
-    return reply({ error: "Too many reports today, try tomorrow" }, 429, headers);
-  }
-  const id = await store(env.OBS, body.day, body.id, { ...checked.report, sent: utcMinute(now) });
-  return reply({ id }, 200, headers);
+  const vetted = await vet(body, env, now, origin, fetchFn);
+  if (vetted.error) return reply({ error: vetted.error }, vetted.status, headers);
+  const { phone, phones, report } = vetted;
+  const status = statusOf(phones, phone);
+  if (!(await underCap(env.OBS, now, status))) return reply({ error: "Too many reports today, try tomorrow" }, 429, headers);
+  const saved = await store(env.OBS, body.day, body.id, phone, { ...report, sent: utcMinute(now) });
+  if (!saved) return reply({ error: "Only the phone that sent a report can change it" }, 403, headers);
+  await notePhone(env.OBS, phones, phone, report.who, now);
+  return reply({ id: saved, phone: status }, 200, headers);
 }
 
-// At most DAILY_CAP writes a day across everyone (FR-14.7).
-async function underCap(kv, now) {
-  const key = `sessions-count:${utcMinute(now).slice(0, 10)}`;
-  const count = Number((await kv.get(key)) ?? 0);
-  if (count >= DAILY_CAP) return false;
-  await kv.put(key, String(count + 1), { expirationTtl: 2 * 24 * 3600 });
+// The checks in order: who may write at all, the bot check, the phone, then the report
+// (FR-18.6). Returns { status, error } or what to store.
+async function vet(body, env, now, origin, fetchFn) {
+  if (!origin) return { status: 403, error: "Not allowed from this site" };
+  if (env.SESSIONS_OPEN === "false") return { status: 503, error: "Logging is closed for now" };
+  if (!(await passesBotCheck(body?.turnstile, env.TURNSTILE_SECRET, fetchFn))) {
+    return { status: 403, error: "The bot check failed: reload the page and try again" };
+  }
+  const phone = await phoneId(body?.key);
+  if (!phone) return { status: 400, error: "No phone key: reload the page and try again" };
+  const phones = await loadPhones(env.OBS);
+  if (statusOf(phones, phone) === "blocked") return { status: 403, error: "This phone can't send reports" };
+  const checked = checkReport(body, irishDay(now));
+  return checked.error ? { status: 400, error: checked.error } : { phone, phones, report: checked.report };
+}
+
+// At most DAILY_CAP writes a day, of which WAITING_CAP from waiting phones (FR-18.7).
+async function underCap(kv, now, status) {
+  const day = utcMinute(now).slice(0, 10);
+  const counts = { all: `sessions-count:${day}`, waiting: `sessions-waiting:${day}` };
+  const all = Number((await kv.get(counts.all)) ?? 0);
+  const waiting = Number((await kv.get(counts.waiting)) ?? 0);
+  if (all >= DAILY_CAP || (status === "waiting" && waiting >= WAITING_CAP)) {
+    console.warn(`Session cap reached: ${all} reports today, ${waiting} from waiting phones`);
+    return false;
+  }
+  const keep = { expirationTtl: 2 * 24 * 3600 };
+  await kv.put(counts.all, String(all + 1), keep);
+  if (status === "waiting") await kv.put(counts.waiting, String(waiting + 1), keep);
   return true;
 }
 
-// Sending again with the id the page got back replaces that report (FR-14.6).
-export async function store(kv, day, id, report) {
-  const stored = (await kv.get(dayKey(day), "json")) ?? [];
-  const known = typeof id === "string" && stored.some((old) => old.id === id);
-  const keepId = known ? id : crypto.randomUUID();
-  const others = stored.filter((old) => old.id !== keepId);
-  await kv.put(dayKey(day), JSON.stringify([...others, { id: keepId, ...report }]), {
-    expirationTtl: KEEP_SECONDS,
-  });
+// Sending again with the id the page got back replaces that report, but only from the
+// phone that sent it (FR-14.6, FR-18.3). Returns the id, or null for someone else's.
+export async function store(kv, day, id, phone, report) {
+  const stored = await readReports(kv, day);
+  const old = typeof id === "string" ? stored.find((report) => report.id === id) : undefined;
+  if (old && old.phone !== phone) return null;
+  const keepId = old ? id : crypto.randomUUID();
+  await writeReports(kv, day, [...stored.filter((report) => report.id !== keepId), { id: keepId, ...report, phone }]);
   return keepId;
 }
 
+// Approved phones' reports only, without the phone's id (FR-18.7); reports from before
+// slice 18 have no phone and stay public. `waiting` counts phones for the daily run (FR-18.5).
 async function readDay(url, kv) {
   const day = url.searchParams.get("day") ?? "";
   if (!DAY.test(day)) return reply({ error: "Use /sessions?day=YYYY-MM-DD" }, 400, readHeaders());
-  const sessions = (await kv.get(dayKey(day), "json")) ?? [];
-  return reply({ day, sessions }, 200, readHeaders());
-}
-
-// Writes only from the Pages site (FR-14.7); ALLOWED_ORIGINS adds a local one for testing.
-function allowedOrigin(request, env) {
-  const origin = request.headers.get("Origin") ?? "";
-  const allowed = (env.ALLOWED_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean);
-  return allowed.includes(origin) ? origin : null;
-}
-
-function writeHeaders(origin) {
-  return {
-    "Content-Type": "application/json",
-    ...(origin ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : {}),
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-  };
-}
-
-function readHeaders() {
-  return { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" };
-}
-
-function reply(body, status, headers) {
-  return new Response(JSON.stringify(body), { status, headers });
-}
-
-export function irishDay(now) {
-  return now.toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" });
-}
-
-function utcMinute(now) {
-  return now.toISOString().slice(0, 16) + "Z";
-}
-
-function dayKey(day) {
-  return `sessions:${day}`;
+  const [reports, phones] = await Promise.all([readReports(kv, day), loadPhones(kv)]);
+  const shown = reports.filter((report) => !report.phone || statusOf(phones, report.phone) === "approved");
+  const sessions = shown.map(({ phone: _, ...report }) => report);
+  return reply({ day, sessions, waiting: waitingCount(phones) }, 200, readHeaders());
 }

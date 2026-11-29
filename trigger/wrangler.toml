@@ -20,6 +20,8 @@ id = "3f18538b40c64f4f9b89ad1bbbacb190"
 
 # Session reports (slice 14): only the Pages site may post (FR-14.7).
 # Set SESSIONS_OPEN to "false" to refuse every report.
+# Slice 18 secrets: TURNSTILE_SECRET (the bot check) and ADMIN_TOKEN (the approve
+# page), set with `npx wrangler secret put`. Locally they go in the git-ignored .dev.vars.
 [vars]
 ALLOWED_ORIGINS = "https://daplein.github.io"
 SESSIONS_OPEN = "true"

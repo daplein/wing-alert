@@ -113,13 +113,40 @@ def test_fr_14_13_marker_under_the_hours_someone_was_out(tmp_path):
     assert "someone was out" in page
 
 
-def test_fr_14_2_log_page_exists_but_isnt_linked(tmp_path):
+def test_fr_18_1_log_page_is_linked_from_every_page(tmp_path):
     out = build(tmp_path)
     log = (out / "log/index.html").read_text()
-    assert 'name="robots" content="noindex"' in log
+    assert 'name="robots"' not in log
     assert 'data-url="http://w/s"' in log and (out / "log.js").exists()
     assert '<option value="arklow">Arklow South Beach</option>' in log
     assert '<option value="other">' in log
     for page in out.rglob("*.html"):
-        if page.parent.name != "log":
-            assert "/log/" not in page.read_text() and 'href="log/' not in page.read_text()
+        assert re.search(r'<nav>.*href="(\.\./)*log/">Log</a>', page.read_text()), page
+
+
+def test_fr_18_2_log_page_asks_for_a_name_or_nickname(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    assert "Name or nickname" in log
+    assert "a nickname is fine" in log
+    assert "public on the site, under your name" in log
+
+
+def test_fr_18_6_log_page_loads_turnstile_with_the_site_key(tmp_path):
+    run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [18]))], SETTINGS)
+    builder = SiteBuilder(
+        make_env(), [ARKLOW], tmp_path, sessions_url="http://w/s", turnstile_site_key="0xKEY"
+    )
+    builder.build([run], tmp_path / "site")
+    log = (tmp_path / "site/log/index.html").read_text()
+    assert "challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" in log
+    assert 'data-turnstile="0xKEY"' in log
+
+
+def test_fr_18_5_approve_page_exists_but_isnt_linked(tmp_path):
+    out = build(tmp_path)
+    approve = (out / "log/approve/index.html").read_text()
+    assert 'name="robots" content="noindex"' in approve
+    assert 'data-worker="http://w"' in approve and (out / "approve.js").exists()
+    assert '"arklow": "Arklow South Beach"' in approve
+    for page in out.rglob("*.html"):
+        assert "approve/" not in page.read_text() or page.parent.name == "approve"

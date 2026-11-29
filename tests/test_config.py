@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -18,7 +19,7 @@ def test_fr_1_1_loads_the_repo_config():
     settings = load_settings(REPO_CONFIG / "settings.yaml")
     assert [s.id for s in spots][:2] == ["arklow", "ennereilly"]
     assert next(s for s in spots if s.id == "seapoint").sheltered
-    assert settings == Settings()
+    assert replace(settings, turnstile_site_key="") == Settings()
 
 
 def test_fr_1_1_parses_a_spot(tmp_path):
@@ -97,3 +98,14 @@ def test_fr_11_6_station_links_need_a_source_and_a_page(tmp_path):
         load_station_links(path)
     path.write_text("m2: {source: Marine Institute, page: https://marine.ie}")
     assert load_station_links(path)["m2"]["page"] == "https://marine.ie"
+
+
+def test_fr_18_6_turnstile_site_key_is_a_text_setting(tmp_path):
+    path = tmp_path / "settings.yaml"
+    path.write_text('min_wind: 10\nturnstile_site_key: "0x4AAAAAAA"\n')
+    assert load_settings(path).turnstile_site_key == "0x4AAAAAAA"
+    path.write_text("turnstile_site_key: 0x4AAAAAAA\n")
+    with pytest.raises(ConfigError, match="in quotes"):
+        load_settings(path)
+    real = Path(__file__).parent.parent / "config/settings.yaml"
+    assert load_settings(real).turnstile_site_key

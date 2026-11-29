@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Wing alert · Log a session{% endblock %}
-{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block head %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>{% endblock %}
 {% block content %}
-{# Not linked from any page: only people sent the link find it (FR-14.2). #}
+{# Open to anyone (FR-18.1): a new phone's reports wait for David's OK (FR-18.4). #}
 <form class="log" novalidate>
   <h1>Log a session <span class="you" hidden>you: <b></b> <button type="button" class="link change">change</button></span></h1>
 
-  <label class="nickname">Nickname
-    <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave" pattern="[A-Za-z0-9_-]{1,20}">
-    <small>1–20 letters, digits, - or _. Kept on this phone.</small>
+  <label class="nickname">Name or nickname
+    <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave">
+    <small>Shown on the site, so a nickname is fine. Up to 20 letters, digits, spaces, - _ or '. Kept on this phone.</small>
   </label>
 
   <div class="pair">
@@ -39,10 +39,11 @@
     <textarea name="note" maxlength="1000" rows="4" placeholder="Chop, shore break, gusts, who it suits… type or dictate"></textarea>
   </label>
 
-  <p class="public">Everything here is public on the site, under your nickname.</p>
+  <p class="public">Everything here is public on the site, under your name.</p>
+  <div class="bot-check"></div>
   <p class="again" hidden></p>
   <button type="submit" class="send">Send</button>
   <p class="status" role="status"></p>
 </form>
-<script src="{{ root }}log.js" data-url="{{ sessions_url }}"></script>
+<script src="{{ root }}log.js" data-url="{{ sessions_url }}" data-turnstile="{{ turnstile_site_key }}"></script>
 {% endblock %}

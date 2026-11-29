@@ -31,6 +31,9 @@ class Spot:
         return self.wind_at or (self.lat, self.lon)
 
 
+TEXT_SETTINGS = {"turnstile_site_key"}
+
+
 @dataclass(frozen=True)
 class Settings:
     min_wind: float = 10
@@ -44,6 +47,7 @@ class Settings:
     long_period_s: float = 10
     forecast_days: int = 4
     alert_days: int = 2
+    turnstile_site_key: str = ""  # public; the log page's bot check (FR-18.6)
 
 
 def load_spots(path: Path) -> list[Spot]:
@@ -62,7 +66,7 @@ def load_settings(path: Path) -> Settings:
     unknown = set(raw) - set(Settings.__dataclass_fields__)
     if unknown:
         raise ConfigError(f"{path}: unknown settings {sorted(unknown)}")
-    settings = Settings(**{key: _number(value, key, path) for key, value in raw.items()})
+    settings = Settings(**{key: _setting(key, value, path) for key, value in raw.items()})
     _check_settings(settings, path)
     return settings
 
@@ -114,6 +118,14 @@ def _parse_spot(item: Any, path: Path) -> Spot:
 def _number(value: Any, name: str, path: Path) -> float:
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise ConfigError(f"{path}: {name} must be a number, got {value!r}")
+    return value
+
+
+def _setting(key: str, value: Any, path: Path) -> float | str:
+    if key not in TEXT_SETTINGS:
+        return _number(value, key, path)
+    if not isinstance(value, str):  # an unquoted 0x4AAA… key reads as a hex number
+        raise ConfigError(f"{path}: {key} must be text in quotes, got {value!r}")
     return value
 
 
