@@ -29,6 +29,7 @@ from wing_alert.sessions import (
     SessionArchive,
     SessionClient,
     SessionError,
+    note_waiting,
 )
 from wing_alert.shorebreak import rate_window
 from wing_alert.site import SITE_URL, day_url, log_url
@@ -60,6 +61,7 @@ class DailyJob:
         obs_archive: ObservationArchive | None = None,
         sessions: SessionClient | None = None,
         session_archive: SessionArchive | None = None,
+        summary: Path | None = None,
     ) -> None:
         self._spots = spots
         self._settings = settings
@@ -75,6 +77,7 @@ class DailyJob:
         self._obs_archive = obs_archive
         self._sessions = sessions
         self._session_archive = session_archive
+        self._summary = summary
 
     def run(self, now: datetime) -> str | None:
         """Archive the forecast, then alert on new or changed windows.
@@ -113,6 +116,13 @@ class DailyJob:
             except SessionError as error:
                 print(error, file=sys.stderr)
                 return
+        self._note_waiting(now)
+
+    def _note_waiting(self, now: datetime) -> None:
+        try:
+            note_waiting(self._sessions.waiting_phones(now.date()), self._summary)
+        except SessionError as error:
+            print(error, file=sys.stderr)
 
     def _station_tides(self, now: datetime) -> dict[str, StationTides]:
         """Each station once per run; a failing one is left out (FR-6.7)."""
@@ -203,7 +213,14 @@ def build_job(args: argparse.Namespace, http: httpx.Client) -> DailyJob:
         obs_archive=None if args.dry_run else ObservationArchive(args.data / "obs"),
         sessions=SessionClient(http, args.sessions_url),
         session_archive=None if args.dry_run else SessionArchive(args.data / "sessions"),
+        summary=_summary_file(),
     )
+
+
+def _summary_file() -> Path | None:
+    """GitHub Actions' run summary, where the waiting phones are counted (FR-18.5)."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    return Path(path) if path else None
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:

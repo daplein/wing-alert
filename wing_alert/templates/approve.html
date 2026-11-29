@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Wing alert · Approve phones{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+{# Not linked from any page: David approves or blocks phones here (FR-18.5). #}
+<section class="approve">
+  <h1>Approve phones</h1>
+  <form class="token" hidden>
+    <label>Admin token <input name="token" type="password" autocomplete="current-password"></label>
+    <button type="submit">Open</button>
+    <small>Kept on this phone after the first time.</small>
+  </form>
+  <div class="lists" hidden>
+    {% for status, title in [("waiting", "Waiting"), ("approved", "Approved"), ("blocked", "Blocked")] %}
+    <h2>{{ title }} <span class="count" data-count="{{ status }}"></span></h2>
+    <ul class="phones" data-status="{{ status }}"></ul>
+    {% endfor %}
+    <button type="button" class="link forget">Forget the token on this phone</button>
+  </div>
+  <p class="status" role="status"></p>
+</section>
+<script type="application/json" id="spot-names">{{ spot_names | tojson }}</script>
+<script src="{{ root }}approve.js" data-worker="{{ worker_url }}"></script>
+{% endblock %}

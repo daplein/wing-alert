@@ -10,3 +10,6 @@ _site/
 .DS_Store
 .wrangler/
 node_modules/
+
+# Local Worker secrets for wrangler dev
+.dev.vars

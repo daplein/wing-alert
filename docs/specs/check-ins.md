@@ -1,6 +1,6 @@
 # Check-ins and beach reports
 
-Status: **proposed**, to agree before building.
+Status: **agreed** (29 Nov 2026). Slice 18 built.
 
 Part of the [wing-alert spec](wing-alert.md): slices 18–19. Requirement IDs (`FR-18.x`, `FR-19.x`) are unique across all spec files. Both build on the session log ([session-log.md](session-log.md), slice 14), so the order is 14, 18, 19. Each FR here that changes a slice 14 FR says so, and that FR has a one-line note pointing back.
 
@@ -49,8 +49,8 @@ Hiding the log page doesn't keep anyone out, because the repo is public. So the 
   - It asks once for the admin token (Worker secret `ADMIN_TOKEN`, then kept in that phone's `localStorage`).
   - It lists the waiting phones: name, when each first wrote, and its reports. Each has **Approve** and **Block**, and the approved and blocked lists can be changed back the same way.
   - The Worker answers `GET /phones` and `POST /phones/<hash>` only with the token.
-  - When phones are waiting, the daily run's GitHub Actions summary says so, e.g. `2 phones waiting for approval`: a count only, no names.
-- **FR-18.6** **Bot check:** every write carries a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token from the log page, in invisible mode. People see nothing, or at most a tick box, never a picture puzzle.
+  - When phones are waiting, the daily run's GitHub Actions summary says so, e.g. `2 phones waiting for approval`: a count only, no names. The count comes from `GET /sessions`, which carries a public `waiting` number next to the reports, so the daily job needs no token.
+- **FR-18.6** **Bot check:** every write carries a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token from the log page. The widget is in Managed mode and the page shows it only when Cloudflare wants an interaction, so people see nothing, or at most a tick box, never a picture puzzle. (Invisible mode would need a privacy policy that cites Cloudflare's Turnstile addendum; the site has none.)
   - The Worker checks the token with Cloudflare before anything else and refuses a write without a valid one.
   - Turnstile is free. Its site key is public and goes in `config/settings.yaml`; its secret is the Worker secret `TURNSTILE_SECRET`.
 - **FR-18.7** **Guards:**

@@ -12,7 +12,7 @@ import jinja2
 
 from wing_alert.archive import load_snapshots
 from wing_alert.coast import load_coast
-from wing_alert.config import Spot, load_spots, load_station_links
+from wing_alert.config import Spot, load_settings, load_spots, load_station_links
 from wing_alert.guides import guide_html, unforecast_guides
 from wing_alert.mapdata import coast_data, map_data
 from wing_alert.measured import (
@@ -31,7 +31,7 @@ from wing_alert.tidechart import tide_chart
 
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
-ASSETS = ("style.css", "logo.svg", "windmap.js", "log.js")
+ASSETS = ("style.css", "logo.svg", "windmap.js", "log.js", "approve.js")
 STRIP_BEFORE, STRIP_AFTER = 2, 3  # days either side of the current page in the day strip
 
 
@@ -60,12 +60,14 @@ class SiteBuilder:
         guides: Path,
         station_links: dict[str, dict[str, str]] | None = None,
         sessions_url: str = SESSIONS_URL,
+        turnstile_site_key: str = "",
     ) -> None:
         self._env = env
         self._spots = spots
         self._guides = guides
         self._links = station_links or {}
         self._sessions_url = sessions_url
+        self._turnstile_site_key = turnstile_site_key
         env.globals["live_sources"] = live_sources(self._links)
 
     def build(
@@ -151,12 +153,24 @@ class SiteBuilder:
         (out / "maps" / "coast.json").write_text(json.dumps(coast_data(load_coast())))
 
     def _write_log_page(self, out: Path) -> None:
-        """The log page: not linked from any page (FR-14.2)."""
-        (out / "log").mkdir(parents=True, exist_ok=True)
+        """The log page, open to anyone (FR-18.1), and the unlinked approve page (FR-18.5)."""
+        (out / "log" / "approve").mkdir(parents=True, exist_ok=True)
         html = self._env.get_template("log.html").render(
-            root="../", spots=self._spots, sessions_url=self._sessions_url
+            root="../",
+            spots=self._spots,
+            sessions_url=self._sessions_url,
+            turnstile_site_key=self._turnstile_site_key,
         )
         self._write(out / "log" / "index.html", html)
+        self._write_approve_page(out)
+
+    def _write_approve_page(self, out: Path) -> None:
+        approve = self._env.get_template("approve.html").render(
+            root="../../",
+            spot_names={spot.id: spot.name for spot in self._spots},
+            worker_url=self._sessions_url.rsplit("/", 1)[0],
+        )
+        self._write(out / "log" / "approve" / "index.html", approve)
 
     def _spots_page(self) -> str:
         guides = [(spot, guide_html(self._guides / f"{spot.id}.md")) for spot in self._spots]
@@ -410,7 +424,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
-    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url)
+    key = load_settings(args.config / "settings.yaml").turnstile_site_key
+    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")
     sessions = load_sessions(args.data / "sessions")

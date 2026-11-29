@@ -1,18 +1,48 @@
-/* The session log page (slice 14): a nickname kept on the phone, a short report sent to
-   the Worker. Times are typed in Irish time and sent in UTC (FR-14.8). */
+/* The session log page (slices 14 and 18): a name and a phone key kept on the phone, a
+   short report sent to the Worker with a bot check token. Times are typed in Irish time
+   and sent in UTC (FR-14.8). */
 (function () {
   "use strict";
-  var ZONE = "Europe/Dublin", DAYS_BACK = 7, NICK = /^[A-Za-z0-9_-]{1,20}$/;
-  var KEYS = { who: "wing-log-nickname", spot: "wing-log-spot", sent: "wing-log-sent" };
-  var url = document.currentScript.dataset.url;
+  var ZONE = "Europe/Dublin", DAYS_BACK = 7, NAME = /^[\p{L}\p{N} _'-]{1,20}$/u;
+  var KEYS = { who: "wing-log-nickname", spot: "wing-log-spot", sent: "wing-log-sent", phone: "wing-log-phone-key" };
+  var url = document.currentScript.dataset.url, siteKey = document.currentScript.dataset.turnstile;
   var form = document.querySelector("form.log"), f = form.elements;
-  var rating = null;
+  var rating = null, bot = { widget: null, pending: null };
 
   function $(selector) { return form.querySelector(selector); }
   function load(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
   }
   function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+  /* A random key made once per phone; the Worker keeps only its hash (FR-18.3). */
+  function phoneKey() {
+    var key = load(KEYS.phone, "");
+    if (/^[0-9a-f]{64}$/.test(key)) return key;
+    key = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(32)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    save(KEYS.phone, key);
+    return key;
+  }
+
+  /* A fresh Turnstile token for each write, invisible unless Cloudflare wants a tick (FR-18.6). */
+  function botToken() {
+    return new Promise(function (resolve, reject) {
+      if (!window.turnstile) return reject(new Error("the bot check hasn't loaded yet, try again in a moment"));
+      bot.pending = { resolve: resolve, reject: reject };
+      var box = $(".bot-check");
+      if (bot.widget === null) {
+        bot.widget = turnstile.render(box, { sitekey: siteKey, execution: "execute", appearance: "interaction-only",
+          callback: function (token) { settle(null, token); },
+          "error-callback": function () { settle(new Error("the bot check failed, reload the page")); } });
+      } else turnstile.reset(bot.widget);
+      turnstile.execute(box);
+    });
+  }
+  function settle(error, token) {
+    var pending = bot.pending;
+    bot.pending = null;
+    if (pending) error ? pending.reject(error) : pending.resolve(token);
+  }
 
   /* Irish date n days back, as YYYY-MM-DD. */
   function irishDay(back) {
@@ -84,7 +114,7 @@
     var day = f.day.value, wing = f.wing.value ? Number(f.wing.value) : null, old = earlier();
     return {
       id: old ? old.id : undefined,
-      who: f.who.value.trim(),
+      who: f.who.value.replace(/[\u2018\u2019]/g, "'").trim(),  /* phones type a curly apostrophe */
       spot: f.spot.value,
       place: f.spot.value === "other" ? f.place.value.trim() : undefined,
       day: day,
@@ -96,7 +126,7 @@
     };
   }
   function problem(r) {
-    if (!NICK.test(r.who)) return "Pick a nickname first: 1–20 letters, digits, - or _.";
+    if (!NAME.test(r.who)) return "Pick a name first: up to 20 letters, digits, spaces, - _ or '.";
     if (r.spot === "other" && !r.place) return "Which place? Type its name.";
     if (rating === null) return "How was it? Tap the stars, or 'Looked, didn't go out'.";
     if (r.start && r.end && r.start >= r.end) return "The end time is before the start.";
@@ -114,12 +144,18 @@
     if (why) return status(why, "bad");
     $(".send").disabled = true;
     status("Sending…");
-    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) })
+    r.key = phoneKey();
+    botToken()
+      .then(function (token) {
+        r.turnstile = token;
+        return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
+      })
       .then(function (response) { return response.json().then(function (body) { return { ok: response.ok, body: body }; }); })
       .then(function (answer) {
         if (!answer.ok) throw new Error(answer.body.error || "The server said no");
         remember(r, answer.body.id);
-        status("Sent, thanks! It's on today's page now and in the archive after the next run.", "good");
+        status(answer.body.phone === "waiting" ? "Thanks! Your first report shows once David has OK'd this phone."
+          : "Sent, thanks! It's on today's page now and in the archive after the next run.", "good");
         showEarlier();
       })
       .catch(function (error) { status("Not sent: " + error.message, "bad"); })

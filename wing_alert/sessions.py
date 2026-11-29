@@ -23,6 +23,13 @@ class SessionClient:
         self._url = url
 
     def fetch(self, day: date) -> list[Report]:
+        return self._answer(day)["sessions"]
+
+    def waiting_phones(self, day: date) -> int:
+        """How many phones wait for David's OK (FR-18.5): a count, no names."""
+        return int(self._answer(day).get("waiting") or 0)
+
+    def _answer(self, day: date) -> dict[str, Any]:
         try:
             response = self._http.get(self._url, params={"day": day.isoformat()})
             response.raise_for_status()
@@ -31,7 +38,7 @@ class SessionClient:
             raise SessionError(f"No session reports for {day}: {error}") from error
         if not isinstance(answer, dict) or not isinstance(answer.get("sessions"), list):
             raise SessionError(f"No session reports for {day}: unexpected answer")
-        return answer["sessions"]
+        return answer
 
 
 class SessionArchive:
@@ -64,3 +71,15 @@ def load_sessions(root: Path) -> dict[str, list[Report]]:
     return {
         path.stem: json.loads(path.read_text())["sessions"] for path in sorted(root.glob("*.json"))
     }
+
+
+def note_waiting(count: int, summary: Path | None) -> str | None:
+    """Tell David in the run's summary when phones wait for approval (FR-18.5)."""
+    if not count:
+        return None
+    line = f"{count} phone{'s' if count > 1 else ''} waiting for approval"
+    print(line)
+    if summary:
+        with summary.open("a") as out:
+            out.write(f"{line}\n")
+    return line
