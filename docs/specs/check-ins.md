@@ -35,7 +35,7 @@ Branch `feat/log-approval`.
 
 Hiding the log page doesn't keep anyone out, because the repo is public. So the page becomes open. Logging stays easy: no login and no picture puzzles. Instead, a phone's first report waits until David says it's OK, and Cloudflare's invisible bot check stops scripts.
 
-- **FR-18.1** **Open page:** `/log/` is linked from every page ("Log" in the header). Anyone can use it. *Changes FR-14.2, which kept it unlinked.*
+- **FR-18.1** **Open page:** `/log/` is linked from every page ("Log" in the header). Anyone can use it. *Changes FR-14.2, which kept it unlinked.* *Slice 21 adds links from today's page (FR-21.1, FR-21.2).*
 - **FR-18.2** **Name or nickname:** 1–20 characters, which can be letters in any language, digits, spaces, `-`, `_` or `'`. The page says names are public and a nickname is fine. *Changes FR-14.1, which allowed only letters, digits, `-` and `_`.*
 - **FR-18.3** **Phone key:** the first time a phone sends anything, the page makes a random phone key and keeps it in `localStorage`. Every write carries it. The Worker keeps only its SHA-256, as the phone's id, and only the phone that created a report can change it (403 otherwise). The key is never returned by `GET`, written to `data/` or logged.
   - *Why:* report ids are public once a page lists them, so without a key anyone could rewrite anyone's report.
@@ -45,7 +45,7 @@ Hiding the log page doesn't keep anyone out, because the repo is public. So the 
   - A phone's first write puts it on the list as waiting. Its reports are stored but kept off the site and out of `data/` until it's approved. The page tells the sender: "Thanks! Your first report shows once David has OK'd this phone."
   - Approved phones publish straight away. Blocked phones get a 403 on every write.
   - *Why per phone, not per IP address:* mobile networks change a phone's address all the time and share one address between many people, so an IP says little about who sent something. And we don't store IP addresses (FR-14.10).
-- **FR-18.5** **The approve page** is `/log/approve/`, which is not linked.
+- **FR-18.5** **The approve page** is `/log/approve/`, which is not linked. *Slice 21 adds every recent report, each with Delete (FR-21.5).*
   - It asks once for the admin token (Worker secret `ADMIN_TOKEN`, then kept in that phone's `localStorage`).
   - It lists the waiting phones: name, when each first wrote, and its reports. Each has **Approve** and **Block**, and the approved and blocked lists can be changed back the same way.
   - The Worker answers `GET /phones` and `POST /phones/<hash>` only with the token.
