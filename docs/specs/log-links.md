@@ -31,7 +31,7 @@ flowchart LR
 
 "Log" in every page's header is already there (FR-18.1). On top of that, today's page gets two shortcuts. "Today's page" means the page whose day is today in Irish time, checked in the browser like the live reports (FR-14.12). A page built in the afternoon is still on the site after midnight, and it mustn't offer to log a session on the wrong day.
 
-- **FR-21.1** **On the Best spot card:** a button that opens the log for the best window, with the same link values as the alert (FR-14.3): `/log/?spot=buckroney&day=2026-11-29&from=9&to=15`.
+- **FR-21.1** **On the Best spot card:** a button that opens the log for the best window, with the same link values as the alert (FR-14.3): `/log/?spot=buckroney&day=2026-11-29&from=9&to=15`. *Slice 22 makes the button follow whether you're out (FR-22.7).*
   - Until slice 19 lands it reads **Log a session**. From slice 19 it reads e.g. **I'm going out at Buckroney · Log a session**, and the log page opens with that spot ready for Going out.
   - No button when nothing is rideable.
 - **FR-21.2** **In the forecast table:** a small log button beside each spot's name opens `/log/?spot=<id>&day=<today>`. The spot's name still links to `spots.html#<id>`.

@@ -2,7 +2,7 @@
 
 Status: **agreed** (29 Nov 2026), to build.
 
-Part of the [wing-alert spec](wing-alert.md): slice 22. Requirement IDs (`FR-22.x`) are unique across all spec files. It changes the log page from slices 14 and 19 ([session-log.md](session-log.md), [check-ins.md](check-ins.md)); each FR it changes there has a one-line note pointing back.
+Part of the [wing-alert spec](wing-alert.md): slice 22. Requirement IDs (`FR-22.x`) are unique across all spec files. It changes the log page from slices 14 and 19, and today's log button from slice 21 ([log-links.md](log-links.md)) ([session-log.md](session-log.md), [check-ins.md](check-ins.md)); each FR it changes there has a one-line note pointing back.
 
 David tried slice 19 on his phone on 29 Nov 2026. The form had too many fields (times, wing, readings, meter, wind check), and he wouldn't bother filling them in himself. Going out after dark also started sessions that ended at once, so the page never showed Back in and let him go out again and again. This slice cuts the page down to **stars and a note**: everything else goes in the note, and slice 20 (Groq) can read it out later.
 
@@ -55,3 +55,9 @@ After **I'm done**, the same stars, "Looked, didn't go out" and note, with **Sen
   - Who it suits
 
   The prompt disappears as soon as you type, and the box grows to fit, so a dictated note is easy to read back.
+- **FR-22.7** **Today's page knows you're out:** the log button on the Best spot card (FR-21.1) follows the phone's state:
+  - not out, in daylight: **I'm going out at Buckroney · Log a session**;
+  - out (a session from this phone that hasn't dropped off): **You're out at Buckroney since 10:00 · I'm done**, opening the log page on I'm done;
+  - after dark (FR-22.1): **Log a session**.
+
+  *Changes FR-21.1.*
