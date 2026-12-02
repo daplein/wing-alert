@@ -151,6 +151,14 @@
     "direction": 303,
     "wave_height": 0.4,
     "wave_period": 5
+   },
+   {
+    "time": "2026-12-02T15:05Z",
+    "wind": 12,
+    "gust": 14,
+    "direction": 303,
+    "wave_height": 0.4,
+    "wave_period": 4
    }
   ],
   "east_pier": [
@@ -273,6 +281,14 @@
     "direction": 309.2,
     "wave_height": null,
     "wave_period": null
+   },
+   {
+    "time": "2026-12-02T15:06Z",
+    "wind": 12.3,
+    "gust": 14,
+    "direction": 306.4,
+    "wave_height": null,
+    "wave_period": null
    }
   ],
   "m2": [
@@ -387,6 +403,14 @@
     "direction": 342,
     "wave_height": 0.9,
     "wave_period": 3.5
+   },
+   {
+    "time": "2026-12-02T14:00Z",
+    "wind": 12.1,
+    "gust": 16.1,
+    "direction": 338,
+    "wave_height": 0.9,
+    "wave_period": 3.8
    }
   ],
   "m5": [
@@ -501,6 +525,14 @@
     "direction": 11,
     "wave_height": 2.5,
     "wave_period": 6.6
+   },
+   {
+    "time": "2026-12-02T14:00Z",
+    "wind": 16.3,
+    "gust": 21.9,
+    "direction": 19,
+    "wave_height": 2.2,
+    "wave_period": 6.2
    }
   ]
  }
