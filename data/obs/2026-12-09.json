@@ -1,0 +1,91 @@
+{
+ "day": "2026-12-09",
+ "about": [
+  {
+   "id": "east_pier",
+   "name": "East Pier",
+   "lat": 53.3002,
+   "lon": -6.1242,
+   "waves": false
+  },
+  {
+   "id": "dublin_bay",
+   "name": "Dublin Bay Buoy",
+   "lat": 53.3319,
+   "lon": -6.0774,
+   "waves": true
+  },
+  {
+   "id": "m2",
+   "name": "M2 buoy",
+   "lat": 53.4836,
+   "lon": -5.4302,
+   "waves": true
+  },
+  {
+   "id": "m5",
+   "name": "M5 buoy",
+   "lat": 51.6904,
+   "lon": -6.7043,
+   "waves": true
+  }
+ ],
+ "stations": {
+  "dublin_bay": [
+   {
+    "time": "2026-12-09T00:05Z",
+    "wind": 19,
+    "gust": 24,
+    "direction": 270,
+    "wave_height": 0.7,
+    "wave_period": 3
+   }
+  ],
+  "east_pier": [
+   {
+    "time": "2026-12-09T00:06Z",
+    "wind": 21.9,
+    "gust": 29.2,
+    "direction": 290.2,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-09T01:06Z",
+    "wind": 23.8,
+    "gust": 30.5,
+    "direction": 284.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-09T02:06Z",
+    "wind": 24.2,
+    "gust": 33.1,
+    "direction": 286.2,
+    "wave_height": null,
+    "wave_period": null
+   }
+  ],
+  "m2": [
+   {
+    "time": "2026-12-09T00:00Z",
+    "wind": 21.1,
+    "gust": 26.1,
+    "direction": 275,
+    "wave_height": 1.5,
+    "wave_period": 4.1
+   }
+  ],
+  "m5": [
+   {
+    "time": "2026-12-09T00:00Z",
+    "wind": 15.4,
+    "gust": 21.2,
+    "direction": 266,
+    "wave_height": 1.4,
+    "wave_period": 4.8
+   }
+  ]
+ }
+}
