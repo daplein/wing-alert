@@ -547,6 +547,22 @@
     "direction": 303,
     "wave_height": 1.6,
     "wave_period": 4.3
+   },
+   {
+    "time": "2026-12-10T22:00Z",
+    "wind": 21.1,
+    "gust": 26.4,
+    "direction": 309,
+    "wave_height": 1.5,
+    "wave_period": 4.6
+   },
+   {
+    "time": "2026-12-10T23:00Z",
+    "wind": 20.5,
+    "gust": 24.6,
+    "direction": 303,
+    "wave_height": 1.4,
+    "wave_period": 4.6
    }
   ],
   "m5": [
@@ -725,6 +741,22 @@
     "direction": 322,
     "wave_height": 2.5,
     "wave_period": 5.7
+   },
+   {
+    "time": "2026-12-10T22:00Z",
+    "wind": 19.4,
+    "gust": 25.2,
+    "direction": 330,
+    "wave_height": 2.2,
+    "wave_period": 5.6
+   },
+   {
+    "time": "2026-12-10T23:00Z",
+    "wind": 18.9,
+    "gust": 26.2,
+    "direction": 323,
+    "wave_height": 2.2,
+    "wave_period": 5.6
    }
   ]
  }
