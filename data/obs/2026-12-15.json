@@ -1,0 +1,123 @@
+{
+ "day": "2026-12-15",
+ "about": [
+  {
+   "id": "east_pier",
+   "name": "East Pier",
+   "lat": 53.3002,
+   "lon": -6.1242,
+   "waves": false
+  },
+  {
+   "id": "dublin_bay",
+   "name": "Dublin Bay Buoy",
+   "lat": 53.3319,
+   "lon": -6.0774,
+   "waves": true
+  },
+  {
+   "id": "m2",
+   "name": "M2 buoy",
+   "lat": 53.4836,
+   "lon": -5.4302,
+   "waves": true
+  },
+  {
+   "id": "m5",
+   "name": "M5 buoy",
+   "lat": 51.6904,
+   "lon": -6.7043,
+   "waves": true
+  }
+ ],
+ "stations": {
+  "dublin_bay": [
+   {
+    "time": "2026-12-15T00:05Z",
+    "wind": 9,
+    "gust": 10,
+    "direction": 252,
+    "wave_height": 0.5,
+    "wave_period": 4
+   },
+   {
+    "time": "2026-12-15T01:05Z",
+    "wind": 11,
+    "gust": 15,
+    "direction": 230,
+    "wave_height": 0.5,
+    "wave_period": 4
+   },
+   {
+    "time": "2026-12-15T02:05Z",
+    "wind": 7,
+    "gust": 10,
+    "direction": 216,
+    "wave_height": 0.5,
+    "wave_period": 4
+   }
+  ],
+  "east_pier": [
+   {
+    "time": "2026-12-15T00:07Z",
+    "wind": 5.9,
+    "gust": 9.9,
+    "direction": 224.2,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T01:07Z",
+    "wind": 5.3,
+    "gust": 10.9,
+    "direction": 187.8,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T02:06Z",
+    "wind": 7.5,
+    "gust": 12.1,
+    "direction": 266.9,
+    "wave_height": null,
+    "wave_period": null
+   }
+  ],
+  "m2": [
+   {
+    "time": "2026-12-15T00:00Z",
+    "wind": 10.1,
+    "gust": 12.5,
+    "direction": 217,
+    "wave_height": 1.4,
+    "wave_period": 4.7
+   },
+   {
+    "time": "2026-12-15T01:00Z",
+    "wind": 9.9,
+    "gust": 12.3,
+    "direction": 217,
+    "wave_height": 1.5,
+    "wave_period": 4.8
+   }
+  ],
+  "m5": [
+   {
+    "time": "2026-12-15T00:00Z",
+    "wind": 13.1,
+    "gust": 17.1,
+    "direction": 193,
+    "wave_height": 2.7,
+    "wave_period": 6.3
+   },
+   {
+    "time": "2026-12-15T01:00Z",
+    "wind": 12.2,
+    "gust": 16.2,
+    "direction": 203,
+    "wave_height": 2.6,
+    "wave_period": 6.7
+   }
+  ]
+ }
+}
