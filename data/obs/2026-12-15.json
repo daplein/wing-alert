@@ -151,6 +151,62 @@
     "direction": 295,
     "wave_height": 0.6,
     "wave_period": 4
+   },
+   {
+    "time": "2026-12-15T17:05Z",
+    "wind": 11,
+    "gust": 16,
+    "direction": 272,
+    "wave_height": 0.5,
+    "wave_period": 5
+   },
+   {
+    "time": "2026-12-15T18:05Z",
+    "wind": 12,
+    "gust": 15,
+    "direction": 261,
+    "wave_height": 0.5,
+    "wave_period": 5
+   },
+   {
+    "time": "2026-12-15T19:05Z",
+    "wind": 9,
+    "gust": 13,
+    "direction": 261,
+    "wave_height": 0.5,
+    "wave_period": 5
+   },
+   {
+    "time": "2026-12-15T20:05Z",
+    "wind": 2,
+    "gust": 5,
+    "direction": 173,
+    "wave_height": 0.7,
+    "wave_period": 6
+   },
+   {
+    "time": "2026-12-15T21:05Z",
+    "wind": 5,
+    "gust": 9,
+    "direction": 199,
+    "wave_height": 0.6,
+    "wave_period": 4
+   },
+   {
+    "time": "2026-12-15T22:05Z",
+    "wind": 3,
+    "gust": 7,
+    "direction": 236,
+    "wave_height": 0.6,
+    "wave_period": 5
+   },
+   {
+    "time": "2026-12-15T23:05Z",
+    "wind": 4,
+    "gust": 8,
+    "direction": 234,
+    "wave_height": 0.7,
+    "wave_period": 4
    }
   ],
   "east_pier": [
@@ -281,6 +337,70 @@
     "direction": 327.4,
     "wave_height": null,
     "wave_period": null
+   },
+   {
+    "time": "2026-12-15T16:06Z",
+    "wind": 9.1,
+    "gust": 12.1,
+    "direction": 285.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T17:06Z",
+    "wind": 8,
+    "gust": 13.2,
+    "direction": 277.1,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T18:06Z",
+    "wind": 10.7,
+    "gust": 13.8,
+    "direction": 271.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T19:06Z",
+    "wind": 8.9,
+    "gust": 12.2,
+    "direction": 270.3,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T20:06Z",
+    "wind": 6.1,
+    "gust": 9.3,
+    "direction": 249.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T21:06Z",
+    "wind": 6.8,
+    "gust": 10.5,
+    "direction": 242.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T22:06Z",
+    "wind": 3.6,
+    "gust": 7,
+    "direction": 281.2,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-15T23:06Z",
+    "wind": 2.8,
+    "gust": 5.6,
+    "direction": 255,
+    "wave_height": null,
+    "wave_period": null
    }
   ],
   "m2": [
@@ -379,6 +499,78 @@
     "direction": 199,
     "wave_height": 1.1,
     "wave_period": 3.5
+   },
+   {
+    "time": "2026-12-15T15:00Z",
+    "wind": 9.9,
+    "gust": 16.4,
+    "direction": 248,
+    "wave_height": 1.2,
+    "wave_period": 3.6
+   },
+   {
+    "time": "2026-12-15T16:00Z",
+    "wind": 14.3,
+    "gust": 18.4,
+    "direction": 292,
+    "wave_height": 1.2,
+    "wave_period": 4
+   },
+   {
+    "time": "2026-12-15T17:00Z",
+    "wind": 15.7,
+    "gust": 19.5,
+    "direction": 282,
+    "wave_height": 1.4,
+    "wave_period": 5.4
+   },
+   {
+    "time": "2026-12-15T18:00Z",
+    "wind": 14.9,
+    "gust": 17.5,
+    "direction": 273,
+    "wave_height": 1.4,
+    "wave_period": 5.3
+   },
+   {
+    "time": "2026-12-15T19:00Z",
+    "wind": 10.9,
+    "gust": 16.4,
+    "direction": 263,
+    "wave_height": 1.4,
+    "wave_period": 5.4
+   },
+   {
+    "time": "2026-12-15T20:00Z",
+    "wind": 13.2,
+    "gust": 15.6,
+    "direction": 262,
+    "wave_height": 1.2,
+    "wave_period": 5.5
+   },
+   {
+    "time": "2026-12-15T21:00Z",
+    "wind": 13.2,
+    "gust": 16.4,
+    "direction": 258,
+    "wave_height": 1.4,
+    "wave_period": 5.5
+   },
+   {
+    "time": "2026-12-15T22:00Z",
+    "wind": 10.4,
+    "gust": 13.8,
+    "direction": 221,
+    "wave_height": 1.5,
+    "wave_period": 5.4
+   },
+   {
+    "time": "2026-12-15T23:00Z",
+    "wind": 9.6,
+    "gust": 12.5,
+    "direction": 227,
+    "wave_height": 1.5,
+    "wave_period": 5.4
    }
   ],
   "m5": [
@@ -477,6 +669,78 @@
     "direction": 217,
     "wave_height": 3.4,
     "wave_period": 6.6
+   },
+   {
+    "time": "2026-12-15T15:00Z",
+    "wind": 25.3,
+    "gust": 38.5,
+    "direction": 215,
+    "wave_height": 3.6,
+    "wave_period": 6.8
+   },
+   {
+    "time": "2026-12-15T16:00Z",
+    "wind": 14.1,
+    "gust": 19.4,
+    "direction": 245,
+    "wave_height": 4,
+    "wave_period": 7
+   },
+   {
+    "time": "2026-12-15T17:00Z",
+    "wind": 11.7,
+    "gust": 17.3,
+    "direction": 247,
+    "wave_height": 3.8,
+    "wave_period": 7
+   },
+   {
+    "time": "2026-12-15T18:00Z",
+    "wind": 10.8,
+    "gust": 15.8,
+    "direction": 248,
+    "wave_height": 3.4,
+    "wave_period": 7
+   },
+   {
+    "time": "2026-12-15T19:00Z",
+    "wind": 8.1,
+    "gust": 11.8,
+    "direction": 256,
+    "wave_height": 3.5,
+    "wave_period": 7.4
+   },
+   {
+    "time": "2026-12-15T20:00Z",
+    "wind": 10,
+    "gust": 14.9,
+    "direction": 344,
+    "wave_height": 3.4,
+    "wave_period": 7.3
+   },
+   {
+    "time": "2026-12-15T21:00Z",
+    "wind": 15.6,
+    "gust": 20.4,
+    "direction": 337,
+    "wave_height": 2.9,
+    "wave_period": 6.9
+   },
+   {
+    "time": "2026-12-15T22:00Z",
+    "wind": 12.6,
+    "gust": 18.2,
+    "direction": 357,
+    "wave_height": 2.9,
+    "wave_period": 7.3
+   },
+   {
+    "time": "2026-12-15T23:00Z",
+    "wind": 12.1,
+    "gust": 17.4,
+    "direction": 354,
+    "wave_height": 2.9,
+    "wave_period": 7.1
    }
   ]
  }
