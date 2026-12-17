@@ -595,6 +595,14 @@
     "direction": 213,
     "wave_height": 0.9,
     "wave_period": 4.2
+   },
+   {
+    "time": "2026-12-16T23:00Z",
+    "wind": 17.8,
+    "gust": 22.3,
+    "direction": 211,
+    "wave_height": 1.1,
+    "wave_period": 4.2
    }
   ],
   "m5": [
@@ -781,6 +789,14 @@
     "direction": 234,
     "wave_height": 2.3,
     "wave_period": 5.7
+   },
+   {
+    "time": "2026-12-16T23:00Z",
+    "wind": 18,
+    "gust": 26.2,
+    "direction": 233,
+    "wave_height": 2.3,
+    "wave_period": 5.6
    }
   ]
  }
