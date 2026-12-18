@@ -199,6 +199,30 @@
     "direction": 228,
     "wave_height": 2.7,
     "wave_period": 6
+   },
+   {
+    "time": "2026-12-17T21:05Z",
+    "wind": 7,
+    "gust": 15,
+    "direction": 191,
+    "wave_height": 2.3,
+    "wave_period": 6
+   },
+   {
+    "time": "2026-12-17T22:05Z",
+    "wind": 14,
+    "gust": 22,
+    "direction": 226,
+    "wave_height": 1.7,
+    "wave_period": 6
+   },
+   {
+    "time": "2026-12-17T23:05Z",
+    "wind": 18,
+    "gust": 24,
+    "direction": 217,
+    "wave_height": 1.6,
+    "wave_period": 6
    }
   ],
   "east_pier": [
@@ -369,6 +393,30 @@
     "direction": 265.3,
     "wave_height": null,
     "wave_period": null
+   },
+   {
+    "time": "2026-12-17T21:06Z",
+    "wind": 7.4,
+    "gust": 9.7,
+    "direction": 177.1,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-17T22:06Z",
+    "wind": 15,
+    "gust": 19.1,
+    "direction": 259.1,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-17T23:06Z",
+    "wind": 9.3,
+    "gust": 12.8,
+    "direction": 227.3,
+    "wave_height": null,
+    "wave_period": null
    }
   ],
   "m2": [
@@ -531,6 +579,38 @@
     "direction": 172,
     "wave_height": 3.9,
     "wave_period": 6.7
+   },
+   {
+    "time": "2026-12-17T20:00Z",
+    "wind": 34,
+    "gust": 44.5,
+    "direction": 170,
+    "wave_height": 4.1,
+    "wave_period": 7.1
+   },
+   {
+    "time": "2026-12-17T21:00Z",
+    "wind": 32.9,
+    "gust": 48.3,
+    "direction": 171,
+    "wave_height": 4,
+    "wave_period": 7
+   },
+   {
+    "time": "2026-12-17T22:00Z",
+    "wind": 24.1,
+    "gust": 43.9,
+    "direction": 206,
+    "wave_height": 3.6,
+    "wave_period": 6.6
+   },
+   {
+    "time": "2026-12-17T23:00Z",
+    "wind": 20,
+    "gust": 25.5,
+    "direction": 233,
+    "wave_height": 4.6,
+    "wave_period": 7.1
    }
   ],
   "m5": [
@@ -693,6 +773,38 @@
     "direction": 241,
     "wave_height": 5.4,
     "wave_period": 7.6
+   },
+   {
+    "time": "2026-12-17T20:00Z",
+    "wind": 15.9,
+    "gust": 24,
+    "direction": 234,
+    "wave_height": 4.9,
+    "wave_period": 7.6
+   },
+   {
+    "time": "2026-12-17T21:00Z",
+    "wind": 18.9,
+    "gust": 25.8,
+    "direction": 252,
+    "wave_height": 4.8,
+    "wave_period": 7.7
+   },
+   {
+    "time": "2026-12-17T22:00Z",
+    "wind": 18.2,
+    "gust": 25.5,
+    "direction": 261,
+    "wave_height": 4.3,
+    "wave_period": 7.4
+   },
+   {
+    "time": "2026-12-17T23:00Z",
+    "wind": 16.6,
+    "gust": 22.5,
+    "direction": 265,
+    "wave_height": 4.2,
+    "wave_period": 7.1
    }
   ]
  }
