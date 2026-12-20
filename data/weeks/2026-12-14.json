@@ -1,0 +1,245 @@
+{
+ "start": "2026-12-14",
+ "end": "2026-12-20",
+ "days": [
+  {
+   "date": "2026-12-14",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "ennereilly",
+     "spot_name": "Ennereilly",
+     "date": "2026-12-14",
+     "start": "2026-12-14T09:00",
+     "end": "2026-12-14T15:00",
+     "wind_min": 19,
+     "wind_max": 22,
+     "gust_max": 29,
+     "direction": "SSW",
+     "shore_break": 1,
+     "shore_break_reason": "1.2 m waves at 5 s",
+     "alerted": false
+    },
+    {
+     "spot": "buckroney",
+     "spot_name": "Buckroney",
+     "date": "2026-12-14",
+     "start": "2026-12-14T09:00",
+     "end": "2026-12-14T15:00",
+     "wind_min": 19,
+     "wind_max": 22,
+     "gust_max": 29,
+     "direction": "SSW",
+     "shore_break": 1,
+     "shore_break_reason": "1.2 m waves at 5 s",
+     "alerted": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "ennereilly",
+     "spot_name": "Ennereilly",
+     "date": "2026-12-15",
+     "start": "2026-12-15T11:00",
+     "end": "2026-12-15T15:00",
+     "wind_min": 18,
+     "wind_max": 22,
+     "gust_max": 30,
+     "direction": "SSW",
+     "shore_break": 2,
+     "shore_break_reason": "1.5 m waves at 5 s",
+     "alerted": false
+    },
+    {
+     "spot": "buckroney",
+     "spot_name": "Buckroney",
+     "date": "2026-12-15",
+     "start": "2026-12-15T11:00",
+     "end": "2026-12-15T15:00",
+     "wind_min": 17,
+     "wind_max": 22,
+     "gust_max": 30,
+     "direction": "SSW",
+     "shore_break": 2,
+     "shore_break_reason": "1.5 m waves at 5 s",
+     "alerted": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "forecast": true,
+   "windows": []
+  },
+  {
+   "date": "2026-12-17",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "arklow",
+     "spot_name": "Arklow South Beach",
+     "date": "2026-12-17",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T15:00",
+     "wind_min": 27,
+     "wind_max": 32,
+     "gust_max": 44,
+     "direction": "S",
+     "shore_break": 2,
+     "shore_break_reason": "2.2 m waves at 6 s",
+     "alerted": false
+    },
+    {
+     "spot": "ennereilly",
+     "spot_name": "Ennereilly",
+     "date": "2026-12-17",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T15:00",
+     "wind_min": 27,
+     "wind_max": 32,
+     "gust_max": 44,
+     "direction": "S",
+     "shore_break": 2,
+     "shore_break_reason": "2.2 m waves at 6 s",
+     "alerted": false
+    },
+    {
+     "spot": "buckroney",
+     "spot_name": "Buckroney",
+     "date": "2026-12-17",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T15:00",
+     "wind_min": 27,
+     "wind_max": 32,
+     "gust_max": 44,
+     "direction": "S",
+     "shore_break": 2,
+     "shore_break_reason": "2.2 m waves at 6 s",
+     "alerted": false
+    },
+    {
+     "spot": "brittas",
+     "spot_name": "Brittas Bay",
+     "date": "2026-12-17",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T15:00",
+     "wind_min": 28,
+     "wind_max": 31,
+     "gust_max": 44,
+     "direction": "S",
+     "shore_break": 2,
+     "shore_break_reason": "2.2 m waves at 6 s",
+     "alerted": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "buckroney",
+     "spot_name": "Buckroney",
+     "date": "2026-12-18",
+     "start": "2026-12-18T11:00",
+     "end": "2026-12-18T15:00",
+     "wind_min": 11,
+     "wind_max": 17,
+     "gust_max": 23,
+     "direction": "SW",
+     "shore_break": 1,
+     "shore_break_reason": "1.0 m waves at 6 s",
+     "alerted": false
+    },
+    {
+     "spot": "ennereilly",
+     "spot_name": "Ennereilly",
+     "date": "2026-12-18",
+     "start": "2026-12-18T13:00",
+     "end": "2026-12-18T15:00",
+     "wind_min": 18,
+     "wind_max": 18,
+     "gust_max": 23,
+     "direction": "SW",
+     "shore_break": 1,
+     "shore_break_reason": "0.9 m waves at 6 s",
+     "alerted": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "brittas",
+     "spot_name": "Brittas Bay",
+     "date": "2026-12-19",
+     "start": "2026-12-19T13:00",
+     "end": "2026-12-19T15:00",
+     "wind_min": 11,
+     "wind_max": 14,
+     "gust_max": 18,
+     "direction": "ENE",
+     "shore_break": 1,
+     "shore_break_reason": "1.1 m waves at 6 s",
+     "alerted": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "forecast": true,
+   "windows": [
+    {
+     "spot": "wicklow_harbour",
+     "spot_name": "Wicklow Harbour",
+     "date": "2026-12-20",
+     "start": "2026-12-20T10:00",
+     "end": "2026-12-20T15:00",
+     "wind_min": 21,
+     "wind_max": 24,
+     "gust_max": 37,
+     "direction": "NNW",
+     "shore_break": 2,
+     "shore_break_reason": "1.9 m waves at 6 s",
+     "alerted": false
+    },
+    {
+     "spot": "seapoint",
+     "spot_name": "Seapoint",
+     "date": "2026-12-20",
+     "start": "2026-12-20T10:00",
+     "end": "2026-12-20T15:00",
+     "wind_min": 24,
+     "wind_max": 26,
+     "gust_max": 36,
+     "direction": "NW",
+     "shore_break": 1,
+     "shore_break_reason": "1.2 m waves at 4 s",
+     "alerted": false
+    }
+   ]
+  }
+ ],
+ "good_days": 6,
+ "missed": 13,
+ "best": {
+  "spot": "ennereilly",
+  "spot_name": "Ennereilly",
+  "date": "2026-12-14",
+  "start": "2026-12-14T09:00",
+  "end": "2026-12-14T15:00",
+  "wind_min": 19,
+  "wind_max": 22,
+  "gust_max": 29,
+  "direction": "SSW",
+  "shore_break": 1,
+  "shore_break_reason": "1.2 m waves at 5 s",
+  "alerted": false
+ }
+}
