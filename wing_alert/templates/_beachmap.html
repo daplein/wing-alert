@@ -1,0 +1,15 @@
+{# A beach drawn from the crew's notes: parking, safe landing, rocks (FR-26.3). #}
+{% macro beach_map(map, name) %}
+<figure class="beach-map">
+<svg viewBox="0 0 640 {{ map.height }}" role="img" aria-label="Map of {{ name }}: parking, safe landing spots and rocks, as listed beside it">
+  <rect class="water" x="40" width="600" height="{{ map.height }}"/><path class="shore" d="{{ map.land }}" stroke-width="10"/>
+  <path class="green" d="{{ map.green }}"/><path class="sand" d="{{ map.sand }}"/><path class="road" d="{{ map.roads }}"/><path class="piers" d="{{ map.piers }}"/>
+  {% for rock in map.rocks %}<path class="rock" transform="translate({{ rock.x }} {{ rock.y }})" d="M-17 10L-9 -8L0 -2L7 -13L18 10Z"/>{% endfor %}
+  {% for line in map.lines %}<path class="line {{ line.kind }}" d="{{ line.path }}"/>{% endfor %}
+  {% for label in map.labels %}<text class="place{% if label.sea %} at-sea{% endif %}" x="{{ label.x }}" y="{{ label.y }}">{{ label.text }}</text>{% endfor %}
+  {% for pin in map.pins %}<g class="pin {{ pin.kind }}" transform="translate({{ pin.x }} {{ pin.y }})">{% if pin.kind == "park" %}<rect x="-25" y="-21" width="50" height="42" rx="11"/>{% else %}<circle r="22"/>{% endif %}<text y="9">{{ pin.key }}</text></g>{% endfor %}
+  <g class="north" transform="translate(600 40)"><circle r="30"/><path d="M0 -22L9 1H-9Z"/><text y="20">N</text></g>
+</svg>
+<figcaption>{% for kind, words in [("land", "safe to land"), ("path", "path to the beach"), ("rocks", "rocks, stay away"), ("limit", "don’t cross: rocks beyond")] if kind in map.kinds %}<span><svg viewBox="0 0 44 12" aria-hidden="true"><path class="line {{ kind }}" d="M6 6H38"/></svg>{{ words }}</span>{% endfor %}</figcaption>
+</figure>
+{% endmacro %}

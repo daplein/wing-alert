@@ -1,18 +1,60 @@
-{% extends "base.html" %}
-{% block title %}Wing alert · Spots{% endblock %}
+{% extends "look.html" %}
+{% from "_marks.html" import compass %}
+{% from "_beachmap.html" import beach_map %}
+{% set here = "spots" %}
+{% block title %}Wing Alert · Spots{% endblock %}
+{% block stage %} short{% endblock %}
+{% block hero %}<div class="in sub"><h1>Spots</h1><p>Where to go, which wind works, and what to watch for.</p></div>{% endblock %}
 {% block content %}
-<h1>Spots</h1>
-<ul class="toc">{% for spot, _ in guides %}<li><a href="#{{ spot.id }}">{{ spot.name }}</a></li>{% endfor %}
-{% for guide in extras %}<li><a href="#{{ guide.id }}">{{ guide.name }}</a></li>{% endfor %}</ul>
-{% for spot, guide in guides %}
-<section class="spot" id="{{ spot.id }}">
-  {% if guide %}{{ guide | safe }}{% else %}<h1>{{ spot.name }}</h1><p>No guide yet.</p>{% endif %}
+{# The coast with a compass at each spot (FR-26.1), and the same in words. #}
+<section class="map"><div class="in sec atlas">
+<svg class="coast" viewBox="0 0 640 640" role="group" aria-label="Map of the spots">
+  {% set box = map.corner %}
+  {% set frame %}x="{{ box.x }}" y="{{ box.y }}" width="{{ box.w }}" height="{{ box.h }}" rx="14"{% endset %}
+  <defs><clipPath id="corner"><rect {{ frame }}/></clipPath></defs>
+  <rect class="water" x="60" width="580" height="640"/><path class="shore" d="{{ map.land }}" stroke-width="9"/>
+  <g clip-path="url(#corner)"><rect class="water" {{ frame }}/><path class="shore" d="{{ map.corner_land }}" stroke-width="8"/><path class="piers" d="{{ map.piers }}"/></g>
+  <rect class="edge" {{ frame }}/><text class="far" x="20" y="{{ box.y + box.h + 28 }}">40 km north</text>
+  {% for mark in map.marks %}
+  <a href="#{{ mark.id }}" aria-label="{{ mark.name }}: works from {{ mark.works_from }}">
+    <rect class="touch" x="{{ mark.compass_x - 46 }}" y="{{ mark.compass_y - 46 }}" width="{{ 92 if mark.in_corner else 210 }}" height="{{ 112 if mark.in_corner else 88 }}"/>
+    <path class="lead" d="M{{ mark.x }} {{ mark.y }}L{{ mark.compass_x }} {{ mark.compass_y }}"/><circle class="beach" cx="{{ mark.x }}" cy="{{ mark.y }}" r="6.5"/>
+    <g transform="translate({{ mark.compass_x }} {{ mark.compass_y }})">{{ compass(mark.slice) }}
+    {% if mark.in_corner %}<text x="-60" y="99">{{ mark.name }}</text>
+    {% else %}{% for word in mark.words %}<text x="44" y="{{ 7 + (loop.index0 - (mark.words | length - 1) / 2) * 28 }}">{{ word }}</text>{% endfor %}{% endif %}</g>
+  </a>
+  {% endfor %}
+</svg>
+<div>
+  <h2>Pick a spot by the wind</h2>
+  <p>The yellow part of each compass is where the wind can come from for that spot to work. Tap one for its guide.</p>
+  <ul class="picks">{% for spot in spots %}<li><a href="#{{ spot.id }}"><b>{{ spot.name }}</b><span>{{ spot.works_from or "No forecast yet" }}</span></a></li>{% endfor %}</ul>
+</div>
+</div></section>
+{# One guide per spot, from its Markdown file (FR-26.2). #}
+<div class="in guides">
+{% for spot in spots %}
+<section class="guide" id="{{ spot.id }}">
+  <div class="top">
+    {% if spot.slice %}<svg class="wheel" viewBox="-42 -42 84 84" aria-hidden="true">{{ compass(spot.slice) }}</svg>{% endif %}
+    <div><h2>{{ spot.guide.name if spot.guide else spot.name }}</h2>
+    {% if spot.works_from %}<p class="works"><b>Works from</b> {% if spot.guide and spot.guide.works_from %}{{ spot.guide.works_from | safe }}{% else %}{{ spot.works_from }}.{% endif %}</p>
+    {% else %}<p class="works">No forecast for this one yet.</p>{% endif %}
+    {% if not spot.guide or spot.guide.is_empty %}<p>No guide yet.</p>{% endif %}</div>
+    {% if spot.guide and spot.guide.map_url %}<a class="btn" href="{{ spot.guide.map_url }}">Open in Google Maps</a>{% endif %}
+  </div>
+  {% if spot.guide %}
+  {% if spot.guide.lead %}<div class="lead-in">{{ spot.guide.lead | safe }}</div>{% endif %}
+  {% set notes = spot.guide.sections | rejectattr("has_videos") | list %}
+  {% if spot.beach %}{# the map, with the sections it numbers beside it #}
+  {% set tables = notes | selectattr("has_table") | list %}{% set short = tables | length < 2 %}
+  <div class="beach">{{ beach_map(spot.beach, spot.name) }}<div class="key">{% for part in (notes if short else tables) %}<div><h3>{{ part.title }}</h3>{{ spot.sign(part.html) | safe }}</div>{% endfor %}</div></div>
+  {% set notes = [] if short else notes | rejectattr("has_table") | list %}{% endif %}
+  {% if notes %}<div class="cols">{% for part in notes %}<div><h3>{{ part.title }}</h3>{{ part.html | safe }}</div>{% endfor %}</div>{% endif %}
+  {% for part in spot.guide.sections | selectattr("has_videos") %}<div class="films"><h3>{{ part.title }}</h3>{{ part.html | safe }}</div>{% endfor %}
+  {% endif %}
 </section>
 {% endfor %}
-{% for guide in extras %}
-<section class="spot" id="{{ guide.id }}">
-  <p class="muted">No forecast</p>
-  {{ guide.html | safe }}
-</section>
-{% endfor %}
+</div>
+{% include "_picture.html" %}
 {% endblock %}

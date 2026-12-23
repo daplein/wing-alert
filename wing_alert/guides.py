@@ -1,7 +1,7 @@
-"""Spot guides from docs/spots/*.md, with YouTube links as preview cards (FR-2.7, FR-8)."""
+"""Spot guides from docs/spots/*.md, with YouTube links as preview cards (FR-2.7, FR-8, FR-26.2)."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
 
@@ -9,33 +9,83 @@ import markdown
 
 _LIST_LINK = re.compile(r"^\s*[-*] \[(?P<title>[^\]]+)\]\((?P<url>[^)\s]+)\)\s*$")
 _VIDEO_ID = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))(?P<id>[\w-]{11})")
+_TITLE = re.compile(r"^# (.+)$", re.M)
+_MAP_LINK = re.compile(r"^\[Google Maps\]\((https://[^)\s]+)\)\s*$", re.M)
+_WORKS_FROM = re.compile(r"^\*\*Works from:\*\* (.+)$", re.M)
+_SECTION = re.compile(r"^## (.+)$", re.M)
+_VIDEOS = '<div class="videos" tabindex="0" role="group" aria-label="Videos">'
+
+
+@dataclass(frozen=True)
+class Section:
+    title: str
+    html: str
+
+    @property
+    def has_videos(self) -> bool:
+        return _VIDEOS in self.html
+
+    @property
+    def has_table(self) -> bool:
+        return "<table>" in self.html
 
 
 @dataclass(frozen=True)
 class Guide:
-    """A guide with no spot in the config: shown without a forecast (FR-8.3)."""
+    """One Markdown file, taken apart for its place on the page (FR-26.2)."""
 
     id: str
     name: str
-    html: str
+    map_url: str | None = None
+    works_from: str | None = None  # the guide's own words, as HTML
+    lead: str = ""
+    sections: list[Section] = field(default_factory=list)
+
+    @property
+    def is_empty(self) -> bool:
+        return not (self.lead or self.sections)
 
 
-def guide_html(path: Path) -> str | None:
+def read_guide(path: Path) -> Guide | None:
     if not path.exists():
         return None
-    return markdown.markdown(video_cards(path.read_text()), extensions=["tables"])
+    text, name = _take(_TITLE, path.read_text())
+    lead, *parts = _SECTION.split(text)
+    lead, map_url = _take(_MAP_LINK, lead)
+    lead, works_from = _take(_WORKS_FROM, lead)
+    return Guide(
+        id=path.stem,
+        name=name or path.stem.replace("_", " ").title(),
+        map_url=map_url,
+        works_from=works_from and _inline(works_from),
+        lead=_html(lead),
+        sections=[
+            Section(title.strip(), _html(body))
+            for title, body in zip(parts[::2], parts[1::2], strict=True)
+        ],
+    )
 
 
 def unforecast_guides(folder: Path, spot_ids: set[str]) -> list[Guide]:
-    paths = [path for path in sorted(folder.glob("*.md")) if path.stem not in spot_ids]
-    return [Guide(path.stem, _title(path), guide_html(path) or "") for path in paths]
+    """Guides with no spot in the config: shown without a forecast (FR-8.3)."""
+    guides = (read_guide(path) for path in sorted(folder.glob("*.md")))
+    return [guide for guide in guides if guide and guide.id not in spot_ids]
 
 
-def _title(path: Path) -> str:
-    for line in path.read_text().splitlines():
-        if line.startswith("# "):
-            return line[2:].strip()
-    return path.stem.replace("_", " ").title()
+def _take(pattern: re.Pattern[str], text: str) -> tuple[str, str | None]:
+    """The text without the pattern's first match, and what the match held."""
+    match = pattern.search(text)
+    if not match:
+        return text, None
+    return text[: match.start()] + text[match.end() :], match[1].strip()
+
+
+def _html(text: str) -> str:
+    return markdown.markdown(video_cards(text), extensions=["tables"])
+
+
+def _inline(text: str) -> str:
+    return markdown.markdown(text).removeprefix("<p>").removesuffix("</p>")
 
 
 def video_id(url: str) -> str | None:
@@ -70,4 +120,4 @@ def _card(line: str) -> str | None:
 
 
 def _grid(cards: list[str]) -> list[str]:
-    return ["", '<div class="videos">', *cards, "</div>", ""] if cards else []
+    return ["", _VIDEOS, *cards, "</div>", ""] if cards else []

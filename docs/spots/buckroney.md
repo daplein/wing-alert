@@ -4,13 +4,15 @@
 
 **Works from:** WSW round through south to E. WSW is cross-shore. Northerly doesn't work. A SW comes off the land, so the beach gets much less than the forecast: on 29 Nov 2026 it said 12–15 kn SW, the beach had 3–10 kn.
 
+## Parking
+
+| Parking | Where |
+|---|---|
+| P | Beside the Coast Road (R750). Then follow the path down to the beach, the dashed line on the map. |
+
 ## Hazards
 
-- Rocks start at the north end: stay south of them.
-
-## Getting there
-
-- Follow the path down to the beach.
+- Rocks start just south of where the path meets the beach. Stay on the north side of the red line.
 
 ## Videos
 

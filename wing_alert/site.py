@@ -13,10 +13,12 @@ import jinja2
 
 from wing_alert.answer import day_in_words
 from wing_alert.archive import load_snapshots
+from wing_alert.beach_map import beach_map, load_beach_maps, with_signs
 from wing_alert.coast import load_coast
+from wing_alert.compass import working_slice, working_wind
 from wing_alert.config import Spot, load_settings, load_spots, load_station_links
 from wing_alert.day_summary import day_summary
-from wing_alert.guides import guide_html, unforecast_guides
+from wing_alert.guides import read_guide, unforecast_guides
 from wing_alert.mapdata import coast_data, map_data, short_day
 from wing_alert.measured import (
     load_observations,
@@ -30,6 +32,7 @@ from wing_alert.observations import OBS_URL
 from wing_alert.reports import covered_hours, report_days, report_lines
 from wing_alert.scoring import COMPASS, Window
 from wing_alert.sessions import SESSIONS_URL, load_sessions
+from wing_alert.spot_map import spot_map
 from wing_alert.tidechart import tide_chart
 from wing_alert.week_page import week_view
 
@@ -76,6 +79,7 @@ class SiteBuilder:
         station_links: dict[str, dict[str, str]] | None = None,
         sessions_url: str = SESSIONS_URL,
         turnstile_site_key: str = "",
+        beaches: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         self._env = env
         self._spots = spots
@@ -83,6 +87,7 @@ class SiteBuilder:
         self._links = station_links or {}
         self._sessions_url = sessions_url
         self._turnstile_site_key = turnstile_site_key
+        self._beaches = beaches or {}
         env.globals["live_sources"] = live_sources(self._links)
 
     def build(
@@ -247,9 +252,31 @@ class SiteBuilder:
         self._write(out / "reports" / "index.html", html)
 
     def _spots_page(self) -> str:
-        guides = [(spot, guide_html(self._guides / f"{spot.id}.md")) for spot in self._spots]
         extras = unforecast_guides(self._guides, {spot.id for spot in self._spots})
-        return self._env.get_template("spots.html").render(root="", guides=guides, extras=extras)
+        return self._env.get_template("spots.html").render(
+            root="",
+            map=spot_map(load_coast(), self._spots),
+            spots=[self._spot_entry(spot) for spot in self._spots]
+            + [{"id": guide.id, "name": guide.name, "guide": guide} for guide in extras],
+            issued=self._issued,
+            picture=self._picture,
+        )
+
+    def _spot_entry(self, spot: Spot) -> dict[str, Any]:
+        """A spot's compass, guide and beach map (FR-26.1 to FR-26.3)."""
+        config = self._beaches.get(spot.id)
+        beach = config and {
+            "beach": beach_map(config, load_coast()),
+            "sign": lambda html: with_signs(html, config),
+        }
+        return {
+            **(beach or {}),
+            "id": spot.id,
+            "name": spot.name,
+            "works_from": working_wind(spot),
+            "slice": working_slice(spot),
+            "guide": read_guide(self._guides / f"{spot.id}.md"),
+        }
 
     @staticmethod
     def _write(path: Path, html: str) -> None:
@@ -521,7 +548,8 @@ def main(argv: list[str] | None = None) -> int:
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
     key = args.turnstile_site_key or load_settings(args.config / "settings.yaml").turnstile_site_key
-    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key)
+    beaches = load_beach_maps(args.config / "spot_maps.yaml")
+    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key, beaches)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")
     sessions = load_sessions(args.data / "sessions")
