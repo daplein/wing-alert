@@ -1,31 +1,49 @@
-{% extends "base.html" %}
-{% block title %}Wing alert · Week of {{ week.start }}{% endblock %}
-{% block content %}
-<h1>Week of {{ week.start | iso_label }}</h1>
-<div class="best{% if not week.best %} none{% endif %}">
-  {{ week.good_days }} good day{% if week.good_days != 1 %}s{% endif %} · {{ week.missed }} missed
-  {% if week.best %}<br><span class="label">Best session</span>
-  <a href="{{ root }}spots.html#{{ week.best.spot }}">{{ week.best.spot_name }}</a>,
-  {{ week.best.date | iso_label }} {{ week.best.start[11:] }}–{{ week.best.end[11:] }} ·
-  {{ week.best.wind_min }}–{{ week.best.wind_max }} kn {{ week.best.direction }}{% endif %}
+{% extends "look.html" %}
+{% from "_marks.html" import shore_break, chevron %}
+{% set here = "days" %}
+{% block title %}Wing Alert · Week of {{ week.start | iso_label }}{% endblock %}
+{% block hero %}
+<div class="in hero"><div>
+  <div class="pick">
+    {% if previous %}<a href="{{ root }}weeks/{{ previous }}.html" aria-label="Week before">{{ chevron("left") }}</a>{% else %}<span></span>{% endif %}
+    <p>{{ span }}</p>
+    {% if next %}<a href="{{ root }}weeks/{{ next }}.html" aria-label="Week after">{{ chevron("right") }}</a>{% else %}<span></span>{% endif %}
+  </div>
+  <h1>{{ week.good_days or "No" }} good day{% if week.good_days != 1 %}s{% endif %}</h1>
+  {% if week.best %}<p class="dsp when">Best: {{ week.best.spot_name }}, {{ week.best.date | weekday }}</p>{% endif %}
+  <div class="facts">
+    {% if week.best %}
+    <p class="wind">{{ week.best.start[11:] }} to {{ week.best.end[11:] }}. {{ words }}</p>
+    {% if week.best.shore_break %}<p class="warn">{{ shore_break(week.best.shore_break) }}<span>Shore break: {{ "dangerous" if week.best.shore_break == 2 else "watch out" }}. {{ week.best.shore_break_reason | sea_words }}</span></p>{% endif %}
+    {% else %}
+    <p class="wind">No spot was good enough for a session.</p>
+    {% endif %}
+    {% if forecasts < 7 %}<p class="outlook">Only {{ forecasts }} of the 7 days {{ "has" if forecasts == 1 else "have" }} a forecast.</p>{% endif %}
+    {% if week.alerts %}<p class="outlook">{{ week.missed }} session{% if week.missed != 1 %}s{% endif %} without an alert.</p>{% endif %}
+  </div>
+  {% if week.best %}<a class="btn" href="{{ root }}days/{{ week.best.date }}.html">Open {{ week.best.date | weekday }}</a>{% endif %}
 </div>
-<table class="week">
-  <tbody>
+<div class="bowl" id="bowl" aria-hidden="true"></div></div>
+{% endblock %}
+{% block content %}
+<section class="in sec">
+<h2>Day by day</h2>
+<p>From each morning's forecast. The calendar uses the last forecast of the day, so its numbers can differ.</p>
+<ul class="seven">
   {% for day in week.days %}
-    <tr>
-      <th><a href="{{ root }}days/{{ day.date }}.html">{{ day.date | iso_label }}</a></th>
-      <td>
-      {% if not day.forecast %}<span class="muted">No forecast</span>
-      {% elif not day.windows %}<span class="muted">Nothing rideable</span>
-      {% else %}
-        {% for w in day.windows %}
-        <div>{{ "✅" if w.alerted else "❌ missed" }} {{ w.spot_name }} {{ w.start[11:] }}–{{ w.end[11:] }} · {{ w.wind_min }}–{{ w.wind_max }} kn {{ w.direction }} {{ w.shore_break | warning }}</div>
-        {% endfor %}
-      {% endif %}
-      </td>
-    </tr>
+  {% set best = day.windows[0] if day.windows %}
+  <li><{{ "a" if day.forecast else "div" }} class="day {{ best.wind_max | band if best else 'light' if day.forecast else 'off' }}"{% if day.forecast %} href="{{ root }}days/{{ day.date }}.html"{% endif %}>
+    <span class="num">{{ day.date | short_label }}</span>
+    {% if best %}
+    <span class="peak">{{ best.wind_max }}<span class="unit"> kn</span></span>
+    <span class="what"><b>{{ best.spot_name }}</b> <span class="time">{{ best.start[11:] }}–{{ best.end[11:] }}</span>{% if week.alerts %} <span class="sent">{{ "alert sent" if best.alerted else "no alert" }}</span>{% endif %}</span>
+    {% if day.windows | length > 1 %}<span class="also"><span class="then">Also good</span>{% for w in day.windows[1:] %}<span class="other">{{ w.spot_name }} <span class="time">{{ w.start[11:] }}–{{ w.end[11:] }}</span>{% if week.alerts %} <span class="sent">{{ "alert sent" if w.alerted else "no alert" }}</span>{% endif %}</span>{% endfor %}</span>{% endif %}
+    {% if day.warning %}<span class="break">{{ shore_break(day.warning) }}shore break</span>{% endif %}
+    {% else %}<span class="peak none" aria-hidden="true">–</span><span class="what">{{ "No wing" if day.forecast else "No forecast" }}</span>{% endif %}
+  </{{ "a" if day.forecast else "div" }}></li>
   {% endfor %}
-  </tbody>
-</table>
-<p class="legend">From each day's morning forecast. ✅ = we sent an alert for it, ❌ = it never made it into an alert.</p>
+</ul>
+<p class="back"><a href="{{ root }}days.html">All days</a></p>
+</section>
+{% include "_picture.html" %}
 {% endblock %}

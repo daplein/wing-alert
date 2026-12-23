@@ -1,6 +1,6 @@
 # wing-alert
 
-Personal, open-source project: a scheduled GitHub Action that checks wingfoiling conditions on the Wicklow coast, alerts David on WhatsApp and publishes a daily report to GitHub Pages. The specs in `docs/specs/` are the source of truth: [docs/specs/wing-alert.md](docs/specs/wing-alert.md) is the main one (done; spots, data sources, setup, future work) and links each later spec. Requirement IDs look like `FR-1.2` and are unique across all files.
+Personal, open-source project: a scheduled GitHub Action that checks wingfoiling conditions on the Wicklow coast, publishes a daily report to GitHub Pages and can alert David on WhatsApp (built, not switched on). The specs in `docs/specs/` are the source of truth: [docs/specs/wing-alert.md](docs/specs/wing-alert.md) is the main one (done; spots, data sources, setup, future work) and links each later spec. Requirement IDs look like `FR-1.2` and are unique across all files.
 
 ## How we work
 

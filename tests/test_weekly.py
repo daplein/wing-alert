@@ -6,6 +6,7 @@ import respx
 from tests.helpers import ARKLOW, MORNING, SEAPOINT, SETTINGS, forecast, hours
 from wing_alert.archive import Archive, build_snapshot, load_snapshots
 from wing_alert.site import SiteBuilder, make_env
+from wing_alert.week_page import span, week_view
 from wing_alert.weekly import (
     main,
     morning_runs,
@@ -101,15 +102,45 @@ def test_fr_5_4_bad_recipients_fail_cleanly(tmp_path, monkeypatch, capsys):
     assert "weekly failed" in capsys.readouterr().err
 
 
-def test_fr_5_4_week_page_lists_alerted_and_missed(tmp_path):
+def week_site(tmp_path, sent):
     archive_week(tmp_path / "data")
     snapshots = load_snapshots(tmp_path / "data")
-    week = summarise(snapshots, {"2026-11-05": ["arklow@12-15"]}, SUNDAY)
-    out = tmp_path / "site"
+    week, out = summarise(snapshots, sent, SUNDAY), tmp_path / "site"
     SiteBuilder(make_env(), [ARKLOW, SEAPOINT], tmp_path).build(snapshots, out, weeks=[week])
-    page = (out / "weeks/2026-11-02.html").read_text()
-    assert "✅ Arklow South Beach 12:00–15:00" in page
-    assert "❌ missed Seapoint 10:00–12:00" in page
-    assert "No forecast" in page and "Nothing rideable" in page
+    return (out / "weeks/2026-11-02.html").read_text(), (out / "days.html").read_text(), out
+
+
+def test_fr_25_2_week_page_opens_on_the_best_session(tmp_path):
+    page, calendar, out = week_site(tmp_path, {})
+    assert "<h1>2 good days</h1>" in page and "<p>2 to 8 November</p>" in page
+    assert "Best: Arklow South Beach, Thursday" in page
+    assert "No forecast" in page and "No wing" in page
+    assert 'href="../days/2026-11-05.html"' in page
+    assert 'href="../days/2026-11-02.html"' not in page  # no forecast that day, so no page
     assert 'href="days.html"' in (out / "index.html").read_text()
-    assert 'href="weeks/2026-11-02.html"' in (out / "days.html").read_text()
+    assert 'href="weeks/2026-11-02.html"' in calendar
+
+
+def test_fr_25_2_missed_only_shows_once_alerts_are_in_use(tmp_path):
+    page, calendar, _ = week_site(tmp_path, {})
+    assert "alert" not in page.split("<h1>")[1].split("<footer>")[0]
+    assert "missed" not in calendar
+
+
+def test_fr_25_2_week_page_says_which_sessions_had_an_alert(tmp_path):
+    page, calendar, _ = week_site(tmp_path, {"2026-11-05": ["arklow@12-15"]})
+    assert page.count("alert sent") == 1 and page.count("no alert") == 1
+    assert "1 session without an alert" in page and "1 missed" in calendar
+
+
+def test_fr_25_2_week_without_a_session():
+    days = [{"date": f"2026-11-0{n}", "forecast": n == 8, "windows": []} for n in range(2, 9)]
+    week = {"start": "2026-11-02", "end": "2026-11-08", "days": days, "best": None}
+    view = week_view(week, ["2026-10-26", "2026-11-02", "2026-11-09"], None)
+    assert view["forecasts"] == 1 and view["picture"]["date"] == "2026-11-08"
+    assert (view["previous"], view["next"]) == ("2026-10-26", "2026-11-09")
+
+
+def test_fr_25_2_week_dates_in_words():
+    assert span("2026-12-14", "2026-12-20") == "14 to 20 December"
+    assert span("2026-11-30", "2026-12-06") == "30 November to 6 December"

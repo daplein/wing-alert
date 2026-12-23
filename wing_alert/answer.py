@@ -17,7 +17,7 @@ MIDDAY = range(10, 16)
 
 def day_in_words(snapshot: dict[str, Any], day: str, summary: dict[str, Any]) -> str:
     best = summary["best"]
-    wind = _window_wind(best) if best else why_no_wing(snapshot, day)
+    wind = window_wind(best) if best else why_no_wing(snapshot, day)
     return " ".join(part for part in (wind, _air(summary["weather"])) if part)
 
 
@@ -51,7 +51,7 @@ def why_no_wing(snapshot: dict[str, Any], day: str) -> str:
     )
 
 
-def _window_wind(best: dict[str, Any]) -> str:
+def window_wind(best: dict[str, Any]) -> str:
     wind = _range(best["wind_min"], best["wind_max"])
     return f"{wind} from the {compass_words(best['direction'])}, gusts to {best['gust']}."
 

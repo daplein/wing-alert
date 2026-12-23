@@ -95,3 +95,20 @@ footer p{margin:0}footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .tiles a{color:inherit;text-decoration:none}.tiles a[aria-current]{color:light-dark(#fbf6ea,#0c2f3f)}.tiles a:hover .where{text-decoration:underline}
 .wind-map .name.best.long{font-size:25px}
+/* Pages with a short picture (FR-25.1) */
+.stage.short{min-height:clamp(270px,25vw,380px)}.short #scene>svg{--w:max(100vw,900px);width:var(--w);height:auto;left:auto;right:0;top:calc(80% - .344*var(--w))}
+.sub{padding-block:clamp(10px,2.4vw,34px) 120px}.sub h1{font-size:clamp(46px,7vw,92px)}.sub p{font-size:clamp(18px,1.9vw,23px);line-height:1.3;font-weight:600;margin-top:10px;max-width:24em}
+/* The calendar, and the week's seven days in the same tiles (FR-25.1, FR-25.2) */
+.cals .key-row{margin-top:0}.month{margin-top:44px}.month h2 .tally{display:block;font:500 17px/1.4 Figtree,sans-serif;letter-spacing:0;margin-top:6px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.5fr);gap:8px;margin-top:18px}.cal .dow{font-weight:600;font-size:15px;color:var(--muted);padding-left:4px}
+.cal .day,.seven .day{display:flex;flex-direction:column;gap:1px;min-height:104px;padding:9px 11px;border-radius:14px;text-decoration:none;border:3px solid transparent}
+.cal a.day:hover,.seven a.day:hover{border-color:var(--accent)}.cal .day.today{border-color:var(--fg)}.cal .day.off{min-height:44px;color:var(--muted)}.cal .day.outlook{margin:0;border:2px dashed var(--muted)}
+.day .num{font-size:15px;font-weight:600}.day .peak{font:800 27px/1.1 Gabarito,sans-serif}.day .peak.none{font-size:20px;opacity:.6}.day .unit{font-size:15px}.day .best-spot{font-size:14px;line-height:1.25;font-weight:500}.day .break{display:flex;gap:5px;align-items:center;font-size:14px;margin-top:auto}
+.cal .wk{align-self:center;padding-left:10px;font-size:15px;line-height:1.4}.cal .wk b{display:block;font-size:17px}.cal .bit{display:block}.cal .wk a{display:inline-block;padding-block:6px;font-weight:600;color:var(--accent)}
+.seven{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}.seven .day{height:100%;padding:12px 11px;gap:6px}.seven .day.off{border:2px dashed var(--line);color:var(--muted)}.seven .what{font-size:15px;line-height:1.3}.seven .what b{display:block}.time{white-space:nowrap}
+.seven .also{display:grid;gap:5px;padding-top:7px;border-top:1.5px solid light-dark(rgb(12 47 63/.2),rgb(255 255 255/.25));font-size:14px;line-height:1.25}.seven .then{font-weight:700}.seven .other .time{display:block}.seven .break{padding-top:6px}
+.back a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--accent)}
+@media(max-width:1100px){.cal{grid-template-columns:repeat(7,minmax(0,1fr))}.cal .wk-head,.cal .wk:empty{display:none}.cal .wk{grid-column:1/-1;padding:2px 4px 12px}.cal .wk b,.cal .bit{display:inline;font-size:15px}.cal .bit::before{content:" · "}.cal .wk a{padding:12px 0 12px 10px}}
+@media(max-width:1000px){.cal .day{padding-inline:6px}.cal .best-spot{font-size:13px}.cal .words{display:none}.seven{grid-template-columns:minmax(0,1fr)}.seven .day{display:grid;grid-template-columns:82px minmax(0,1fr);gap:2px 14px;min-height:0;padding:13px 15px}.seven .num{grid-area:1/1}.seven .peak{grid-area:2/1}.seven .what{grid-area:1/2/3/3;font-size:16px;align-self:center}.seven .also,.seven .break{grid-column:2;margin-top:6px}.seven .other .time{display:inline}}
+@media(max-width:760px){.sub{padding-bottom:112px}.sub p{max-width:14.5em}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk-head,.cal .wk:empty,.cal .unit,.cal .best-spot,.cal .words,.cal .today-word{display:none}.cal .day{min-height:74px;padding:5px 2px;align-items:center;border-width:2.5px;border-radius:11px}.cal .dow{font-size:14px;text-align:center;padding:0}.cal .peak{font-size:23px}.cal .break{margin-top:3px}.cal .wk{grid-column:1/-1;padding:2px 4px 12px}.cal .wk b,.cal .bit{display:inline;font-size:15px}.cal .bit::before{content:" · "}.cal .wk a{padding:12px 0 12px 10px}}

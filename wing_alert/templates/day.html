@@ -172,11 +172,7 @@
 </nav>
 </div></section>
 
-<script type="application/json" id="day-data">{{ page_data | tojson }}</script>
-{# The same drawings as the home page, from its address (FR-24.2). #}
-<script src="/home/parts.js"></script>
-<script src="/home/cold-soup.js"></script>
-<script src="/home/scene.js"></script>
+{% include "_picture.html" %}
 <script src="{{ root }}beach.js"></script>
 {% if maps.hours %}<script src="{{ root }}coastmap.js" data-coast="{{ root }}maps/coast.json"></script>{% endif %}
 <script src="{{ root }}day.js"></script>
