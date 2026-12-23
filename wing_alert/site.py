@@ -13,6 +13,7 @@ import jinja2
 
 from wing_alert.answer import day_in_words
 from wing_alert.archive import load_snapshots
+from wing_alert.beach_map import beach_map, load_beach_maps, with_signs
 from wing_alert.coast import load_coast
 from wing_alert.compass import working_slice, working_wind
 from wing_alert.config import Spot, load_settings, load_spots, load_station_links
@@ -78,6 +79,7 @@ class SiteBuilder:
         station_links: dict[str, dict[str, str]] | None = None,
         sessions_url: str = SESSIONS_URL,
         turnstile_site_key: str = "",
+        beaches: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         self._env = env
         self._spots = spots
@@ -85,6 +87,7 @@ class SiteBuilder:
         self._links = station_links or {}
         self._sessions_url = sessions_url
         self._turnstile_site_key = turnstile_site_key
+        self._beaches = beaches or {}
         env.globals["live_sources"] = live_sources(self._links)
 
     def build(
@@ -260,8 +263,14 @@ class SiteBuilder:
         )
 
     def _spot_entry(self, spot: Spot) -> dict[str, Any]:
-        """A spot's compass and guide (FR-26.1, FR-26.2)."""
+        """A spot's compass, guide and beach map (FR-26.1 to FR-26.3)."""
+        config = self._beaches.get(spot.id)
+        beach = config and {
+            "beach": beach_map(config, load_coast()),
+            "sign": lambda html: with_signs(html, config),
+        }
         return {
+            **(beach or {}),
             "id": spot.id,
             "name": spot.name,
             "works_from": working_wind(spot),
@@ -539,7 +548,8 @@ def main(argv: list[str] | None = None) -> int:
     spots = load_spots(args.config / "spots.yaml")
     links = load_station_links(args.config / "stations.yaml")
     key = args.turnstile_site_key or load_settings(args.config / "settings.yaml").turnstile_site_key
-    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key)
+    beaches = load_beach_maps(args.config / "spot_maps.yaml")
+    builder = SiteBuilder(make_env(), spots, args.guides, links, args.sessions_url, key, beaches)
     weeks = [json.loads(path.read_text()) for path in sorted(args.data.glob("weeks/*.json"))]
     observations = load_observations(args.data / "obs")
     sessions = load_sessions(args.data / "sessions")

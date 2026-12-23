@@ -25,6 +25,10 @@ class Section:
     def has_videos(self) -> bool:
         return _VIDEOS in self.html
 
+    @property
+    def has_table(self) -> bool:
+        return "<table>" in self.html
+
 
 @dataclass(frozen=True)
 class Guide:

@@ -100,6 +100,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 
 - **FR-26.1** **Coast map with compasses.** The page opens on a map of the coast with a small compass at each spot. Its yellow part is the wind that works there, drawn from `directions` in `config/spots.yaml`, so it always matches what the alerts use. A list beside it says the same in words.
 - **FR-26.2** **Guides:** one section per spot from its Markdown file, as today (FR-2.7), with its compass, a Google Maps button and its videos. On a phone the videos scroll sideways.
+- **FR-26.3** **Beach maps** (added 23 Dec 2026, from David's own notes and marked-up satellite pictures). A spot with an entry in `config/spot_maps.yaml` (Arklow and Buckroney) shows a drawn map of its beach: parking, safe landing places, rocks, the path down and where it's fun. The guide's tables sit beside it and carry the same signs, and each parking place links to directions. The satellite pictures are Google's, so the maps are drawn from OpenStreetMap data instead.
 
 ### Slice 27: Log and the approve page
 

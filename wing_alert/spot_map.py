@@ -49,10 +49,10 @@ def spot_map(coast: Coast, spots: list[Spot]) -> dict[str, Any]:
     north = [spot for spot in spots if spot.lat > COAST.lat]
     south = [spot for spot in spots if spot.lat <= COAST.lat]
     return {
-        "land": _land(COAST, coast),
+        "land": land_path(COAST, coast),
         "corner": CORNER,
-        "corner_land": _land(CORNER, coast),
-        "piers": _piers(CORNER, coast),
+        "corner_land": land_path(CORNER, coast),
+        "piers": shore_path(CORNER, coast),
         "marks": [_corner_mark(spot) for spot in north] + _coast_marks(south),
     }
 
@@ -105,21 +105,21 @@ def _mark(spot: Spot, beach: Point, compass: Point, words: list[str]) -> dict[st
     }
 
 
-def _land(frame: Frame, coast: Coast) -> str:
+def land_path(frame: Frame, coast: Coast) -> str:
     shapes = ([frame.place(point) for point in shape] for shape in coast.land)
     return "".join(
-        _path([frame.clamp(point) for point in shape]) + "Z"
+        line_path([frame.clamp(point) for point in shape]) + "Z"
         for shape in shapes
         if frame.reaches(shape)
     )
 
 
-def _piers(frame: Frame, coast: Coast) -> str:
+def shore_path(frame: Frame, coast: Coast) -> str:
     lines = ([frame.place(point) for point in line] for line in coast.lines)
-    return "".join(_path(line) for line in lines if frame.reaches(line, margin=20))
+    return "".join(line_path(line) for line in lines if frame.reaches(line, margin=20))
 
 
-def _path(points: list[Point]) -> str:
+def line_path(points: list[Point]) -> str:
     """Points that round to the same place are drawn once, which keeps the page small."""
     places = [f"{x:.1f} {y:.1f}" for x, y in points]
     kept = [place for i, place in enumerate(places) if i == 0 or place != places[i - 1]]

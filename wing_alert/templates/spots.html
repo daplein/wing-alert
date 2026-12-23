@@ -1,5 +1,6 @@
 {% extends "look.html" %}
 {% from "_marks.html" import compass %}
+{% from "_beachmap.html" import beach_map %}
 {% set here = "spots" %}
 {% block title %}Wing Alert · Spots{% endblock %}
 {% block stage %} short{% endblock %}
@@ -45,6 +46,10 @@
   {% if spot.guide %}
   {% if spot.guide.lead %}<div class="lead-in">{{ spot.guide.lead | safe }}</div>{% endif %}
   {% set notes = spot.guide.sections | rejectattr("has_videos") | list %}
+  {% if spot.beach %}{# the map, with the sections it numbers beside it #}
+  {% set tables = notes | selectattr("has_table") | list %}{% set short = tables | length < 2 %}
+  <div class="beach">{{ beach_map(spot.beach, spot.name) }}<div class="key">{% for part in (notes if short else tables) %}<div><h3>{{ part.title }}</h3>{{ spot.sign(part.html) | safe }}</div>{% endfor %}</div></div>
+  {% set notes = [] if short else notes | rejectattr("has_table") | list %}{% endif %}
   {% if notes %}<div class="cols">{% for part in notes %}<div><h3>{{ part.title }}</h3>{{ part.html | safe }}</div>{% endfor %}</div>{% endif %}
   {% for part in spot.guide.sections | selectattr("has_videos") %}<div class="films"><h3>{{ part.title }}</h3>{{ part.html | safe }}</div>{% endfor %}
   {% endif %}

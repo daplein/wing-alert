@@ -293,7 +293,8 @@ def test_fr_2_2_site_command_builds_from_the_archive(tmp_path, capsys):
         str(repo / "docs/spots"),
     ]
     assert main([*args, "--out", str(out)]) == 0
-    assert "Arklow" in (out / "spots.html").read_text()
+    spots = (out / "spots.html").read_text()
+    assert "Arklow" in spots and spots.count('class="beach-map"') == 2  # FR-26.3
     assert 'data-turnstile="0x4' in (out / "log/index.html").read_text()  # the real widget
     local = ["--turnstile-site-key", "1x00000000000000000000AA"]
     assert main([*args, *local, "--out", str(tmp_path / "local")]) == 0
