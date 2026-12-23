@@ -14,9 +14,10 @@ import jinja2
 from wing_alert.answer import day_in_words
 from wing_alert.archive import load_snapshots
 from wing_alert.coast import load_coast
+from wing_alert.compass import working_slice, working_wind
 from wing_alert.config import Spot, load_settings, load_spots, load_station_links
 from wing_alert.day_summary import day_summary
-from wing_alert.guides import guide_html, unforecast_guides
+from wing_alert.guides import read_guide, unforecast_guides
 from wing_alert.mapdata import coast_data, map_data, short_day
 from wing_alert.measured import (
     load_observations,
@@ -30,6 +31,7 @@ from wing_alert.observations import OBS_URL
 from wing_alert.reports import covered_hours, report_days, report_lines
 from wing_alert.scoring import COMPASS, Window
 from wing_alert.sessions import SESSIONS_URL, load_sessions
+from wing_alert.spot_map import spot_map
 from wing_alert.tidechart import tide_chart
 from wing_alert.week_page import week_view
 
@@ -247,9 +249,25 @@ class SiteBuilder:
         self._write(out / "reports" / "index.html", html)
 
     def _spots_page(self) -> str:
-        guides = [(spot, guide_html(self._guides / f"{spot.id}.md")) for spot in self._spots]
         extras = unforecast_guides(self._guides, {spot.id for spot in self._spots})
-        return self._env.get_template("spots.html").render(root="", guides=guides, extras=extras)
+        return self._env.get_template("spots.html").render(
+            root="",
+            map=spot_map(load_coast(), self._spots),
+            spots=[self._spot_entry(spot) for spot in self._spots]
+            + [{"id": guide.id, "name": guide.name, "guide": guide} for guide in extras],
+            issued=self._issued,
+            picture=self._picture,
+        )
+
+    def _spot_entry(self, spot: Spot) -> dict[str, Any]:
+        """A spot's compass and guide (FR-26.1, FR-26.2)."""
+        return {
+            "id": spot.id,
+            "name": spot.name,
+            "works_from": working_wind(spot),
+            "slice": working_slice(spot),
+            "guide": read_guide(self._guides / f"{spot.id}.md"),
+        }
 
     @staticmethod
     def _write(path: Path, html: str) -> None:

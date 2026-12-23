@@ -187,7 +187,7 @@ Branch `feat/site`.
 - **FR-2.4** **Front page** is today's day page. Each date has its own page (FR-9.3); the list of past days is on the All days page (FR-9.8).
 - **FR-2.5** The WhatsApp alert ends with a link to the day page.
 - **FR-2.6** The site shows "Forecast from Open-Meteo" with a link (required by their terms).
-- **FR-2.7** **Spots page:** one section per spot, rendered from `docs/spots/<id>.md` (launch points, parking by wind direction, hazards, seasonal notes, map link). The day page links each spot name to its section. Editing a spot's Markdown file is all it takes to update the page.
+- **FR-2.7** **Spots page:** one section per spot, rendered from `docs/spots/<id>.md` (launch points, parking by wind direction, hazards, seasonal notes, map link). The day page links each spot name to its section. Editing a spot's Markdown file is all it takes to update the page. *Slice 26 opens the page on a map with a compass at each spot (FR-26.1, FR-26.2).*
 - **FR-2.10** **Visitor counter.** Every page loads the site-wide counter `/visitors.js` from daplein.github.io ([daplein/site-visitors](https://github.com/daplein/site-visitors)). It adds a line at the end of the footer with the visitor count and a link to `/stats.html`. No cookies, and raw IPs are never stored.
 
 **Size check:** about 20 KB of JSON per run plus a 150 KB map per day is roughly 70 MB a year. That's far under the 1 GB Pages and repo guidance.
@@ -286,7 +286,7 @@ Branch `feat/spot-videos`.
 The spot guides list session videos as bare YouTube links. A thumbnail shows what the spot looks like in those conditions at a glance.
 
 - **FR-8.1** In a spot guide, a list item that is only a YouTube link (`youtu.be/<id>`, `youtube.com/watch?v=<id>` or `youtube.com/shorts/<id>`) shows on the spots page as a preview card: the video's thumbnail (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`, lazy-loaded) with the link text as its title, linking to the video on YouTube. No embedded player and no script, so the page stays light however many videos there are. Other links are left as they are.
-- **FR-8.2** The cards sit in a grid that wraps: two per row on a phone, more on a wider screen. Adding a video is one more line in the spot's Markdown file.
+- **FR-8.2** The cards sit in a grid that wraps: two per row on a phone, more on a wider screen. Adding a video is one more line in the spot's Markdown file. *Slice 26 puts the cards in one row on a phone, scrolling sideways (FR-26.2).*
 - **FR-8.3** A guide in `docs/spots/` with no spot in `config/spots.yaml` (e.g. Malahide) is shown at the end of the spots page, marked "No forecast". It gets no forecast, alert or map label.
 
 ## Slice 9: Day pages, 3 days ahead, cleaner layout

@@ -249,11 +249,26 @@ def test_fr_2_7_spots_page_renders_guides_and_placeholders(tmp_path):
     assert 'href="spots.html#arklow"' in day
 
 
+def test_fr_26_1_spots_page_opens_on_a_map_with_compasses(tmp_path):
+    page = (build(tmp_path, [MORNING]) / "spots.html").read_text()
+    assert 'aria-label="Seapoint: works from W round through N to E"' in page
+    assert "<b>Seapoint</b><span>W round through N to E</span>" in page
+    assert page.count('class="wheel"') == page.count('class="guide"')
+    assert "look.css" in page and "style.css" not in page and 'id="day-data"' in page
+
+
+def test_fr_26_2_spots_page_has_a_maps_button_and_the_guides_own_words(tmp_path):
+    guide = "# Arklow\n\n[Google Maps](https://maps.app.goo.gl/x)\n\n**Works from:** the east.\n"
+    page = (build(tmp_path, [MORNING], {"arklow": guide}) / "spots.html").read_text()
+    assert '<a class="btn" href="https://maps.app.goo.gl/x">Open in Google Maps</a>' in page
+    assert "<b>Works from</b> the east.</p>" in page
+
+
 def test_fr_8_3_spots_page_adds_guides_without_a_spot(tmp_path):
     out = build(tmp_path, [MORNING], {"malahide": "# Malahide\n"})
     page = (out / "spots.html").read_text()
-    assert 'href="#malahide">Malahide</a>' in page
-    assert 'id="malahide"' in page and "No forecast" in page
+    assert 'href="#malahide"><b>Malahide</b><span>No forecast yet</span></a>' in page
+    assert 'id="malahide"' in page and "No forecast for this one yet" in page
 
 
 def test_wind_bands():
