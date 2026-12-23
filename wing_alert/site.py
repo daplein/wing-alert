@@ -13,6 +13,7 @@ import jinja2
 from wing_alert.archive import load_snapshots
 from wing_alert.coast import load_coast
 from wing_alert.config import Spot, load_settings, load_spots, load_station_links
+from wing_alert.day_summary import day_summary
 from wing_alert.guides import guide_html, unforecast_guides
 from wing_alert.mapdata import coast_data, map_data
 from wing_alert.measured import (
@@ -89,6 +90,7 @@ class SiteBuilder:
         self._summaries = {day: _summary(pages[day], day) for day in days}
         for day in days:
             self._render_day(out / "days" / f"{day}.html", "../", pages[day], day, days)
+            self._write(out / "days" / f"{day}.json", json.dumps(day_summary(pages[day], day)))
         if days:
             today = self._today
             self._render_day(out / "index.html", "", pages[today], today, days)
