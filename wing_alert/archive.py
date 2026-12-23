@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from wing_alert.config import Settings
-from wing_alert.forecast import SpotForecast
+from wing_alert.forecast import HourForecast, SpotForecast
 from wing_alert.marine import SeaHour
 from wing_alert.scoring import Window, find_windows, is_good_hour, rank
 from wing_alert.shorebreak import rate_window
@@ -81,6 +81,7 @@ def _spot(forecast: SpotForecast, settings: Settings) -> dict[str, Any]:
                 "gust": hour.gust,
                 "direction": hour.direction,
                 "good": is_good_hour(hour, spot, settings, forecast.daylight.get(hour.time.date())),
+                **_weather(hour),
                 **_sea(forecast.sea.get(hour.time)),
             }
             for hour in forecast.hours
@@ -106,6 +107,12 @@ def _station(station: StationTides) -> dict[str, Any]:
             for tide in station.tides
         ],
     }
+
+
+def _weather(hour: HourForecast) -> dict[str, float]:
+    """Temperature and sky, left out when Open-Meteo had none (FR-23.2)."""
+    values = {"temperature": hour.temperature, "weather_code": hour.weather_code}
+    return {name: value for name, value in values.items() if value is not None}
 
 
 def _sea(sea: SeaHour | None) -> dict[str, float | None]:

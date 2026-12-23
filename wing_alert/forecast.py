@@ -12,6 +12,14 @@ if TYPE_CHECKING:
     from wing_alert.marine import SeaHour
     from wing_alert.tides import Tide
 
+HOURLY = (
+    "wind_speed_10m",
+    "wind_gusts_10m",
+    "wind_direction_10m",
+    "temperature_2m",
+    "weather_code",
+)
+
 
 class ForecastError(Exception):
     """The forecast could not be fetched or read."""
@@ -23,6 +31,8 @@ class HourForecast:
     wind: float
     gust: float
     direction: float
+    temperature: float | None = None  # °C, only for the picture (FR-23.2)
+    weather_code: int | None = None
 
 
 @dataclass(frozen=True)
@@ -61,7 +71,7 @@ class OpenMeteoClient:
         return {
             "latitude": latitude,
             "longitude": longitude,
-            "hourly": "wind_speed_10m,wind_gusts_10m,wind_direction_10m",
+            "hourly": ",".join(HOURLY),
             "daily": "sunrise,sunset",
             "wind_speed_unit": "kn",
             "timezone": "Europe/Dublin",
@@ -92,13 +102,22 @@ def _parse_hours(hourly: dict[str, list[Any]]) -> list[HourForecast]:
         hourly["wind_speed_10m"],
         hourly["wind_gusts_10m"],
         hourly["wind_direction_10m"],
+        _optional(hourly, "temperature_2m"),
+        _optional(hourly, "weather_code"),
         strict=True,
     )
     return [
-        HourForecast(datetime.fromisoformat(time), wind, gust, direction)
-        for time, wind, gust, direction in rows
+        HourForecast(datetime.fromisoformat(time), wind, gust, direction, temperature, code)
+        for time, wind, gust, direction, temperature, code in rows
         if None not in (wind, gust, direction)
     ]
+
+
+def _optional(hourly: dict[str, list[Any]], name: str) -> list[Any]:
+    """Weather is only for show: if it's missing, the wind still counts (FR-23.2)."""
+    count = len(hourly["time"])
+    values = hourly.get(name)
+    return values if isinstance(values, list) and len(values) == count else [None] * count
 
 
 def _parse_daily(daily: dict[str, list[str]]) -> dict[date, Daylight]:
