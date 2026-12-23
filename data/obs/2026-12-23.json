@@ -369,6 +369,14 @@
     "direction": 268.9,
     "wave_height": null,
     "wave_period": null
+   },
+   {
+    "time": "2026-12-23T22:06Z",
+    "wind": 18.1,
+    "gust": 26.8,
+    "direction": 262.7,
+    "wave_height": null,
+    "wave_period": null
    }
   ],
   "m2": [
