@@ -1,0 +1,3 @@
+{# Drawn signs, in place of emoji (FR-24.12). #}
+{% macro shore_break(level) %}<svg class="brk b{{ level }}" viewBox="0 0 24 22" role="img" aria-label="Shore break: {{ 'dangerous' if level == 2 else 'watch out' }}"><path d="M12 1.500L23 20.500H1Z"/><path class="i" d="M10.900 8h2.200l-.4 6h-1.400zM10.900 15.800h2.200v2.200h-2.200z"/></svg>{% endmacro %}
+{% macro chevron(way) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ {'left': 'M15 4L7 12L15 20', 'right': 'M9 4L17 12L9 20', 'down': 'M4 9L12 17L20 9'}[way] }}"/></svg>{% endmacro %}

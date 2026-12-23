@@ -14,7 +14,6 @@ UTC = ZoneInfo("UTC")
 PAD = timedelta(hours=3)  # so a tide just before midnight is still a peak
 MIN_SWING = 0.2  # metres
 TIDE_NEAR = timedelta(hours=1, minutes=30)  # "at high tide" for the shore break (FR-4.3)
-TAG_NEAR = timedelta(hours=1)  # "HW"/"LW" on the map (FR-6.6)
 
 Level = tuple[datetime, float]
 
@@ -108,17 +107,6 @@ def tide_state(when: datetime, tides: list[Tide], near: timedelta = TIDE_NEAR) -
     """The nearest tide's kind ("high"/"low") within `near`, otherwise None (mid-tide)."""
     close = [tide for tide in tides if abs(tide.time - when) <= near]
     return min(close, key=lambda tide: abs(tide.time - when)).kind if close else None
-
-
-def tide_tag(when: datetime, tides: list[Tide]) -> str:
-    """Short map tag: HW / LW within an hour of it, otherwise rising ↑ or falling ↓."""
-    state = tide_state(when, tides, TAG_NEAR)
-    if state:
-        return "HW" if state == "high" else "LW"
-    upcoming = [tide for tide in tides if tide.time > when]
-    if not upcoming:
-        return ""
-    return "↑" if min(upcoming, key=lambda tide: tide.time).kind == "high" else "↓"
 
 
 def _turning_points(levels: list[Level]) -> list[tuple[datetime, float, str]]:

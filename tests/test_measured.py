@@ -112,7 +112,7 @@ def test_fr_11_4_todays_page_lists_every_station_to_fill_in_live(tmp_path):
     page = site(tmp_path, obs("2026-11-05", {"m5": [reading("2026-11-05T12:00Z")]}))
     assert 'data-station="dublin_bay"' in page and 'data-station="m5"' in page
     assert '<tr class="measured-row hourly" data-station="dublin_bay">' in page
-    assert "workers.dev/obs" in page and '<p class="now" hidden>' in page
+    assert "workers.dev/obs" in page and '<section class="live" id="live"' in page
 
 
 def test_fr_11_3_past_days_only_show_stations_with_readings(tmp_path):
@@ -161,7 +161,9 @@ def test_fr_11_3_site_command_reads_kept_readings(tmp_path):
 
 def test_fr_11_4_live_readings_before_the_first_hour_leave_the_name_alone(tmp_path):
     page = site(tmp_path, obs("2026-11-05", {"m5": [reading("2026-11-05T12:00Z")]}))
-    assert "column >= 1 ? row.cells[column] : null" in page
+    assert 'src="../day.js"' in page
+    script = (tmp_path / "site/day.js").read_text()
+    assert "column >= 1 ? row.cells[column] : null" in script
 
 
 def test_fr_11_6_station_names_and_sources_link_to_the_live_pages(tmp_path):

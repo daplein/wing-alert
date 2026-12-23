@@ -1,4 +1,5 @@
 import json
+import re
 
 from tests.helpers import ARKLOW, MORNING, SEAPOINT, SETTINGS, forecast, hours
 from wing_alert.archive import build_snapshot
@@ -21,7 +22,7 @@ def snapshot(start_hour=8, count=12):
 
 def test_fr_3_1_one_map_per_hour_with_every_spots_reading():
     data = map_data(snapshot(), "2026-11-06")
-    assert data["title"] == "Fri 6 Nov"
+    assert data["short"] == "Fri 6 November"
     assert data["hours"] == ["09", "12", "15"]  # sunset 16:50
     arklow = data["spots"][0]
     assert (arklow["name"], arklow["lat"], arklow["lon"]) == (ARKLOW.name, ARKLOW.lat, ARKLOW.lon)
@@ -30,7 +31,6 @@ def test_fr_3_1_one_map_per_hour_with_every_spots_reading():
         "gust": arklow["at"]["12"]["gust"],
         "direction": 70,
         "knots": 18.4,
-        "tide": "",
     }
 
 
@@ -58,48 +58,43 @@ def test_fr_3_1_hours_no_spot_has_get_no_map():
     assert map_data(snapshot(start_hour=11, count=3), "2026-11-06")["hours"] == ["12"]
 
 
-def test_fr_6_6_map_label_carries_the_tide_at_that_hour():
-    run = snapshot()
-    run["spots"][0]["tides"] = [{"time": "2026-11-06T12:30", "kind": "high"}]
-    at = map_data(run, "2026-11-06")["spots"][0]["at"]
-    assert at["12"]["tide"] == "HW"
-    assert at["09"]["tide"] == "↑"
-
-
 def test_fr_3_5_coastline_is_published_once_for_the_browser(tmp_path):
     out = tmp_path / "site"
     SiteBuilder(make_env(), [ARKLOW], tmp_path).build([snapshot()], out)
     coast = json.loads((out / "maps/coast.json").read_text())
     assert len(coast["land"]) == len(coast_data(load_coast())["land"]) > 0
-    assert (out / "windmap.js").exists()
+    assert (out / "coastmap.js").exists()
 
 
-def test_fr_9_7_day_page_has_hour_buttons_and_maps_in_order(tmp_path):
+def day_page(tmp_path, run, day="2026-11-06"):
     out = tmp_path / "site"
-    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([snapshot()], out)
-    page = (out / "index.html").read_text()
-    holders = [f'<div class="windmap" data-hour="{h}"' for h in ("09", "12", "15")]
-    assert [page.index(h) for h in holders] == sorted(page.index(h) for h in holders)
-    assert page.count('<button type="button" data-hour=') == 3
-    assert '<div class="images" style="--cols: 3">' in page
-    assert '<script type="application/json" id="map-data">' in page
+    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], out)
+    return (out / f"days/{day}.html").read_text()
 
 
-def test_fr_9_7_more_than_four_maps_wrap_in_rows_of_three(tmp_path):
+def page_data(page):
+    return json.loads(re.search(r'id="day-data">(.*?)</script>', page, re.S)[1])
+
+
+def test_fr_24_7_one_map_with_a_button_per_hour(tmp_path):
+    page = day_page(tmp_path, snapshot())
+    assert re.findall(r'<button type="button" data-hour="(\d\d)"', page) == ["09", "12", "15"]
+    assert page.count('id="windmap"') == 1 and '<div class="times" id="times"' in page
+    assert [spot["id"] for spot in page_data(page)["maps"]["spots"]][0] == "arklow"
+
+
+def test_fr_24_7_long_summer_days_get_short_hour_buttons(tmp_path):
     run = snapshot(start_hour=5, count=18)
     run["daylight"]["2026-11-06"] = {"sunrise": "2026-11-06T05:00", "sunset": "2026-11-06T21:57"}
-    out = tmp_path / "site"
-    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], out)
-    page = (out / "index.html").read_text()
+    page = day_page(tmp_path, run)
     assert page.count('<button type="button" data-hour=') == 6
-    assert '<div class="images" style="--cols: 3">' in page
+    assert '<div class="times many"' in page
 
 
-def test_fr_9_7_maps_know_the_day_before_and_after(tmp_path):
+def test_fr_24_8_map_knows_the_day_before_and_after(tmp_path):
     run = snapshot(count=40)  # 08:00 on the 6th to 23:00 on the 7th
-    out = tmp_path / "site"
-    SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], out)
-    first = (out / "days/2026-11-06.html").read_text()
-    assert '<section class="maps" data-previous="" data-next="../days/2026-11-07.html">' in first
-    last = (out / "days/2026-11-07.html").read_text()
-    assert '<section class="maps" data-previous="../days/2026-11-06.html" data-next="">' in last
+    first = page_data(day_page(tmp_path, run))
+    assert first["previous"] is None
+    assert first["next"] == {"url": "../days/2026-11-07.html", "label": "Sat 7 November"}
+    last = page_data(day_page(tmp_path, run, "2026-11-07"))
+    assert last["previous"]["url"] == "../days/2026-11-06.html" and last["next"] is None

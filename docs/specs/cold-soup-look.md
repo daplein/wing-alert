@@ -75,7 +75,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 
 - **FR-24.1** **The picture.** The page opens on the coast drawn for that day: season, sky, wind, waves, and turbines that turn with the wind. The rider follows Wing Alert's answer: a wing foiler when there's a window, with a bigger wing in lighter wind, and someone paddling, e-foiling or on a mountain bike when there isn't. Clothes follow the temperature.
 - **FR-24.2** **Same drawings as the home page.** The page loads them from the home page's address (`/home/parts.js`, `cold-soup.js`, `scene.js`), like the visitor counter (FR-2.10), so a fix to the rider shows in both places. The page's text is in its HTML: if the drawings don't load, the answer is still there on a plain background.
-- **FR-24.3** **Time of day.** Today's picture turns to sunset and night with the real time. Every other day is shown in daylight.
+- **FR-24.3** **Time of day.** Today's picture turns to sunset and night with the real time. Every other day is shown in daylight. A page left open redraws when you come back to it.
 - **FR-24.4** **The answer on the picture:** the date with ‹ › to the days before and after, the best spot, its hours, the wind in words, temperature and sky, and the shore break warning. With no window it says "No wing day" (today: "No wing today") and why. Days after tomorrow also say "may still change" (FR-9.3). *Replaces the best box (FR-9.5).*
 - **FR-24.5** **Now line**, today only: the newest reading from the first station in `stations.yaml` that has one from the last 3 hours, e.g. `Now at East Pier: 33 knots, gusts 46`. Tapping it goes to Blowing now. No recent reading, no line.
 - **FR-24.6** **Log button:** as in FR-22.7, with the same three states. Who's on the water (FR-19.3) shows above it.
@@ -109,7 +109,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 ### Slice 28: Reports, and cleaning up
 
 - **FR-28.1** **Reports:** one card per report with its spot, day, stars, name, note and readings. Long notes open with "Read it all". Filters as in FR-19.10, plus a button to the log.
-- **FR-28.2** **Remove what's left** of the old look: its stylesheet, the old map code and the old logo.
+- **FR-28.2** **Remove what's left** of the old look: its stylesheet and the old logo. (The old map code went with slice 24.)
 
 ## For every page
 

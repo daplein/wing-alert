@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Wing Alert{% endblock %}</title>
+<link rel="preload" href="{{ root }}fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}look.css">
+<link rel="icon" href="{{ root }}logo.svg" type="image/svg+xml">
+{% block head %}{% endblock %}
+</head>
+<body>
+{# The picture is drawn behind the header (FR-24.1); without it, this is a plain sky and sea (FR-24.2). #}
+<div class="stage" id="stage"><div id="scene" aria-hidden="true"></div><div class="over">
+<header class="in bar">
+  {# The wave goes to the Cold Soup home page, the words to today's forecast (FR-24.20). #}
+  <div class="brand"><a class="wave" href="https://daplein.github.io/" aria-label="Cold Soup home page"><svg width="36" height="36" viewBox="130 140 640 660" aria-hidden="true"><path fill="currentColor" d="M312 271C360 190 420 149 502 149C640 149 742 290 742 455Q742 495 737 530H232C360 505 463 430 463 340C463 285 425 249 380 249C352 249 330 258 312 271ZM148 545H753C735 650 660 735 539 768V785Q539 793 531 793H370Q362 793 362 785V768C240 735 165 650 148 545Z"/></svg></a><a class="dsp name" href="{{ root }}index.html">Wing Alert</a></div>
+  <nav aria-label="Wing Alert">{% for key, label, link in [("today", "Today", "index.html"), ("days", "All days", "days.html"), ("spots", "Spots", "spots.html"), ("log", "Log", "log/"), ("reports", "Reports", "reports/")] %}<a href="{{ root }}{{ link }}"{% if key == here %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+</header>
+{% block hero %}{% endblock %}
+</div></div>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer><div class="in">
+  {% if issued %}<p>Forecast issued {{ issued[:10] | iso_label }} at {{ issued[11:] }}.</p>{% endif %}
+  <p>Forecast from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).
+  Tides from the <a href="https://www.marine.ie/">Marine Institute</a> (CC BY 4.0).
+  {% if live_sources %}Live readings from {% for s in live_sources %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}<a href="{{ s.page }}">{{ s.source }}</a>{% endfor %}.{% endif %}
+  Coastline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+  <p>Wicklow wingfoiling crew. <a href="https://github.com/daplein/wing-alert">Source on GitHub</a></p>
+  <p id="site-visitors"></p>
+</div></footer>
+<script src="/visitors.js" defer></script>
+</body>
+</html>

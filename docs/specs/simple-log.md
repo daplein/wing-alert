@@ -60,4 +60,4 @@ After **I'm done**, the same stars, "Looked, didn't go out" and note, with **Sen
   - out (a session from this phone that hasn't dropped off): **You're out at Buckroney since 10:00 · I'm done**, opening the log page on I'm done;
   - after dark (FR-22.1): **Log a session**.
 
-  *Changes FR-21.1.*
+  *Changes FR-21.1.* *Slice 24 shortens the words, not the states (FR-24.6).*

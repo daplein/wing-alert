@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import date, datetime
 
 from tests.helpers import ARKLOW, MORNING, SEAPOINT, SETTINGS, forecast, hours, window
@@ -63,11 +64,11 @@ def site_from(tmp_path, runs):
 def test_fr_9_3_one_day_per_page_and_later_days_are_an_outlook(tmp_path):
     out = site_from(tmp_path, [run_covering(MORNING, 6, 7, 8)])
     ahead = (out / "days/2026-11-08.html").read_text()
-    assert "<h1>Sunday 8 November</h1>" in ahead and "Outlook" in ahead
-    assert "<h1>Friday 6 November</h1>" not in ahead
+    assert ">Sun 8 November</time>" in ahead and "it may still change" in ahead
+    assert ">Fri 6 November</time>" not in ahead
     tomorrow = (out / "days/2026-11-07.html").read_text()
-    assert "Outlook" not in tomorrow
-    assert "<h1>Friday 6 November</h1>" in (out / "index.html").read_text()
+    assert "it may still change" not in tomorrow
+    assert ">Fri 6 November</time>" in (out / "index.html").read_text()
 
 
 def test_fr_9_4_day_strip_shows_peak_wind_and_links_neighbours(tmp_path):
@@ -78,9 +79,9 @@ def test_fr_9_4_day_strip_shows_peak_wind_and_links_neighbours(tmp_path):
     page = (out / "days/2026-11-08.html").read_text()
     assert 'aria-current="page"' in page and "Sun 8" in page
     assert 'aria-label="Previous day"' in page and 'href="../days/2026-11-07.html"' in page
-    assert page.count('<span class="peak strong"><span class="dir"') == 3  # 6, 7 and 8
-    assert page.count("↑</span>20 kn</span>") == 3
-    assert '<span class="peak none">–</span>' in page  # the 9th is calm
+    assert page.count('<b class="peak strong"><span class="dir"') == 3  # 6, 7 and 8
+    assert page.count("↑</span>20 kn</b>") == 3
+    assert '<b class="peak none">No wing</b>' in page  # the 9th is calm
     assert 'href="../days/2026-11-09.html" aria-label="Next day"' in page
 
 
@@ -124,13 +125,14 @@ def test_fr_17_1_strip_tile_shows_spot_hours_and_arrow(tmp_path):
     run["windows"][0].update(shore_break=1, shore_break_reason="1.1 m waves at 5 s")
     page = (site_from(tmp_path, [run]) / "index.html").read_text()
     assert '<span class="where">Arklow South Beach</span>' in page
-    assert '<span class="long">12:00–15:00</span><span class="short">12–15</span>' in page
+    assert '<span class="when">12:00–15:00</span>' in page
     assert 'style="transform: rotate(248deg)">↑</span>20 kn' in page
     assert (
         'title="Arklow South Beach 12:00–15:00 · 20 kn ENE'
         ' · Shore break: watch out · 1.1 m waves at 5 s"'
     ) in page
-    assert '<span class="icon">⚠️</span> <span class="words">shore break</span>' in page
+    tile = page[page.index('<span class="break">') :]
+    assert 'aria-label="Shore break: watch out"' in tile and "</svg> shore break</span>" in tile
 
 
 def test_fr_17_2_phone_keeps_the_table_arrows_above_the_wind():
@@ -176,34 +178,38 @@ def build(tmp_path, issued_list, guides=None):
 def test_fr_2_3_day_page_shows_best_spot_table_and_neighbours(tmp_path):
     out = build(tmp_path, [MORNING, MORNING.replace(day=7)])
     page = (out / "days/2026-11-06.html").read_text()
-    assert "Best spot" in page and "Arklow South Beach" in page and "12:00–15:00" in page
+    assert re.search(r"<h1><a [^>]+>Arklow South Beach</a></h1>", page)
+    assert '<p class="dsp when">12:00 to 15:00</p>' in page
     assert page.index("Arklow South Beach") < page.index("Seapoint")
     assert 'href="../days/2026-11-07.html"' in page
     assert 'class="good ok"' in page
-    assert "Nothing rideable" not in page
+    assert "No wing" not in page
 
 
-def test_fr_2_3_day_without_windows_says_nothing_rideable(tmp_path):
+def test_fr_24_4_day_without_windows_says_no_wing_and_why(tmp_path):
     data = tmp_path / "data"
     calm = [forecast(ARKLOW, hours(NOON, [5, 5]))]
     Archive(data).save(build_snapshot(MORNING, calm, SETTINGS))
     out = tmp_path / "site"
     SiteBuilder(make_env(), [ARKLOW], tmp_path).build(load_snapshots(data), out)
-    assert "Nothing rideable" in (out / "index.html").read_text()
+    page = (out / "index.html").read_text()
+    assert '<h1>No wing <span id="noWing">day</span></h1>' in page
+    assert "Not enough wind: 5 knots at most." in page
 
 
 def test_fr_2_4_front_page_is_latest_day_with_past_days(tmp_path):
     out = build(tmp_path, [MORNING, MORNING.replace(day=7)])
     index = (out / "index.html").read_text()
-    assert "Saturday 7 November" in index
+    assert ">Sat 7 November</time>" in index
     assert 'href="days/2026-11-06.html"' in index
-    assert (out / "style.css").exists()
+    assert (out / "look.css").exists()
 
 
 def test_fr_2_4_pages_carry_the_wing_logo(tmp_path):
     out = build(tmp_path, [MORNING])
     index = (out / "index.html").read_text()
-    assert 'src="logo.svg"' in index
+    assert 'class="wave" href="https://daplein.github.io/"' in index  # FR-24.20
+    assert '<a class="dsp name" href="index.html">Wing Alert</a>' in index
     assert 'rel="icon" href="logo.svg"' in index
     assert (out / "logo.svg").exists()
 
@@ -315,7 +321,8 @@ def test_fr_13_1_hours_sit_in_a_pinned_header_with_the_same_columns(tmp_path):
 
 def test_fr_13_2_every_hourly_row_takes_part_in_the_hour_cursor(tmp_path):
     page = (site_from(tmp_path, [run_covering(MORNING, 6)]) / "index.html").read_text()
-    assert '<tr class="spot-row hourly" data-spot=' in page and 'closest("tr.hourly td")' in page
+    assert '<tr class="spot-row hourly" data-spot=' in page
+    assert 'closest("tr.hourly td")' in (tmp_path / "site/day.js").read_text()
 
 
 def test_fr_13_3_sun_times_and_how_far_into_the_hour():
@@ -331,6 +338,6 @@ def test_fr_13_3_sun_times_and_how_far_into_the_hour():
 def test_fr_13_3_pinned_row_says_when_the_sun_rises_and_sets(tmp_path):
     page = (site_from(tmp_path, [run_covering(MORNING, 6)]) / "index.html").read_text()
     pinned = page[page.index('<div class="pinned">') : page.index('<div class="scroll">')]
-    assert '<span class="icon">🌅</span> 07:' in pinned
-    assert '<span class="icon">🌇</span> 16:' in pinned
+    assert "<i>↑</i> 07:" in pinned
+    assert "<i>↓</i> 16:" in pinned
     assert "--rise: " in page and "--chart-set: " in page
