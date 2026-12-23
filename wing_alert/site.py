@@ -226,6 +226,8 @@ class SiteBuilder:
             sessions_url=self._sessions_url,
             turnstile_site_key=self._turnstile_site_key,
             sunsets=self._sunsets,
+            issued=self._issued,
+            picture=self._picture,
         )
         self._write(out / "log" / "index.html", html)
         self._write_approve_page(out)
@@ -235,6 +237,7 @@ class SiteBuilder:
             root="../../",
             spot_names={spot.id: spot.name for spot in self._spots},
             worker_url=self._sessions_url.rsplit("/", 1)[0],
+            picture=self._picture,
         )
         self._write(out / "log" / "approve" / "index.html", approve)
 

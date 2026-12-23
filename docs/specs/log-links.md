@@ -42,7 +42,7 @@ flowchart LR
 - **FR-21.4** **Delete your own report:** the log page lists the reports this phone has sent in the last 7 days (the ids it remembers, FR-14.6), newest first, each with **Delete**. Delete asks "Delete this report?" first.
   - It sends `DELETE /sessions/<id>?day=<day>` with the phone key (FR-18.3) and a bot check token (FR-18.6), like any write. It also counts toward the daily cap (FR-18.7).
   - The Worker deletes only a report this phone sent, and only while its day is within the 7 days a report can be changed (FR-14.7). Any other phone gets a 403, and so does a report older than 7 days. An unknown id gets a 404.
-- **FR-21.5** **David deletes any report:** the approve page (FR-18.5) also lists every report KV still has (the last 14 days), newest first, from approved, waiting and blocked phones alike, each with **Delete**.
+- **FR-21.5** **David deletes any report:** the approve page (FR-18.5) also lists every report KV still has (the last 14 days), newest first, from approved, waiting and blocked phones alike, each with **Delete**. *Slice 27 asks "Delete? Yes / No" in place, as on the log page (FR-27.2).*
   - It sends the same `DELETE`, but with the admin token instead of a phone key, and needs no bot check.
   - A report more than 8 days old is past the daily job's reach (FR-21.7), so for those the page also says "Also delete it from `data/sessions/` in git".
 - **FR-21.6** **Deletions stick:**

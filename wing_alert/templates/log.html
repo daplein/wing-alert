@@ -1,66 +1,74 @@
-{% extends "base.html" %}
-{% block title %}Wing alert · Wing log{% endblock %}
+{% extends "look.html" %}
+{% set here = "log" %}
+{% block title %}Wing Alert · Wing log{% endblock %}
 {% block head %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>{% endblock %}
+{% block stage %} short{% endblock %}
+{% block hero %}<div class="in sub"><h1>Wing log</h1><p>Tell the crew you're going out, then how it was.</p></div>{% endblock %}
 {% block content %}
-{# Open to anyone (FR-18.1): a new phone's reports wait for David's OK (FR-18.4).
-   Stars and a note only (slice 22); Going out and the report stay on one page (FR-21.3). #}
+{# Open to anyone (FR-18.1): a new phone's reports wait for David's OK (FR-18.4). Stars and a
+   note only (slice 22), in two parts: before and after (FR-27.1). #}
+<div class="in sec logs">
 <form class="log" novalidate>
-  <h1>Wing log <span class="you" hidden>you: <b></b> <button type="button" class="link change">change</button></span></h1>
-
-  <label class="nickname">Name or nickname
-    <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave">
-    <small>Shown on the site, so a nickname is fine. Kept on this phone.</small>
-  </label>
-
-  <p class="on-water" hidden></p>
-
-  <label>Spot
-    <select name="spot">
-      {% for spot in spots %}<option value="{{ spot.id }}">{{ spot.name }}</option>{% endfor %}
-      <option value="other">Other…</option>
-    </select>
-  </label>
-  <label class="place" hidden>Place <input name="place" maxlength="40" placeholder="e.g. Kilcoole"></label>
-
-  <div class="going">
-    <button type="button" class="big go-out">Going out</button>
-    <small>This doesn't watch over you: tell someone ashore when you'll be back.</small>
-    <div class="bot-check"></div>
-    <p class="status" role="status"></p>
-  </div>
-  <p class="closed" hidden>The log closes an hour after sunset: send a report below instead.</p>
-  <div class="out" hidden>
-    <p>You're out at <b class="out-spot"></b> since <b class="out-since"></b></p>
-    <button type="button" class="big done">I'm done</button>
-    <div class="bot-check"></div>
-    <p class="status" role="status"></p>
+  <div class="who">
+    <label class="nickname">Name or nickname
+      <input name="who" maxlength="20" autocomplete="nickname" placeholder="e.g. dave">
+      <small>Shown on the site, so a nickname is fine. Kept on this phone.</small>
+    </label>
+    <p class="you" hidden>You're <b></b> <button type="button" class="link change">change</button></p>
+    <label>Spot
+      <select name="spot">
+        {% for spot in spots %}<option value="{{ spot.id }}">{{ spot.name }}</option>{% endfor %}
+        <option value="other">Other…</option>
+      </select>
+    </label>
+    <label class="place" hidden>Place <input name="place" maxlength="40" placeholder="e.g. Kilcoole"></label>
   </div>
 
-  <h2 class="or">Forgot to tap Going out? Send a report</h2>
-  <label class="day">Day <select name="day"></select></label>
+  <section class="step before">
+    <h2>Before</h2>
+    <p class="on-water" hidden></p>
+    <div class="going">
+      <button type="button" class="big go-out">Going out</button>
+      <p>This doesn't watch over you: tell someone ashore when you'll be back.</p>
+      <div class="bot-check"></div>
+      <p class="status" role="status"></p>
+    </div>
+    <p class="closed" hidden>The log closes an hour after sunset: send a report instead.</p>
+    <div class="out" hidden>
+      <p class="dsp">You're out at <b class="out-spot"></b> since <b class="out-since"></b></p>
+      <button type="button" class="big done">I'm done</button>
+      <div class="bot-check"></div>
+      <p class="status" role="status"></p>
+    </div>
+  </section>
 
-  <fieldset class="rating">
-    <legend>How was it?</legend>
-    {% for n in range(1, 6) %}<button type="button" class="star" data-rating="{{ n }}" aria-label="{{ n }} of 5">☆</button>{% endfor %}
-    <button type="button" class="choice nogo" data-rating="0">Looked, didn't go out</button>
-  </fieldset>
-
-  {# One line per thing worth saying, so it's easy to remember (FR-22.6). #}
-  <label class="note">Notes
-    <textarea name="note" maxlength="1000" rows="6" placeholder="Wing and board:&#10;Wind at the beach (meter or a guess):&#10;Water: chop, waves, shore break:&#10;Gusts or shifts:&#10;Who it suits:"></textarea>
-  </label>
-
-  <p class="public">Everything here is public on the site, under your name.</p>
-  <p class="again" hidden></p>
-  <button type="submit" class="send">Send</button>
-  <div class="bot-check"></div>
-  <p class="status" role="status"></p>
+  <section class="step after">
+    <h2>After</h2>
+    <p class="or">Forgot to tap Going out? Send a report</p>
+    <label class="on-day">Day <select name="day"></select></label>
+    <fieldset class="rating">
+      <legend>How was it?</legend>
+      {% for n in range(1, 6) %}<button type="button" class="star" data-rating="{{ n }}" aria-label="{{ n }} of 5">☆</button>{% endfor %}
+      <button type="button" class="choice nogo" data-rating="0">Looked, didn't go out</button>
+    </fieldset>
+    {# One line per thing worth saying, so it's easy to remember (FR-22.6). #}
+    <label class="note">Notes
+      <textarea name="note" maxlength="1000" rows="6" placeholder="Wing and board:&#10;Wind at the beach (meter or a guess):&#10;Water: chop, waves, shore break:&#10;Gusts or shifts:&#10;Who it suits:"></textarea>
+    </label>
+    <p class="public">Everything here is public on the site, under your name.</p>
+    <p class="again" hidden></p>
+    <button type="submit" class="btn send">Send the report</button>
+    <div class="bot-check"></div>
+    <p class="status" role="status"></p>
+  </section>
 </form>
 
 <section class="mine" hidden>
   <h2>Sent from this phone</h2>
   <ul></ul>
 </section>
+</div>
+{% include "_picture.html" %}
 <script type="application/json" id="sunsets">{{ sunsets | tojson }}</script>
 <script src="{{ root }}beach.js"></script>
 <script src="{{ root }}logkit.js" data-url="{{ sessions_url }}" data-turnstile="{{ turnstile_site_key }}"></script>

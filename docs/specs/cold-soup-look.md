@@ -105,7 +105,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 ### Slice 27: Log and the approve page
 
 - **FR-27.1** **Log:** the form from slice 22, with the same fields and rules, in two parts: **Before** with a big Going out button, and **After** with the day, stars and note.
-- **FR-27.2** **Approve page:** the same steps in the new look. It stays unlinked (FR-18.5). Not in the prototype: David sees it before it's merged.
+- **FR-27.2** **Approve page:** the same steps in the new look. It stays unlinked (FR-18.5). Phones waiting for an OK come first, with what they sent and big Approve and Block buttons; approved and blocked phones and recent reports follow. Delete asks in place. Not in the prototype: David sees it before it's merged.
 
 ### Slice 28: Reports, and cleaning up
 
