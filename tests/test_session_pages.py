@@ -197,7 +197,7 @@ def test_fr_18_1_log_page_is_linked_from_every_page(tmp_path):
     assert '<option value="arklow">Arklow South Beach</option>' in log
     assert '<option value="other">' in log
     for page in out.rglob("*.html"):
-        assert re.search(r'<nav[^>]*>.*href="(\.\./)*log/">Log</a>', page.read_text()), page
+        assert re.search(r'<nav[^>]*>.*href="(\.\./)*log/"[^>]*>Log</a>', page.read_text()), page
 
 
 def test_fr_18_2_log_page_asks_for_a_name_or_nickname(tmp_path):
@@ -280,7 +280,7 @@ def test_fr_19_4_fr_22_3_log_page_has_going_out_and_im_done(tmp_path):
 
 def test_fr_22_1_log_page_says_when_its_closed_after_dark(tmp_path):
     log = (build(tmp_path) / "log/index.html").read_text()
-    assert "The log closes an hour after sunset: send a report below instead." in log
+    assert "The log closes an hour after sunset: send a report instead." in log
     assert "Beach.isDark(today(), sunsets[today()])" in (tmp_path / "site/log.js").read_text()
 
 
@@ -322,3 +322,19 @@ def test_fr_19_3_log_page_knows_todays_sunset(tmp_path):
     log = (build(tmp_path) / "log/index.html").read_text()
     sunsets = re.search(r'<script type="application/json" id="sunsets">(.*?)</script>', log)
     assert sunsets and sunsets[1].startswith("{")
+
+
+def test_fr_27_1_log_page_in_two_parts(tmp_path):
+    log = (build(tmp_path) / "log/index.html").read_text()
+    before, after = log.split('<section class="step after">')
+    assert "<h2>Before</h2>" in before and "Going out</button>" in before
+    assert "<h2>After</h2>" in after and 'name="day"' in after and 'name="note"' in after
+    assert "look.css" in log and "style.css" not in log and 'id="day-data"' in log
+
+
+def test_fr_27_2_approve_page_puts_waiting_phones_first(tmp_path):
+    approve = (build(tmp_path) / "log/approve/index.html").read_text()
+    order = [approve.index(f'data-status="{s}"') for s in ("waiting", "approved", "blocked")]
+    assert order == sorted(order) and order[-1] < approve.index("Recent reports")
+    assert "look.css" in approve and "style.css" not in approve
+    assert 'aria-current="page"' not in approve

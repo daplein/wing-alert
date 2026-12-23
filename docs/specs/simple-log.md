@@ -42,7 +42,7 @@ You're out at Buckroney since 10:00
 
 After **I'm done**, the same stars, "Looked, didn't go out" and note, with **Send**.
 
-- **FR-22.1** **Going out only in daylight:** from an hour after sunset until midnight, the Going out button is replaced by "The log closes an hour after sunset: send a report below instead." A session started then would drop off at once (FR-19.3). *Changes FR-19.1.*
+- **FR-22.1** **Going out only in daylight:** from an hour after sunset until midnight, the Going out button is replaced by "The log closes an hour after sunset: send a report below instead." A session started then would drop off at once (FR-19.3). *Changes FR-19.1.* *Slice 27 says "send a report instead", as the form can now sit beside it (FR-27.1).*
 - **FR-22.2** **One session at a time:** once Going out is sent, the page shows "You're out at Buckroney since 10:00" and **I'm done** in place of Going out, until I'm done or the session drops off. The button is disabled while it's sending, so a double tap sends once. *Changes FR-19.1.*
 - **FR-22.3** **I'm done** (was Back in) sets the end to now, as FR-19.2 did, and shows the stars and the note for that session. Rating can still wait: the report can be changed for 7 days. *Changes FR-19.2.*
 - **FR-22.4** **A report after the fact:** for a session without Going out (forgot to tap it, or looked and didn't go out), "Send a report" takes the spot, the day (today or up to 7 days back), the stars or "Looked, didn't go out", and the note. Sending again for the same spot and day changes that report (FR-14.6).

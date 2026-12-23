@@ -6,7 +6,7 @@
   "use strict";
   var DAYS_BACK = 7, NAME = /^[\p{L}\p{N} _'-]{1,20}$/u;
   var K = LogKit.KEYS, load = LogKit.load, save = LogKit.save;
-  var form = document.querySelector("form.log"), f = form.elements;
+  var form = document.querySelector("form.log"), f = form.elements, after = form.querySelector(".after");
   var sunsets = JSON.parse(document.getElementById("sunsets").textContent);
   var names = {}, rating = null;
 
@@ -21,7 +21,7 @@
   function who() { return f.who.value.replace(/[‘’]/g, "'").trim(); }  /* phones type a curly apostrophe */
   /* Each action's own message line, right under its button. */
   function say(area, text, kind) {
-    var line = area.querySelector(":scope > .status");
+    var line = area.querySelector(".status");
     line.textContent = text;
     line.className = "status " + (kind || "");
   }
@@ -75,6 +75,7 @@
       save(K.open, { id: answer.id, who: r.who, spot: r.spot, place: r.place, day: r.day, start: r.start });
       showOut();
       showOnWater();
+      say(area, "");
       say($(".out"), waitingNote(answer, "Have fun!"), "good");
     }).catch(failed(area, "Not sent")).then(function () { done(area); });
   }
@@ -93,7 +94,7 @@
       showEarlier();
       showOnWater();
       $(".or").textContent = "Welcome back! How was it at " + spotName(r.spot, r.place) + "?";
-      say(form, "Tap the stars, add a note and Send, now or within 7 days.", "good");
+      say(after, "Tap the stars, add a note and Send, now or within 7 days.", "good");
       $(".rating").scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(failed(area, "Not saved")).then(function () { done(area); });
   }
@@ -101,7 +102,7 @@
   function lock(buttons, on) { buttons.forEach(function (b) { b.disabled = on; }); }
   function busy(area, text) { lock(buttonsOf(area), true); say(area, text); }
   function done(area) { lock(buttonsOf(area), false); }
-  function buttonsOf(area) { return area === form ? [$(".send")] : Array.prototype.slice.call(area.querySelectorAll("button")); }
+  function buttonsOf(area) { return area === after ? [$(".send")] : Array.prototype.slice.call(area.querySelectorAll("button")); }
   function failed(area, what) { return function (error) { say(area, what + ": " + error.message, "bad"); }; }
 
   /* ---- The report: stars and a note (FR-22.4 to FR-22.6) ---- */
@@ -145,14 +146,14 @@
   function send(event) {
     event.preventDefault();
     var r = report(), why = problem(r);
-    if (why) return say(form, why, "bad");
-    busy(form, "Sending…");
-    LogKit.write(r.id ? "PUT" : "POST", r, form.querySelector(":scope > .bot-check")).then(function (answer) {
+    if (why) return say(after, why, "bad");
+    busy(after, "Sending…");
+    LogKit.write(r.id ? "PUT" : "POST", r, after.querySelector(".bot-check")).then(function (answer) {
       remember(r, answer.id);
-      say(form, waitingNote(answer, "Sent, thanks!"), "good");
+      say(after, waitingNote(answer, "Sent, thanks!"), "good");
       $(".or").textContent = "Forgot to tap Going out? Send a report";
       showEarlier();
-    }).catch(failed(form, "Not sent")).then(function () { done(form); });
+    }).catch(failed(after, "Not sent")).then(function () { done(after); });
   }
   function remember(r, id) {
     save(K.who, r.who);
@@ -164,7 +165,7 @@
     showMine();
   }
   /* The note box grows with what's dictated into it (FR-22.6). */
-  function grow() { f.note.style.height = "auto"; f.note.style.height = f.note.scrollHeight + "px"; }
+  function grow() { f.note.style.height = "auto"; f.note.style.height = f.note.scrollHeight + f.note.offsetHeight - f.note.clientHeight + "px"; }
 
   /* ---- This phone's reports, each with Delete, asked and answered in place (FR-21.4) ---- */
   function showMine() {
@@ -184,7 +185,8 @@
   function mineItem(s) {
     var open = load(K.open, null), known = "rating" in s;  /* pages before slice 19 kept only the id, spot and day */
     var how = open && open.id === s.id ? "on the water" : known ? Beach.how(s, sunsets[s.day]) : "";
-    var item = element("li", dayLabel(s.day) + (s.start ? " " + Beach.clock(s.start) : "") + " · " + spotName(s.spot, s.place) + (how ? " · " + how : "") + " ");
+    var item = element("li");
+    item.appendChild(element("span", dayLabel(s.day) + (s.start ? " " + Beach.clock(s.start) : "") + " · " + spotName(s.spot, s.place) + (how ? " · " + how : "")));
     var ask = item.appendChild(element("button", "Delete", "link delete"));
     var sure = item.appendChild(element("span", "", "sure"));
     sure.hidden = true;

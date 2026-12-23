@@ -1,27 +1,46 @@
-{% extends "base.html" %}
-{% block title %}Wing alert · Approve phones{% endblock %}
+{% extends "look.html" %}
+{% block title %}Wing Alert · Approve phones{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block stage %} short{% endblock %}
+{% block hero %}<div class="in sub"><h1>Approve</h1><p>Who can post on the site, and what they've sent.</p></div>{% endblock %}
 {% block content %}
 {# Not linked from any page: David approves or blocks phones (FR-18.5) and deletes reports (FR-21.5) here. #}
-<section class="approve">
-  <h1>Approve phones</h1>
-  <form class="token" hidden>
-    <label>Admin token <input name="token" type="password" autocomplete="current-password"></label>
-    <button type="submit">Open</button>
-    <small>Kept on this phone after the first time.</small>
+<div class="approve">
+  <form class="token in sec" hidden>
+    <div class="step">
+      <h2>Open the list</h2>
+      <label>Admin token <input name="token" type="password" autocomplete="current-password"></label>
+      <button type="submit" class="btn">Open</button>
+      <p>Kept on this phone after the first time.</p>
+    </div>
   </form>
   <div class="lists" hidden>
-    {% for status, title in [("waiting", "Waiting"), ("approved", "Approved"), ("blocked", "Blocked")] %}
-    <h2>{{ title }} <span class="count" data-count="{{ status }}"></span></h2>
-    <ul class="phones" data-status="{{ status }}"></ul>
-    {% endfor %}
-    {# Every report KV still has, from any phone, for deleting (FR-21.5). #}
-    <h2>Recent reports <span class="count" data-count="reports"></span></h2>
-    <ul class="all-reports"></ul>
-    <button type="button" class="link forget">Forget the token on this phone</button>
+    {# The one thing to do here comes first (FR-27.2). #}
+    <section class="map waiting"><div class="in sec">
+      <h2>Waiting for your OK <span class="count" data-count="waiting"></span></h2>
+      <p class="none" data-none="waiting">Nobody is waiting.</p>
+      <ul class="phones" data-status="waiting"></ul>
+    </div></section>
+    <div class="in sec">
+      {% for status, title, empty in [("approved", "Approved", "Nobody yet."), ("blocked", "Blocked", "Nobody.")] %}
+      <section class="group">
+        <h2>{{ title }} <span class="count" data-count="{{ status }}"></span></h2>
+        <p class="none" data-none="{{ status }}">{{ empty }}</p>
+        <ul class="phones" data-status="{{ status }}"></ul>
+      </section>
+      {% endfor %}
+      {# Every report KV still has, from any phone, for deleting (FR-21.5). #}
+      <section class="group">
+        <h2>Recent reports <span class="count" data-count="reports"></span></h2>
+        <p class="none" data-none="reports">None in the last 14 days.</p>
+        <ul class="all-reports"></ul>
+      </section>
+      <button type="button" class="link forget">Forget the token on this phone</button>
+    </div>
   </div>
-  <p class="status" role="status"></p>
-</section>
+  <p class="status toast" role="status"></p>
+</div>
+{% include "_picture.html" %}
 <script type="application/json" id="spot-names">{{ spot_names | tojson }}</script>
 <script src="{{ root }}approve.js" data-worker="{{ worker_url }}"></script>
 {% endblock %}
