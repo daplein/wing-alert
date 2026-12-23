@@ -39,7 +39,6 @@ from wing_alert.week_page import week_view
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
 ASSETS = (
-    "style.css",
     "look.css",
     "logo.svg",
     "coastmap.js",
@@ -251,6 +250,8 @@ class SiteBuilder:
             days=days,
             spots=sorted({line["spot"] for line in lines}),
             names=sorted({line["who"] for line in lines}, key=str.casefold),
+            issued=self._issued,
+            picture=self._picture,
         )
         self._write(out / "reports" / "index.html", html)
 

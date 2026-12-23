@@ -48,8 +48,14 @@ def _line(report: Report, names: dict[str, str]) -> dict[str, Any]:
         "who": report["who"],
         "changed": report.get("changed") or report.get("sent") or "",
         "note": note,
-        "short": note if len(note) <= SHORT_NOTE else note[:SHORT_NOTE].rsplit(" ", 1)[0] + "…",
+        "short": _shortened(note),
     }
+
+
+def _shortened(note: str) -> str:
+    if len(note) <= SHORT_NOTE:
+        return note
+    return note[:SHORT_NOTE].rsplit(" ", 1)[0].rstrip(" .,;:") + "…"
 
 
 def times(report: Report) -> str:
