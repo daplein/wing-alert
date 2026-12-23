@@ -119,10 +119,14 @@ def test_fr_19_9_from_the_beach_lines_on_the_day_page(tmp_path):
     ) in page
 
 
+def script(tmp_path):
+    return (tmp_path / "site/day.js").read_text()
+
+
 def test_fr_19_3_todays_page_says_whos_on_the_water(tmp_path):
     page = (build(tmp_path) / "days/2026-11-06.html").read_text()
     assert '<p class="on-water" hidden></p>' in page
-    assert "Beach.onWater(answer.sessions, sunset, names)" in page
+    assert "Beach.onWater(answer.sessions, sunset, names)" in script(tmp_path)
     assert 'src="../beach.js"' in page
 
 
@@ -165,13 +169,13 @@ def test_fr_14_12_day_page_lists_the_days_reports(tmp_path):
     assert section.startswith('<section class="sessions">')
     assert re.search(r"<b>Arklow South Beach</b> 12:30–14:00 · .*★★★.* · 4.5 m · .*dave", section)
     assert "full on chop" in section
-    assert "http://w/s?day=" in page  # today's page fetches new reports live
+    assert '"sessions_url": "http://w/s"' in page  # today's page fetches new reports live
 
 
 def test_fr_14_12_section_hidden_without_reports(tmp_path):
     page = (build(tmp_path) / "days/2026-11-06.html").read_text()
     assert '<section class="sessions" hidden>' in page
-    assert "someone was out" not in page
+    assert '<span class="logged-key" hidden>' in page
 
 
 def test_fr_14_13_marker_under_the_hours_someone_was_out(tmp_path):
@@ -181,7 +185,7 @@ def test_fr_14_13_marker_under_the_hours_someone_was_out(tmp_path):
     logged = [i for i, cell in enumerate(cells) if "logged" in cell]
     first = int(re.search(r'data-first="(\d+)"', page).group(1))
     assert [first + i for i in logged] == [12, 13]
-    assert "someone was out" in page
+    assert '<span class="logged-key">' in page
 
 
 def test_fr_18_1_log_page_is_linked_from_every_page(tmp_path):
@@ -193,7 +197,7 @@ def test_fr_18_1_log_page_is_linked_from_every_page(tmp_path):
     assert '<option value="arklow">Arklow South Beach</option>' in log
     assert '<option value="other">' in log
     for page in out.rglob("*.html"):
-        assert re.search(r'<nav>.*href="(\.\./)*log/">Log</a>', page.read_text()), page
+        assert re.search(r'<nav[^>]*>.*href="(\.\./)*log/">Log</a>', page.read_text()), page
 
 
 def test_fr_18_2_log_page_asks_for_a_name_or_nickname(tmp_path):
@@ -227,17 +231,17 @@ def test_fr_18_5_approve_page_exists_but_isnt_linked(tmp_path):
 def test_fr_21_1_best_spot_card_links_to_the_log_for_its_window(tmp_path):
     page = (build(tmp_path) / "days/2026-11-06.html").read_text()
     button = re.search(
-        r'<a class="log-best" data-today-only hidden href="([^"]+)">([^<]+)</a>', page
+        r'<a class="btn log-best" data-today-only hidden href="([^"]+)">([^<]+)</a>', page
     )
     assert button, "no log button on the Best spot card"
     assert button[1] == "../log/?spot=arklow&amp;day=2026-11-06&amp;from=12&amp;to=15"
-    assert button[2] == "I'm going out at Arklow South Beach · Log a session"
+    assert button[2] == "I'm going, log a session"
 
 
 def test_fr_21_1_no_log_button_when_nothing_is_rideable(tmp_path):
     run = build_snapshot(MORNING, [forecast(ARKLOW, hours(NOON, [5, 5]))], SETTINGS)
     SiteBuilder(make_env(), [ARKLOW], tmp_path).build([run], tmp_path / "site")
-    assert 'class="log-best"' not in (tmp_path / "site/days/2026-11-06.html").read_text()
+    assert "log-best" not in (tmp_path / "site/days/2026-11-06.html").read_text()
 
 
 def test_fr_21_2_log_button_beside_each_spot_name_keeps_the_guide_link(tmp_path):
@@ -248,13 +252,14 @@ def test_fr_21_2_log_button_beside_each_spot_name_keeps_the_guide_link(tmp_path)
 
 def test_fr_21_1_fr_21_2_log_links_show_on_todays_page_only(tmp_path):
     page = (build(tmp_path) / "days/2026-11-06.html").read_text()
-    assert 'if (today !== "2026-11-06") return;' in page
-    assert 'querySelectorAll("[data-today-only]")' in page
+    assert '"date": "2026-11-06"' in page and " data-today-only hidden" in page
+    assert "if (today !== data.date) return;" in script(tmp_path)
+    assert "querySelectorAll('[data-today-only]')" in script(tmp_path)
 
 
 def test_fr_21_6_todays_page_drops_deleted_reports(tmp_path):
-    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
-    assert "answer.deleted || []" in page
+    build(tmp_path)
+    assert "answer.deleted || []" in script(tmp_path)
 
 
 def test_fr_21_4_fr_21_5_log_and_approve_pages_can_delete(tmp_path):
@@ -306,10 +311,11 @@ def test_fr_22_6_note_prompts_what_to_say_one_per_line(tmp_path):
 
 
 def test_fr_22_7_todays_button_follows_whether_youre_out(tmp_path):
-    page = (build(tmp_path) / "days/2026-11-06.html").read_text()
-    assert 'localStorage.getItem("wing-log-open")' in page
-    assert '"You\'re out at " +' in page and '" · I\'m done"' in page
-    assert 'best.textContent = "Log a session"' in page
+    build(tmp_path)
+    code = script(tmp_path)
+    assert "localStorage.getItem('wing-log-open')" in code
+    assert "You're out at ${" in code and "I'm done`" in code
+    assert "button.textContent = 'Log a session'" in code
 
 
 def test_fr_19_3_log_page_knows_todays_sunset(tmp_path):

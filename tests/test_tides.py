@@ -14,7 +14,6 @@ from wing_alert.tides import (
     parse_levels,
     station_name,
     tide_state,
-    tide_tag,
 )
 
 NOON = MORNING.replace(hour=12)
@@ -170,19 +169,6 @@ def test_fr_6_1_station_names_read_well():
     assert station_name("Wicklow_MODELLED") == "Wicklow"
     assert station_name("Dublin_Port") == "Dublin Port"
     assert StationTides("Arklow", [], []).name == "Arklow"
-
-
-@pytest.mark.parametrize(
-    ("minutes", "tag"),
-    [(-50, "HW"), (0, "HW"), (90, "↓"), (240, "↓"), (330, "LW"), (-120, "↑")],
-)
-def test_fr_6_6_map_tag_is_hw_lw_or_rising_falling(minutes, tag):
-    tides = [Tide(NOON, "high"), Tide(NOON + timedelta(hours=6), "low")]
-    assert tide_tag(NOON + timedelta(minutes=minutes), tides) == tag
-
-
-def test_fr_6_6_no_tag_without_a_next_tide():
-    assert tide_tag(NOON, []) == ""
 
 
 STATIONS = {

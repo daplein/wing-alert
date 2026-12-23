@@ -1,60 +1,83 @@
-{% extends "base.html" %}
+{% extends "look.html" %}
 {% from "_beach.html" import report_line %}
-{% block title %}Wing alert · {{ day.date | day_label }}{% endblock %}
-{% block content %}
-<nav class="strip" aria-label="Days">
-  {% if previous %}<a class="step" href="{{ root }}days/{{ previous }}.html" aria-label="Previous day">‹</a>{% else %}<span class="step"></span>{% endif %}
-  {% for item in strip %}
-  {% set window_title %}{% if item.spot_name %}{{ item.spot_name }} {{ item.start }}–{{ item.end }} · {{ item.peak }} kn {{ item.direction }}{% endif %}{% endset %}
-  {% set break_title %}{% if item.warning %}Shore break: {{ 'dangerous' if item.warning == 2 else 'watch out' }} · {{ item.reason }}{% endif %}{% endset %}
-  {% set tile_title = [window_title, break_title] | select | join(" · ") %}
-  <a href="{{ root }}days/{{ item.date }}.html"{% if item.current %} class="current" aria-current="page"{% endif %}{% if tile_title %} title="{{ tile_title }}"{% endif %}>
-    <span class="day">{{ item.date | short_label }}</span>
-    <span class="peak {{ item.band or 'none' }}">{% if item.peak is not none %}{% if item.arrow is not none %}<span class="dir" style="transform: rotate({{ item.arrow | round | int }}deg)">↑</span>{% endif %}{{ item.peak }} kn{% else %}–{% endif %}</span>
-    {% if item.spot_name %}<span class="where">{{ item.spot_name }}</span>
-    <span class="when"><span class="long">{{ item.start }}–{{ item.end }}</span><span class="short">{{ item.start[:2] }}–{{ item.end[:2] }}</span></span>{% endif %}
-    {% if item.warning %}<span class="break level{{ item.warning }}"><span class="icon">{{ item.warning | warning }}</span> <span class="words">shore break</span></span>{% endif %}
-  </a>
-  {% endfor %}
-  {% if next %}<a class="step" href="{{ root }}days/{{ next }}.html" aria-label="Next day">›</a>{% else %}<span class="step"></span>{% endif %}
-</nav>
+{% from "_marks.html" import shore_break, chevron %}
+{% set here = "today" if is_today %}
+{% block title %}Wing Alert · {{ day.date | day_label }}{% endblock %}
 
-<h1>{{ day.date | day_label }}</h1>
-<p class="issued">Forecast issued {{ issued | replace("T", " ") }}{% if outlook %} · <strong>Outlook: may still change</strong>{% endif %}</p>
-
-{% if day.best %}
-<div class="best">
-  <span class="label">Best spot</span>
-  <a href="{{ root }}spots.html#{{ day.best.spot }}">{{ day.best.spot_name }}</a>
-  {{ day.best.start[11:] }}–{{ day.best.end[11:] }} ·
-  {{ day.best.wind_min }}{% if day.best.wind_max != day.best.wind_min %}–{{ day.best.wind_max }}{% endif %} kn {{ day.best.direction }}, gusts {{ day.best.gust_max }}
-  {% if day.best.shore_break %}<div class="warn level{{ day.best.shore_break }}">{{ day.best.shore_break | warning }} Shore break{% if day.best.shore_break == 2 %}: dangerous{% else %}: watch out{% endif %} · {{ day.best.shore_break_reason }}</div>{% endif %}
-  {# Today only, shown by the script below (FR-21.1). #}
-  <a class="log-best" data-today-only hidden href="{{ root }}log/?spot={{ day.best.spot }}&amp;day={{ day.date }}&amp;from={{ day.best.start[11:13] | int }}&amp;to={{ day.best.end[11:13] | int }}">I'm going out at {{ day.best.spot_name }} · Log a session</a>
+{# The answer is in the page itself, so it's there even if the picture can't be drawn (FR-24.2). #}
+{% block hero %}
+<div class="in hero"><div>
+  <div class="pick">
+    {% if previous %}<a href="{{ root }}days/{{ previous }}.html" aria-label="Previous day">{{ chevron("left") }}</a>{% else %}<span></span>{% endif %}
+    <p><span data-today-only hidden>Today, </span><time datetime="{{ day.date }}">{{ day.date | medium_label }}</time></p>
+    {% if next %}<a href="{{ root }}days/{{ next }}.html" aria-label="Next day">{{ chevron("right") }}</a>{% else %}<span></span>{% endif %}
+  </div>
+  {% if day.best %}
+  <h1><a href="{{ root }}spots.html#{{ day.best.spot }}">{{ day.best.spot_name }}</a></h1>
+  <p class="dsp when">{{ day.best.start[11:] }} to {{ day.best.end[11:] }}</p>
+  {% else %}
+  <h1>No wing <span id="noWing">day</span></h1>
+  {% endif %}
+  <div class="facts">
+    <p class="wind">{{ words }}</p>
+    {% if day.best and day.best.shore_break %}<p class="warn">{{ shore_break(day.best.shore_break) }}<span>Shore break: {{ "dangerous" if day.best.shore_break == 2 else "watch out" }}. {{ day.best.shore_break_reason | sea_words }}</span></p>{% endif %}
+    {% if outlook %}<p class="outlook">This is an outlook, it may still change.</p>{% endif %}
+    {# Filled in by day.js, on the day itself (FR-24.5). #}
+    <a class="nowline" id="nowLine" href="#live" hidden><span></span>{{ chevron("down") }}</a>
+  </div>
+  <p class="on-water" hidden></p>
+  {% if day.best %}<a class="btn log-best" data-today-only hidden href="{{ root }}log/?spot={{ day.best.spot }}&amp;day={{ day.date }}&amp;from={{ day.best.start[11:13] | int }}&amp;to={{ day.best.end[11:13] | int }}">I'm going, log a session</a>{% endif %}
 </div>
-{% else %}
-<div class="best none">Nothing rideable</div>
-{% endif %}
-<p class="now" hidden></p>
-<p class="on-water" hidden></p>
+<div class="bowl" id="bowl" aria-hidden="true"></div></div>
+{% endblock %}
 
+{% block content %}
 {% if maps.hours %}
-{# Stepping past the day's first or last map goes on to the day before or after (FR-9.7). #}
-<section class="maps" data-previous="{% if previous %}{{ root }}days/{{ previous }}.html{% endif %}" data-next="{% if next %}{{ root }}days/{{ next }}.html{% endif %}">
-  <div class="times" role="group" aria-label="Map hour">
-    <button type="button" class="step" data-step="-1" aria-label="Earlier map">‹</button>
-    {% for hour in maps.hours %}<button type="button" data-hour="{{ hour }}">{{ hour }}:00</button>{% endfor %}
-    <button type="button" class="step" data-step="1" aria-label="Later map">›</button>
+{# One map; the hours are buttons, and ‹ › carry on into the day before or after (FR-24.7, FR-24.8). #}
+<section class="map sail" id="map"><div class="in">
+  <div class="say">
+    <h2>Wind along the coast</h2>
+    <p>Arrows show where the wind blows to. {% if day.best %}The yellow dot is the day's best spot.{% else %}No spot is good enough on this day.{% endif %}</p>
+    <p class="dsp mapday" id="mapDay" aria-live="polite"></p>
+    <div class="steps">
+      <button type="button" id="earlier">{{ chevron("left") }}</button>
+      <div class="times{% if maps.hours | length > 4 %} many{% endif %}" id="times" role="group" aria-label="Map hour">{% for hour in maps.hours %}<button type="button" data-hour="{{ hour }}" aria-label="{{ hour }}:00">{{ hour }}<span>:00</span></button>{% endfor %}</div>
+      <button type="button" id="later">{{ chevron("right") }}</button>
+    </div>
   </div>
-  {# Drawn in the browser from the forecast and the coastline (windmap.js). #}
-  <div class="images" style="--cols: {{ maps.hours | length if maps.hours | length <= 4 else 3 }}">
-    {% for hour in maps.hours %}<div class="windmap" data-hour="{{ hour }}" role="img" aria-label="Wind map for {{ day.date | day_label }} at {{ hour }}:00"></div>{% endfor %}
-  </div>
-  <script type="application/json" id="map-data">{{ maps | tojson }}</script>
-  <script src="{{ root }}windmap.js" data-coast="{{ root }}maps/coast.json"></script>
-</section>
+  <svg class="wind-map" id="windmap" viewBox="0 0 640 660" role="img" aria-label="Wind map"></svg>
+</div></section>
 {% endif %}
 
+{% if is_today %}
+<section class="live" id="live" tabindex="-1" data-today-only hidden><div class="in">
+  <h2>Blowing now <small id="liveAt"></small></h2>
+  <ul id="liveTiles"></ul>
+  <p class="nolive" id="noLive">Fetching the latest readings…</p>
+</div></section>
+{% elif measured_note %}
+{% set when = measured_note.weekday %}
+<section class="live measured-note"><div class="in">
+  <h2>Live readings</h2>
+  <p class="nolive">
+  {% if measured_note.kind == "future" %}
+    {# Back to the Future, one line picked at random when the page opens (FR-11.7). #}
+    <span class="quote">Great Scott! These readings haven't happened yet. Come back on {{ when }}, or hit 88 mph.</span>
+    <span class="quote" hidden>Readings? Where we're going, we don't need readings. Back on {{ when }}.</span>
+    <span class="quote" hidden>1.21 gigawatts won't help: the buoys only measure what's already blown. Back on {{ when }}.</span>
+  {% elif measured_note.kind == "before" %}
+    No buoy readings: the flux capacitor only came online {{ measured_note.since | iso_label }}.
+  {% else %}
+    No buoy readings were recorded this day.
+  {% endif %}
+  </p>
+</div></section>
+{% endif %}
+
+<section class="in sec">
+<h2>Tide and wind, hour by hour</h2>
+<p>Big number is wind and small is gusts, in knots. Under the line, wave height in metres. Touch an hour to follow it down the page.</p>
+<div class="key-row"><span><i class="light"></i>under 10</span><span><i class="good"></i>10 to 20</span><span><i class="strong"></i>20 to 30</span><span><i class="wild"></i>over 30</span><span><i class="o"></i>rideable</span><span>{{ shore_break(1) }} shore break, watch out</span><span>{{ shore_break(2) }} dangerous</span><span class="logged-key"{% if not reports %} hidden{% endif %}><i class="logged"></i>someone was out</span></div>
 {# Waves sit in the wind cell, under the gust (FR-12.2): ≈ height in m, period small. #}
 {% macro sea(cell) %}{% if cell.wave_height is not none %}<span class="sea"><span class="approx">≈</span>{{ "%.1f" | format(cell.wave_height) }}{% if cell.wave_period is not none %} <span class="period">{{ cell.wave_period | round | int }}s</span>{% endif %}</span>{% endif %}{% endmacro %}
 {% macro sea_title(cell) %}{% if cell.wave_height is not none %} · waves {{ "%.1f" | format(cell.wave_height) }} m{% if cell.wave_period is not none %} every {{ cell.wave_period | round | int }} s{% endif %}{% endif %}{% endmacro %}
@@ -64,7 +87,7 @@
 <div class="pinned">
 <table class="hours hours-head" style="--hours: {{ day.hours | length }}">
   {{ columns }}
-  <thead><tr><th></th>{% for hour in day.hours %}<th>{{ "%02d" | format(hour) }}{% if day.sun and loop.first %}<small class="sun" title="Sunrise {{ day.sun.rise }}"><span class="icon">🌅</span> {{ day.sun.rise }}</small>{% elif day.sun and loop.last %}<small class="sun" title="Sunset {{ day.sun.set }}"><span class="icon">🌇</span> {{ day.sun.set }}</small>{% endif %}</th>{% endfor %}</tr></thead>
+  <thead><tr><th></th>{% for hour in day.hours %}<th>{{ "%02d" | format(hour) }}{% if day.sun and loop.first %}<small class="sun" title="Sunrise {{ day.sun.rise }}"><i>↑</i> {{ day.sun.rise }}</small>{% elif day.sun and loop.last %}<small class="sun" title="Sunset {{ day.sun.set }}"><i>↓</i> {{ day.sun.set }}</small>{% endif %}</th>{% endfor %}</tr></thead>
 </table>
 </div>
 <div class="scroll">
@@ -85,7 +108,7 @@
   {% endif %}
   {% for row in day.rows %}
     <tr class="spot-row hourly" data-spot="{{ row.id }}">
-      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a> <a class="log-spot" data-today-only hidden href="{{ root }}log/?spot={{ row.id }}&amp;day={{ day.date }}" title="Log a session at {{ row.name }}" aria-label="Log a session at {{ row.name }}">✎</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ w.shore_break | warning }}</span>{% endfor %}</th>
+      <th><a href="{{ root }}spots.html#{{ row.id }}">{{ row.name }}</a> <a class="log-spot" data-today-only hidden href="{{ root }}log/?spot={{ row.id }}&amp;day={{ day.date }}" title="Log a session at {{ row.name }}" aria-label="Log a session at {{ row.name }}">✎</a>{% for w in row.windows if w.shore_break %} <span title="{{ w.start[11:] }}–{{ w.end[11:] }} · Shore break: {{ 'dangerous' if w.shore_break == 2 else 'watch out' }} · {{ w.shore_break_reason }}">{{ shore_break(w.shore_break) }}</span>{% endfor %}</th>
       {% for cell in row.cells %}
         {% set logged = row.logged[loop.index0] %}
         {% if cell %}
@@ -97,26 +120,9 @@
       {% endfor %}
     </tr>
   {% endfor %}
-  {% if measured or measured_note %}
+  {% if measured %}
     <tr class="measured-head">
       <th colspan="{{ day.hours | length + 1 }}">Measured</th>
-    </tr>
-  {% endif %}
-  {% if measured_note %}
-    {% set when = measured_note.weekday %}
-    <tr class="measured-note">
-      <td colspan="{{ day.hours | length + 1 }}">
-      {% if measured_note.kind == "future" %}
-        {# Back to the Future, one line picked at random when the page opens (FR-11.7). #}
-        <span class="quote">⚡ Great Scott! These readings haven't happened yet. Come back on {{ when }}, or hit 88 mph.</span>
-        <span class="quote" hidden>🚗 Readings? Where we're going, we don't need readings. Back on {{ when }}.</span>
-        <span class="quote" hidden>⚡ 1.21 gigawatts won't help: the buoys only measure what's already blown. Back on {{ when }}.</span>
-      {% elif measured_note.kind == "before" %}
-        ⚡ No buoy readings: the flux capacitor only came online {{ measured_note.since | iso_label }}.
-      {% else %}
-        No buoy readings were recorded this day.
-      {% endif %}
-      </td>
     </tr>
   {% endif %}
   {% for row in measured %}
@@ -135,264 +141,43 @@
 </table>
 </div>
 </div>
-<p class="legend"><span class="light">&lt;10</span> <span class="good">10–20</span> <span class="strong">20–30</span> <span class="wild">30+</span> kn · outlined = rideable hour · small number = gusts · 🌊 ≈ = waves (m) and their period{% if measured %} · measured = buoy readings, not at the spot{% endif %}{% if reports %} · <span class="logged-key">underlined</span> = someone was out{% endif %}</p>
+{% if measured %}<p class="fine">Measured rows are buoy and station readings, not taken at the spots.</p>{% endif %}
+</section>
 
 {# Reports for the day, newest first (FR-14.12, FR-19.9). Today's page fills in new ones live. #}
-<section class="sessions"{% if not reports %} hidden{% endif %}>
+<section class="sessions"{% if not reports %} hidden{% endif %}><div class="in sec">
   <h2>From the beach</h2>
   <ul>
   {% for r in reports %}
     {{ report_line(r) }}
   {% endfor %}
   </ul>
-</section>
+</div></section>
 
+<section class="map"><div class="in sec">
+<h2>The next few days</h2>
+<nav class="tiles strip" aria-label="Days">
+  {% for item in strip %}
+  {% set window_title %}{% if item.spot_name %}{{ item.spot_name }} {{ item.start }}–{{ item.end }} · {{ item.peak }} kn {{ item.direction }}{% endif %}{% endset %}
+  {% set break_title %}{% if item.warning %}Shore break: {{ 'dangerous' if item.warning == 2 else 'watch out' }} · {{ item.reason }}{% endif %}{% endset %}
+  {% set tile_title = [window_title, break_title] | select | join(" · ") %}
+  <a href="{{ root }}days/{{ item.date }}.html"{% if item.current %} aria-current="page"{% endif %}{% if tile_title %} title="{{ tile_title }}"{% endif %}>
+    <span class="day">{{ item.date | short_label }}</span>
+    <b class="peak {{ item.band or 'none' }}">{% if item.peak is not none %}{% if item.arrow is not none %}<span class="dir" style="transform: rotate({{ item.arrow | round | int }}deg)">↑</span>{% endif %}{{ item.peak }} kn{% else %}No wing{% endif %}</b>
+    {% if item.spot_name %}<span class="where">{{ item.spot_name }}</span>
+    <span class="when">{{ item.start }}–{{ item.end }}</span>{% endif %}
+    {% if item.warning %}<span class="break">{{ shore_break(item.warning) }} shore break</span>{% endif %}
+  </a>
+  {% endfor %}
+</nav>
+</div></section>
+
+<script type="application/json" id="day-data">{{ page_data | tojson }}</script>
+{# The same drawings as the home page, from its address (FR-24.2). #}
+<script src="/home/parts.js"></script>
+<script src="/home/cold-soup.js"></script>
+<script src="/home/scene.js"></script>
 <script src="{{ root }}beach.js"></script>
-<script>
-/* A different Back to the Future line on each visit (FR-11.7). */
-(function () {
-  var quotes = document.querySelectorAll(".measured-note .quote");
-  if (!quotes.length) return;
-  var pick = Math.floor(Math.random() * quotes.length);
-  quotes.forEach(function (q, i) { q.hidden = i !== pick; });
-})();
-
-/* One map at a time on a phone, picked with the hour buttons; side by side on a wider
-   screen (CSS). Opens on the next hour still to come today, or on the map a step from
-   the day before or after asked for (#map-first, #map-last). ‹ › step across days (FR-9.7). */
-(function () {
-  var maps = document.querySelector(".maps");
-  if (!maps) return;
-  document.documentElement.classList.add("js");
-  var buttons = maps.querySelectorAll("button[data-hour]"), images = maps.querySelectorAll(".windmap");
-  var hours = Array.prototype.map.call(buttons, function (b) { return b.dataset.hour; }), shown;
-  function show(hour) {
-    shown = hours.indexOf(hour);
-    buttons.forEach(function (b) { b.classList.toggle("on", b.dataset.hour === hour); });
-    images.forEach(function (i) { i.classList.toggle("on", i.dataset.hour === hour); });
-  }
-  function step(by) {
-    var to = shown + by;
-    if (to >= 0 && to < hours.length) return show(hours[to]);
-    var page = to < 0 ? maps.dataset.previous : maps.dataset.next;
-    if (page) location.href = page + (to < 0 ? "#map-last" : "#map-first");
-  }
-  buttons.forEach(function (b) { b.onclick = function () { show(b.dataset.hour); }; });
-  maps.querySelectorAll("button[data-step]").forEach(function (b) {
-    b.onclick = function () { step(Number(b.dataset.step)); };
-  });
-  show(firstMap());
-  if (/^#map-/.test(location.hash)) maps.scrollIntoView();
-
-  function firstMap() {
-    if (location.hash === "#map-first") return hours[0];
-    if (location.hash === "#map-last") return hours[hours.length - 1];
-    var now = new Date(), today = now.toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" });
-    if (today !== "{{ day.date }}") return hours[Math.min(1, hours.length - 1)];
-    var hour = Number(now.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Dublin" }));
-    return hours.filter(function (h) { return Number(h) >= hour; })[0] || hours[hours.length - 1];
-  }
-})();
-
-/* The pinned hours follow the table when it scrolls sideways (FR-13.1). */
-(function () {
-  var scroll = document.querySelector(".scroll"), pinned = document.querySelector(".pinned");
-  if (!scroll || !pinned) return;
-  scroll.addEventListener("scroll", function () { pinned.scrollLeft = scroll.scrollLeft; }, { passive: true });
-})();
-
-/* One moment across the page: hovering or tapping an hour cell, or moving along the
-   tide chart, lights up that hour down the whole table and in the pinned hours (FR-13.2),
-   and shows each station's tide height then, in the Tide cell on the left. */
-(function () {
-  var table = document.querySelector("table.hours[data-first]");
-  if (!table) return;
-  var heads = document.querySelector("table.hours-head").tHead.rows[0].cells, first = Number(table.dataset.first);
-  var rows = table.querySelectorAll("tr.hourly"), column = [];
-  var count = heads.length - 1, svg = table.querySelector(".tidechart");
-  var readout = table.querySelector(".tide-readout"), resting = readout ? readout.innerHTML : "";
-  var series = svg ? JSON.parse(svg.dataset.series) : [], picked = null;
-  function level(points, hour) {
-    for (var i = 1; i < points.length; i++) {
-      var a = points[i - 1], b = points[i];
-      if (hour <= b[0]) return a[1] + (b[1] - a[1]) * (hour - a[0]) / (b[0] - a[0]);
-    }
-    return points[points.length - 1][1];
-  }
-  function clock(hour) {
-    var minutes = Math.round(hour * 12) * 5, h = Math.floor(minutes / 60), m = minutes % 60;
-    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
-  }
-  function markHour(index) {
-    for (var i = 1; i < heads.length; i++) heads[i].classList.toggle("now", i === index + 1);
-    column.forEach(function (cell) { cell.classList.remove("col-on"); });
-    column = [];
-    if (index < 0) return;
-    rows.forEach(function (row) { var cell = row.cells[index + 1]; if (cell) column.push(cell); });
-    column.forEach(function (cell) { cell.classList.add("col-on"); });
-  }
-  function pick(cell) {
-    if (picked) picked.classList.remove("picked");
-    picked = cell;
-    if (cell) cell.classList.add("picked");
-  }
-  function showTide(hour) {
-    if (!svg) return;
-    var x = (hour - first) / count * svg.viewBox.baseVal.width, cursor = svg.querySelector(".cursor");
-    cursor.setAttribute("x1", x); cursor.setAttribute("x2", x);
-    svg.classList.add("reading");
-    readout.innerHTML = "<b>" + clock(hour) + "</b>" + series.map(function (s) {
-      return '<span style="color:' + s.colour + '">● ' + level(s.points, hour).toFixed(1) + " m</span>";
-    }).join("");
-  }
-  function onChart(event) {
-    var box = svg.getBoundingClientRect();
-    var share = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
-    pick(null);
-    markHour(Math.min(count - 1, Math.floor(share * count)));
-    showTide(first + share * count);
-  }
-  function onCell(event) {
-    var cell = event.target.closest("tr.hourly td");
-    if (!cell) return;
-    pick(cell.parentNode.classList.contains("spot-row") ? cell : null);
-    markHour(cell.cellIndex - 1);
-    showTide(first + cell.cellIndex - 0.5);  /* the middle of that hour */
-  }
-  function clear(event) {
-    if (event.pointerType !== "mouse") return;  /* a finger lifting leaves the reading up */
-    pick(null); markHour(-1);
-    if (svg) { svg.classList.remove("reading"); readout.innerHTML = resting; }
-  }
-  table.addEventListener("pointerover", onCell);
-  table.addEventListener("pointerdown", onCell);
-  table.addEventListener("pointerleave", clear);
-  if (svg) { svg.addEventListener("pointermove", onChart); svg.addEventListener("pointerdown", onChart); }
-})();
-
-/* Today only: fetch the newest readings from the Worker, fill in the measured hours since
-   the last build and show the Now line (FR-11.4, FR-11.5). On failure the page stays as built. */
-(function () {
-  var table = document.querySelector("table.hours[data-first]"), now = document.querySelector(".now");
-  var zone = { timeZone: "Europe/Dublin" };
-  if (!table || new Date().toLocaleDateString("en-CA", zone) !== "{{ day.date }}") return;
-  var first = Number(table.dataset.first), names = {};
-  function band(kn) { return kn < 10 ? "light" : kn < 20 ? "good" : kn < 30 ? "strong" : "wild"; }
-  function local(time) { return new Date(time.replace("Z", ":00Z")); }
-  function hourOf(date) { return Number(date.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: zone.timeZone })); }
-  function clock(date) { return date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone.timeZone }); }
-  function compass(deg) { return "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split(" ")[Math.round(deg / 22.5) % 16]; }
-  function fill(row, reading) {
-    var when = local(reading.time), column = hourOf(when) - first + 1;
-    var cell = column >= 1 ? row.cells[column] : null;  /* before the first hour: not the name cell */
-    if (!cell || when.toLocaleDateString("en-CA", zone) !== "{{ day.date }}") return;
-    if (reading.wind == null && reading.wave_height == null) return;
-    cell.className = reading.wind == null ? "" : band(reading.wind);
-    cell.title = clock(when) + ":" + windTitle(reading) + seaTitle(reading);
-    cell.innerHTML = windHtml(reading) + seaHtml(reading);
-  }
-  function windTitle(r) {
-    return r.wind == null ? "" : " " + Math.round(r.wind) + " kn" + (r.gust == null ? "" : ", gusts " + Math.round(r.gust));
-  }
-  function windHtml(r) {
-    if (r.wind == null) return "";
-    return (r.direction == null ? "" : '<span class="arrow" style="transform: rotate(' + Math.round((r.direction + 180) % 360) + 'deg)">↑</span>')
-      + Math.round(r.wind) + (r.gust == null ? "" : "<small>" + Math.round(r.gust) + "</small>");
-  }
-  /* Waves in the same cell, as built (FR-12.2). */
-  function seaTitle(r) {
-    if (r.wave_height == null) return "";
-    return " · waves " + r.wave_height.toFixed(1) + " m" + (r.wave_period == null ? "" : " every " + Math.round(r.wave_period) + " s");
-  }
-  function seaHtml(r) {
-    if (r.wave_height == null) return "";
-    return '<span class="sea"><span class="approx">≈</span>' + r.wave_height.toFixed(1)
-      + (r.wave_period == null ? "" : ' <span class="period">' + Math.round(r.wave_period) + "s</span>") + "</span>";
-  }
-  function describe(id, r) {
-    var text = (names[id] || id) + " " + Math.round(r.wind) + " kn";
-    if (r.direction != null) text += " " + compass(r.direction);
-    if (r.gust != null) text += ", gusts " + Math.round(r.gust);
-    if (r.wave_height != null) text += ", waves " + r.wave_height.toFixed(1) + " m";
-    return text;
-  }
-  function showNow(stations, order) {
-    var latest = [], newest = 0;
-    order.concat(Object.keys(stations)).filter(function (id, i, all) {
-      return stations[id] && all.indexOf(id) === i;
-    }).forEach(function (id) {
-      var r = stations[id][stations[id].length - 1];
-      if (!r || r.wind == null || Date.now() - local(r.time) > 3 * 3600e3) return;
-      latest.push(describe(id, r));
-      newest = Math.max(newest, local(r.time).getTime());
-    });
-    if (!latest.length) return;
-    now.innerHTML = "<b>Now " + clock(new Date(newest)) + "</b> · " + latest.join(" · ");
-    now.hidden = false;
-  }
-  var day = new Date().toISOString().slice(0, 10);
-  fetch("{{ obs_url }}?day=" + day).then(function (r) { return r.ok ? r.json() : null; }).then(function (answer) {
-    if (!answer) return;
-    (answer.about || []).forEach(function (s) { names[s.id] = s.name; });
-    Object.keys(answer.stations).forEach(function (id) {
-      var row = table.querySelector('tr.measured-row[data-station="' + id + '"]');
-      if (row) answer.stations[id].forEach(function (r) { fill(row, r); });
-    });
-    showNow(answer.stations, (answer.about || []).map(function (s) { return s.id; }));
-  }).catch(function () {});
-})();
-
-/* Log links only while this page's day is today in Irish time (FR-21.1, FR-21.2). The Best
-   spot button follows this phone: going out, out since…, or after dark just a report (FR-22.7). */
-(function () {
-  var today = Beach.irishDay(), sunset = "{{ day.sun.set if day.sun else '' }}";
-  if (today !== "{{ day.date }}") return;
-  document.querySelectorAll("[data-today-only]").forEach(function (link) { link.hidden = false; });
-  var best = document.querySelector(".log-best"), names = {{ spot_names | tojson }}, open = null;
-  if (!best) return;
-  try { open = JSON.parse(localStorage.getItem("wing-log-open")); } catch (e) {}
-  if (open && Beach.isOut(open, sunset)) {
-    best.textContent = "You're out at " + (open.place || names[open.spot] || open.spot) + " since " + Beach.clock(open.start) + " · I'm done";
-    best.href = "{{ root }}log/";
-  } else if (Beach.isDark(today, sunset)) best.textContent = "Log a session";
-})();
-
-/* Today only: show the live reports, replacing built lines that changed (Back in, a rating),
-   mark their hours, drop deleted ones, and say who's on the water (FR-14.12, FR-14.13,
-   FR-19.3, FR-21.6). */
-(function () {
-  var section = document.querySelector("section.sessions"), today = Beach.irishDay();
-  if (!section || today !== "{{ day.date }}") return;
-  var names = {{ spot_names | tojson }}, list = section.querySelector("ul"), sunset = "{{ day.sun.set if day.sun else '' }}";
-  var table = document.querySelector("table.hours[data-first]"), onWater = document.querySelector("p.on-water");
-  function hourOf(time) { return Number(Beach.at(time).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: Beach.ZONE })); }
-  function mark(r) {
-    var row = table && table.querySelector('tr.spot-row[data-spot="' + r.spot + '"]');
-    if (!row || !r.start || !r.end) return;
-    var first = Number(table.dataset.first), last = hourOf(r.end) + (Beach.at(r.end).getUTCMinutes() ? 1 : 0);
-    for (var hour = hourOf(r.start); hour < last; hour++) {
-      var cell = hour >= first ? row.cells[hour - first + 1] : null;  /* never the name cell */
-      if (cell) cell.classList.add("logged");
-    }
-  }
-  function show(answer) {
-    (answer.deleted || []).forEach(function (id) {
-      var gone = list.querySelector('[data-id="' + CSS.escape(id) + '"]');
-      if (gone) gone.remove();
-    });
-    answer.sessions.slice().sort(function (a, b) { return (a.start || a.sent).localeCompare(b.start || b.sent); }).forEach(function (r) {
-      var built = list.querySelector('[data-id="' + CSS.escape(r.id) + '"]'), fresh = Beach.line(r, names, sunset);
-      var same = built && built.dataset.changed === fresh.dataset.changed && built.querySelector(".how").textContent === Beach.how(r, sunset);
-      if (built && !same) list.replaceChild(fresh, built); else if (!built) list.insertBefore(fresh, list.firstChild);
-      mark(r);
-    });
-    section.hidden = !list.children.length;
-    onWater.textContent = Beach.onWater(answer.sessions, sunset, names);
-    onWater.hidden = !onWater.textContent;
-  }
-  /* Ask past the browser's cache: a report sent a minute ago must show (FR-14.12). */
-  fetch("{{ sessions_url }}?day=" + today, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (answer) { if (answer) show(answer); }).catch(function () {});
-})();
-</script>
+{% if maps.hours %}<script src="{{ root }}coastmap.js" data-coast="{{ root }}maps/coast.json"></script>{% endif %}
+<script src="{{ root }}day.js"></script>
 {% endblock %}

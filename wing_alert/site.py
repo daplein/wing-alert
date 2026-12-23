@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import shutil
 from datetime import date, timedelta
 from pathlib import Path
@@ -10,12 +11,13 @@ from urllib.parse import urlencode
 
 import jinja2
 
+from wing_alert.answer import day_in_words
 from wing_alert.archive import load_snapshots
 from wing_alert.coast import load_coast
 from wing_alert.config import Spot, load_settings, load_spots, load_station_links
 from wing_alert.day_summary import day_summary
 from wing_alert.guides import guide_html, unforecast_guides
-from wing_alert.mapdata import coast_data, map_data
+from wing_alert.mapdata import coast_data, map_data, short_day
 from wing_alert.measured import (
     load_observations,
     local_time,
@@ -32,7 +34,17 @@ from wing_alert.tidechart import tide_chart
 
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
-ASSETS = ("style.css", "logo.svg", "windmap.js", "beach.js", "logkit.js", "log.js", "approve.js")
+ASSETS = (
+    "style.css",
+    "look.css",
+    "logo.svg",
+    "coastmap.js",
+    "day.js",
+    "beach.js",
+    "logkit.js",
+    "log.js",
+    "approve.js",
+)
 STRIP_BEFORE, STRIP_AFTER = 2, 3  # days either side of the current page in the day strip
 
 
@@ -103,27 +115,50 @@ class SiteBuilder:
         self._week_pages(weeks or [], out)
         for asset in ASSETS:
             shutil.copy(TEMPLATES / asset, out / asset)
+        shutil.copytree(TEMPLATES / "fonts", out / "fonts", dirs_exist_ok=True)
 
     def _render_day(self, path: Path, root: str, snapshot: dict, day: str, days: list) -> None:
         reports = self._sessions.get(day, [])
         forecast = _forecast_day(snapshot, day, covered_hours(reports))
         measured = self._measured(snapshot, day, forecast["hours"])
+        summary, maps = day_summary(snapshot, day), map_data(snapshot, day)
+        near = _neighbours(days, days.index(day))
         html = self._env.get_template("day.html").render(
             root=root,
+            is_today=day == self._today,
+            words=day_in_words(snapshot, day, summary),
+            page_data=self._page_data(root, forecast, summary, maps, measured, near),
             issued=snapshot["issued"],
             day=forecast,
             measured=measured,
             measured_note=None if measured else measured_note(day, self._today, self._observations),
-            obs_url=OBS_URL,
-            sessions_url=self._sessions_url,
             reports=report_lines(reports, self._spots),
-            spot_names={spot.id: spot.name for spot in self._spots},
             outlook=day > _next_day(snapshot["issued"][:10]),
-            maps=map_data(snapshot, day),
+            maps=maps,
             strip=_strip(days, day, self._summaries),
-            **_neighbours(days, days.index(day)),
+            **near,
         )
         self._write(path, html)
+
+    def _page_data(
+        self, root: str, forecast: dict, summary: dict, maps: dict, measured: list, near: dict
+    ) -> dict[str, Any]:
+        """What day.js and coastmap.js need to know about the day."""
+        return {
+            "date": summary["date"],
+            "sun": forecast["sun"],
+            "best": summary["best"] and summary["best"]["spot"],
+            "weather": summary["weather"],
+            "maps": maps,
+            "previous": _day_link(root, near["previous"]),
+            "next": _day_link(root, near["next"]),
+            "stations": [{key: row[key] for key in ("id", "name", "where")} for row in measured],
+            "station_order": list(self._links),
+            "obs_url": OBS_URL,
+            "sessions_url": self._sessions_url,
+            "log_url": f"{root}log/",
+            "spot_names": {spot.id: spot.name for spot in self._spots},
+        }
 
     def _measured(self, snapshot: dict, day: str, hours: list[int]) -> list[dict[str, Any]]:
         """Stations with readings that day; on the newest page every known station, so
@@ -421,6 +456,12 @@ def wind_band(knots: float) -> str:
     return "strong" if knots < 30 else "wild"
 
 
+def _day_link(root: str, day: str | None) -> dict[str, str] | None:
+    if day is None:
+        return None
+    return {"url": f"{root}days/{day}.html", "label": short_day(date.fromisoformat(day))}
+
+
 def _neighbours(days: list[str], index: int) -> dict[str, str | None]:
     return {
         "previous": days[index - 1] if index > 0 else None,
@@ -428,11 +469,18 @@ def _neighbours(days: list[str], index: int) -> dict[str, str | None]:
     }
 
 
+def _sea_words(reason: str) -> str:
+    """The shore break reason as a phrase; numbers stay with their units when lines wrap."""
+    return re.sub(r"(\d) (m|s)\b", "\\1\u00a0\\2", reason.replace(" waves at ", " waves every "))
+
+
 def make_env() -> jinja2.Environment:
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(TEMPLATES), autoescape=True, trim_blocks=True
     )
     env.filters["day_label"] = lambda d: f"{d:%A} {d.day} {d:%B}"
+    env.filters["medium_label"] = short_day
+    env.filters["sea_words"] = _sea_words
     env.filters["iso_label"] = lambda text: env.filters["day_label"](date.fromisoformat(text))
     env.filters["short_label"] = lambda text: f"{date.fromisoformat(text):%a %-d}"
     env.filters["warning"] = lambda level: {1: "⚠️", 2: "🚨"}.get(level, "")
