@@ -139,11 +139,11 @@ def test_fr_19_10_all_reports_page_newest_first_grouped_by_day(tmp_path):
     page = (out / "reports/index.html").read_text()
     assert page.index('data-id="new"') < page.index('data-id="old"')
     assert '<a href="../days/2026-11-06.html">Friday 6 November</a>' in page
-    assert "<h2>Thursday 5 November</h2>" in page  # no day page for it
+    assert "<p>Thursday 5 November, 12:30–14:00</p>" in page  # no day page for it
     assert "<option>Arklow South Beach</option><option>Kilcoole</option>" in page
     assert "<option>dave</option><option>niall</option>" in page
     for html in out.rglob("*.html"):
-        assert re.search(r'href="(\.\./)*reports/">Reports</a>', html.read_text()), html
+        assert re.search(r'href="(\.\./)*reports/"[^>]*>Reports</a>', html.read_text()), html
 
 
 def test_fr_19_10_report_days_skips_empty_days():
@@ -155,6 +155,8 @@ def test_fr_14_12_long_notes_fold_after_their_first_words():
     line = report_lines([report(note=LONG_NOTE.strip())], [ARKLOW])[0]
     assert line["short"].endswith("…") and len(line["short"]) <= 121
     assert line["note"] == LONG_NOTE.strip()
+    stop = report_lines([report(note="later. " * 30)], [ARKLOW])[0]["short"]
+    assert "later…" in stop and ".…" not in stop
 
 
 def test_fr_14_13_hours_a_report_covers_per_spot():
@@ -338,3 +340,20 @@ def test_fr_27_2_approve_page_puts_waiting_phones_first(tmp_path):
     assert order == sorted(order) and order[-1] < approve.index("Recent reports")
     assert "look.css" in approve and "style.css" not in approve
     assert 'aria-current="page"' not in approve
+
+
+def test_fr_28_1_one_card_per_report(tmp_path):
+    reports = [
+        report("long", note=LONG_NOTE.strip()),
+        report("nogo", rating=0, note="", who="niall"),
+        report("open", rating=None, readings=[{"time": "2026-11-06T09:30Z", "wind": 14}]),
+    ]
+    page = (build(tmp_path, {"2026-11-06": reports}) / "reports/index.html").read_text()
+    cards = {re.search(r'data-id="(\w+)"', c)[1]: c for c in page.split("<article ")[1:]}
+    assert 'aria-label="3 of 5 stars">★★★<i>★★</i>' in cards["long"]
+    assert "<b>Read it all</b>" in cards["long"] and "by dave, 4.5 m wing" in cards["long"]
+    assert "Looked, didn't go out".replace("'", "&#39;") in cards["nogo"]
+    assert "No note." in cards["nogo"] and "<details>" not in cards["nogo"]
+    assert "Not rated yet" in cards["open"]
+    assert "<b>Measured at the beach</b> 09:30 14 kn" in cards["open"]
+    assert '<a class="btn" href="../log/">Send a report</a>' in page

@@ -1,6 +1,6 @@
 # The Cold Soup look
 
-Status: **agreed** (23 Dec 2026). Built one slice at a time.
+Status: **done** (23 Dec 2026), built one slice at a time.
 
 Part of the [wing-alert spec](wing-alert.md): slices 23–28. Requirement IDs (`FR-23.x` to `FR-28.x`) are unique across all spec files.
 
@@ -110,7 +110,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 ### Slice 28: Reports, and cleaning up
 
 - **FR-28.1** **Reports:** one card per report with its spot, day, stars, name, note and readings. Long notes open with "Read it all". Filters as in FR-19.10, plus a button to the log.
-- **FR-28.2** **Remove what's left** of the old look: its stylesheet and the old logo. (The old map code went with slice 24.)
+- **FR-28.2** **Remove what's left** of the old look: its stylesheet and the old logo; the browser tab shows the wave from the header. (The old map code went with slice 24.)
 
 ## For every page
 

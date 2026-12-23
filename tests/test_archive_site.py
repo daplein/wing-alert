@@ -138,10 +138,9 @@ def test_fr_17_1_strip_tile_shows_spot_hours_and_arrow(tmp_path):
 def test_fr_17_2_phone_keeps_the_table_arrows_above_the_wind():
     from wing_alert.site import TEMPLATES
 
-    css = (TEMPLATES / "style.css").read_text()
-    phone = css[css.index("@media (max-width: 600px)") :]
-    assert "td .arrow { display: block;" in phone
-    assert ".arrow { display: none; }" not in css
+    css = (TEMPLATES / "look.css").read_text()
+    assert re.search(r"@media\(max-width:760px\)\{[^@]*td \.arrow\{display:block", css)
+    assert ".arrow{display:none" not in css
 
 
 def test_fr_17_3_magheramore_is_no_longer_a_spot():
@@ -218,6 +217,7 @@ def test_fr_2_4_empty_archive_still_builds(tmp_path):
     out = tmp_path / "site"
     SiteBuilder(make_env(), [ARKLOW], tmp_path).build([], out)
     assert "No forecasts yet" in (out / "index.html").read_text()
+    assert "No reports yet." in (out / "reports/index.html").read_text()
 
 
 def test_fr_2_5_alert_ends_with_the_day_page_link():
@@ -364,3 +364,10 @@ def test_fr_25_1_calendar_days_are_filled_in_their_wind_colour(tmp_path):
     calendar = (out / "days.html").read_text()
     assert re.search(r'class="day (good|strong)[^"]*" href="days/2026-11-06.html"', calendar)
     assert 'id="scene"' in calendar and '"date": "2026-11-06"' in calendar
+
+
+def test_fr_28_2_nothing_is_left_of_the_old_look(tmp_path):
+    out = build(tmp_path, [MORNING])
+    assert not (out / "style.css").exists()
+    for page in out.rglob("*.html"):
+        assert "look.css" in page.read_text() and "style.css" not in page.read_text(), page
