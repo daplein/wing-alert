@@ -10,6 +10,7 @@ New work gets its own spec file next to this one, with requirement IDs that carr
 - [log-links.md](log-links.md): slice 21, links to the log from today's page, and deleting reports
 - [simple-log.md](simple-log.md): slice 22, a simpler log page: stars and a note
 - [strip-where-when.md](strip-where-when.md): slice 17, where and when at a glance
+- [cold-soup-look.md](cold-soup-look.md): slices 23–28, the Cold Soup look
 
 ## Goal
 
