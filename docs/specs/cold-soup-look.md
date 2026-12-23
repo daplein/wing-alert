@@ -9,7 +9,7 @@ The [home page](https://daplein.github.io/) became a living picture of the Wickl
 ## What stays the same
 
 - **When it says go:** the forecast rules, scores, windows and shore break levels.
-- **Alerts:** the WhatsApp messages, who gets them and when.
+- **Alerts:** the WhatsApp messages, for when they're switched on (no phone numbers are set up yet).
 - **The log:** how sessions are sent, approved, changed and deleted. The Worker doesn't change.
 - **Old links:** `days/<date>.html`, `spots.html#<spot>`, `weeks/<date>.html`, `reports/`, and `log/?spot=…&day=…` from old alerts all keep working.
 - **Wind colours:** grey under 10 knots, green 10–20, orange 20–30, red over 30. Only the shades change.
@@ -94,7 +94,7 @@ One branch and one PR each, in this order. The site works after every one: a pag
 ### Slice 25: All days and the weekly report
 
 - **FR-25.1** **Calendar:** the same content as slice 16, with each day filled in its wind colour. Today is outlined, and outlooks are dashed.
-- **FR-25.2** **Weekly report:** good days, missed days and the best session at the top, then the week day by day, in the same tiles as the calendar. Not in the prototype: David sees it before it's merged.
+- **FR-25.2** **Weekly report:** the picture of the best session's day, with the number of good days, that session and a button to its day on top, and ‹ › to the weeks before and after. Then the week day by day, in the same tiles as the calendar, with every other spot that was good. Missed sessions and alerts only show for weeks when WhatsApp alerts were in use; they never have been so far. Not in the prototype: David sees it before it's merged.
 
 ### Slice 26: Spots
 

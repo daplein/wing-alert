@@ -1,10 +1,15 @@
-{% extends "base.html" %}
-{% block title %}Wing alert · All days{% endblock %}
+{% extends "look.html" %}
+{% from "_marks.html" import shore_break %}
+{% set here = "days" %}
+{% block title %}Wing Alert · All days{% endblock %}
+{% block stage %} short{% endblock %}
+{% block hero %}<div class="in sub"><h1>All days</h1><p>Every forecast so far. Tap a day to open it.</p></div>{% endblock %}
 {% block content %}
-<h1>All days</h1>
+<div class="in sec cals">
+<div class="key-row"><span><i class="light"></i>no wing</span><span><i class="good"></i>10 to 20 kn</span><span><i class="strong"></i>20 to 30</span><span><i class="wild"></i>over 30</span><span>{{ shore_break(1) }} shore break, watch out</span><span>{{ shore_break(2) }} dangerous</span></div>
 {% for month in months %}
 <section class="month">
-<h2>{{ month.label }}{% if month.rideable %} <span class="tally">· {{ month.rideable }} rideable day{% if month.rideable != 1 %}s{% endif %} · mostly {{ month.mostly }}</span>{% endif %}</h2>
+<h2>{{ month.label }}{% if month.rideable %} <span class="tally">{{ month.rideable }} rideable day{% if month.rideable != 1 %}s{% endif %}, mostly {{ month.mostly }}</span>{% endif %}</h2>
 <div class="cal">
   {% for name in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] %}<div class="dow">{{ name }}</div>{% endfor %}<div class="dow wk-head">Week</div>
   {% for week in month.weeks %}
@@ -12,18 +17,20 @@
   {% if not cell %}<div class="blank"></div>
   {% elif not cell.summary %}<div class="day off"><span class="num">{{ cell.number }}</span></div>
   {% else %}{% set day = cell.summary %}
-  <a class="day{% if cell.today %} today{% endif %}{% if cell.outlook %} outlook{% endif %}" href="{{ root }}days/{{ cell.date }}.html">
+  <a class="day {{ day.band or 'light' }}{% if cell.today %} today{% endif %}{% if cell.outlook %} outlook{% endif %}" href="{{ root }}days/{{ cell.date }}.html">
     <span class="num">{{ cell.number }}{% if cell.today %}<span class="today-word"> · today</span>{% endif %}</span>
-    {% if day.peak is not none %}<span class="peak {{ day.band }}">{{ day.peak }}<span class="unit"> kn</span></span>
-    <span class="best-spot" title="{{ day.spot_name }}">{{ day.spot_name }}</span>
-    {% else %}<span class="peak none">–</span>{% endif %}
-    {% if day.warning %}<span class="break level{{ day.warning }}" title="{{ day.reason }}"><span class="icon">{{ day.warning | warning }}</span><span class="words">shore break</span></span>{% endif %}
+    {% if day.peak is not none %}<span class="peak">{{ day.peak }}<span class="unit"> kn</span></span>
+    <span class="best-spot">{{ day.spot_name }}</span>
+    {% else %}<span class="peak none" role="img" aria-label="No wing">–</span>{% endif %}
+    {% if day.warning %}<span class="break" title="{{ day.reason }}">{{ shore_break(day.warning) }}<span class="words">shore break</span></span>{% endif %}
   </a>
   {% endif %}
   {% endfor %}
-  <div class="wk">{% if week.report %}{% set r = week.report %}<b>{{ r.good_days }} good day{% if r.good_days != 1 %}s{% endif %}</b> · {{ r.missed }} missed{% if r.best %} · best {{ r.best.spot_name }}, {{ r.best.date | short_label }}{% endif %} <a href="{{ root }}weeks/{{ r.start }}.html">Report ›</a>{% elif week.pending %}<span class="muted">Report on Sunday</span>{% endif %}</div>
+  <div class="wk">{% if week.report %}{% set r = week.report %}<b>{{ r.good_days }} good day{% if r.good_days != 1 %}s{% endif %}</b>{% if r.alerts %}<span class="bit">{{ r.missed }} missed</span>{% endif %}{% if r.best %}<span class="bit">best {{ r.best.spot_name }}, {{ r.best.date | short_label }}</span>{% endif %}<a href="{{ root }}weeks/{{ r.start }}.html">Report&nbsp;›</a>{% elif week.pending %}Report on Sunday{% endif %}</div>
   {% endfor %}
 </div>
 </section>
 {% endfor %}
+</div>
+{% include "_picture.html" %}
 {% endblock %}

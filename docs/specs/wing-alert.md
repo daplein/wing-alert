@@ -16,7 +16,7 @@ New work gets its own spec file next to this one, with requirement IDs that carr
 
 Tell the Wicklow wingfoiling crew when the wind is good, where to go, and how dangerous the shore break is. Keep a record of every day so we can look back at what we missed and spot patterns.
 
-- **Push:** a short WhatsApp alert when a spot has a rideable window, with a link to the site. WhatsApp only ever gets alerts and links, never the full report.
+- **Push** (built, never switched on: no phone numbers are set up): a short WhatsApp alert when a spot has a rideable window, with a link to the site. WhatsApp only ever gets alerts and links, never the full report.
 - **Pull:** a GitHub Pages site with today's report, a map, and every past day.
 - **Look back:** a weekly page on the site. WhatsApp gets a one-line link to it.
 
@@ -28,7 +28,7 @@ It runs on GitHub Actions and free data, with a free Cloudflare Worker as its al
 
 What we can do for free:
 
-- **Alerts go to individuals.** Each message goes to one person's WhatsApp, using a free service called CallMeBot. David gets them first. Anyone in the crew who wants their own alerts can register with CallMeBot (about a minute) and give David the key it sends back.
+- **Alerts go to individuals.** (Planned: not in use as of 23 Dec 2026.) Each message goes to one person's WhatsApp, using a free service called CallMeBot. David gets them first. Anyone in the crew who wants their own alerts can register with CallMeBot (about a minute) and give David the key it sends back.
 - **A website for everyone.** The daily report, map and spot guide live on a public web page. The link gets pinned in the group, so anyone can check it anytime.
 - **Later: Telegram.** A Telegram bot *can* post into a group, with the map image, for free. If the crew is up for a Telegram group, that's the next step.
 
@@ -224,7 +224,7 @@ Branch `feat/weekly`.
 
 - **FR-5.1** On Sundays at 18:17 UTC (same workflow, started by the Worker as `job: weekly`; also runnable by hand), read the last 7 days of `data/` (Monday to the run day) and `state.json`.
 - **FR-5.2** For each day, take the windows from that day's **morning run** (the shortest-range, most accurate forecast). List the best days and spots of the week.
-- **FR-5.3** Mark each window as **alerted** if a sent alert listed an overlapping window at that spot, otherwise **missed** (the forecast didn't see it coming). Alerts are only recorded once `WHATSAPP_RECIPIENTS` is set, so until then every window shows as missed.
+- **FR-5.3** Mark each window as **alerted** if a sent alert listed an overlapping window at that spot, otherwise **missed** (the forecast didn't see it coming). Alerts are only recorded once `WHATSAPP_RECIPIENTS` is set, so until then every window shows as missed. *Since slice 25 the site only shows alerted and missed for weeks when alerts were in use (FR-25.2).*
 - **FR-5.4** Save the summary as `data/weeks/<monday>.json` (state.json forgets after 14 days, so the week is computed once and kept). Publish a week page on the site, linked from the All days page (FR-9.8), and send one WhatsApp line with the link, e.g. `🪁 Week of 3 Nov: 3 good days, 1 missed → <link>`.
 
 ---

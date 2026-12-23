@@ -27,6 +27,7 @@ def summarise(
         "start": start.isoformat(),
         "end": week_end.isoformat(),
         "days": days,
+        "alerts": bool(sent),  # with none ever sent, "missed" means nothing (FR-25.2)
         "good_days": sum(1 for day in days if day["windows"]),
         "missed": sum(1 for window in windows if not window["alerted"]),
         "best": max(windows, key=_window_hours, default=None),

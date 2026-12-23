@@ -1,0 +1,8 @@
+{# The drawings from the home page (FR-24.2), and the day to draw. #}
+{% if picture %}
+<script type="application/json" id="day-data">{{ picture | tojson }}</script>
+<script src="/home/parts.js"></script>
+<script src="/home/cold-soup.js"></script>
+<script src="/home/scene.js"></script>
+<script src="{{ root }}picture.js"></script>
+{% endif %}

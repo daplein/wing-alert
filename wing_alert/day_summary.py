@@ -13,7 +13,7 @@ def day_summary(snapshot: dict[str, Any], day: str) -> dict[str, Any]:
     return {
         "date": day,
         "issued": snapshot["issued"],
-        "best": _best(best),
+        "best": best_window(best),
         "weather": _weather(snapshot, day, best),
     }
 
@@ -31,7 +31,7 @@ def sky(code: int | None) -> str | None:
     return "clear" if code <= 1 else "cloudy"
 
 
-def _best(window: dict[str, Any] | None) -> dict[str, Any] | None:
+def best_window(window: dict[str, Any] | None) -> dict[str, Any] | None:
     if window is None:
         return None
     return {

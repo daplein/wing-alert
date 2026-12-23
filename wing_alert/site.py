@@ -31,6 +31,7 @@ from wing_alert.reports import covered_hours, report_days, report_lines
 from wing_alert.scoring import COMPASS, Window
 from wing_alert.sessions import SESSIONS_URL, load_sessions
 from wing_alert.tidechart import tide_chart
+from wing_alert.week_page import week_view
 
 SITE_URL = "https://daplein.github.io/wing-alert/"
 TEMPLATES = Path(__file__).parent / "templates"
@@ -39,6 +40,7 @@ ASSETS = (
     "look.css",
     "logo.svg",
     "coastmap.js",
+    "picture.js",
     "day.js",
     "beach.js",
     "logkit.js",
@@ -100,6 +102,9 @@ class SiteBuilder:
         (out / "days").mkdir(parents=True, exist_ok=True)
         self._write_coast(out)
         self._summaries = {day: _summary(pages[day], day) for day in days}
+        self._weather = {day: day_summary(pages[day], day)["weather"] for day in days}
+        self._issued = pages[self._today]["issued"] if days else None
+        self._picture = self._todays_picture(pages) if days else None
         for day in days:
             self._render_day(out / "days" / f"{day}.html", "../", pages[day], day, days)
             self._write(out / "days" / f"{day}.json", json.dumps(day_summary(pages[day], day)))
@@ -127,7 +132,7 @@ class SiteBuilder:
             root=root,
             is_today=day == self._today,
             words=day_in_words(snapshot, day, summary),
-            page_data=self._page_data(root, forecast, summary, maps, measured, near),
+            picture=self._page_data(root, forecast, summary, maps, measured, near),
             issued=snapshot["issued"],
             day=forecast,
             measured=measured,
@@ -175,14 +180,30 @@ class SiteBuilder:
 
     def _archive_page(self, weeks: list[dict[str, Any]]) -> str:
         return self._env.get_template("days.html").render(
-            root="", months=months(self._summaries, weeks, self._today or "")
+            root="",
+            months=months(self._summaries, weeks, self._today or ""),
+            issued=self._issued,
+            picture=self._picture,
         )
+
+    def _todays_picture(self, pages: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        """Today's coast, for the pages without a day of their own (FR-25.1)."""
+        today = self._today
+        return {
+            "date": today,
+            "sun": _forecast_day(pages[today], today)["sun"],
+            "best": self._summaries[today]["spot_name"],
+            "weather": self._weather[today],
+        }
 
     def _week_pages(self, weeks: list[dict[str, Any]], out: Path) -> None:
         (out / "weeks").mkdir(parents=True, exist_ok=True)
         template = self._env.get_template("week.html")
+        starts = sorted(week["start"] for week in weeks)
         for week in weeks:
-            html = template.render(root="../", week=week)
+            day = week["best"]["date"] if week["best"] else week["end"]
+            view = week_view(week, starts, self._weather.get(day))
+            html = template.render(root="../", **view)
             self._write(out / "weeks" / f"{week['start']}.html", html)
 
     @staticmethod
@@ -483,7 +504,8 @@ def make_env() -> jinja2.Environment:
     env.filters["sea_words"] = _sea_words
     env.filters["iso_label"] = lambda text: env.filters["day_label"](date.fromisoformat(text))
     env.filters["short_label"] = lambda text: f"{date.fromisoformat(text):%a %-d}"
-    env.filters["warning"] = lambda level: {1: "⚠️", 2: "🚨"}.get(level, "")
+    env.filters["weekday"] = lambda text: f"{date.fromisoformat(text):%A}"
+    env.filters["band"] = wind_band
     return env
 
 

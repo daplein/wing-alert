@@ -12,7 +12,7 @@
 </head>
 <body>
 {# The picture is drawn behind the header (FR-24.1); without it, this is a plain sky and sea (FR-24.2). #}
-<div class="stage" id="stage"><div id="scene" aria-hidden="true"></div><div class="over">
+<div class="stage{% block stage %}{% endblock %}" id="stage"><div id="scene" aria-hidden="true"></div><div class="over">
 <header class="in bar">
   {# The wave goes to the Cold Soup home page, the words to today's forecast (FR-24.20). #}
   <div class="brand"><a class="wave" href="https://daplein.github.io/" aria-label="Cold Soup home page"><svg width="36" height="36" viewBox="130 140 640 660" aria-hidden="true"><path fill="currentColor" d="M312 271C360 190 420 149 502 149C640 149 742 290 742 455Q742 495 737 530H232C360 505 463 430 463 340C463 285 425 249 380 249C352 249 330 258 312 271ZM148 545H753C735 650 660 735 539 768V785Q539 793 531 793H370Q362 793 362 785V768C240 735 165 650 148 545Z"/></svg></a><a class="dsp name" href="{{ root }}index.html">Wing Alert</a></div>

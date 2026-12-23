@@ -158,7 +158,7 @@ def test_fr_16_2_calendar_links_each_day_with_its_best_spot(tmp_path):
     archive = (out / "days.html").read_text()
     assert "<h2>November 2026" in archive
     assert 'href="days/2026-11-06.html"' in archive and 'href="days/2026-11-07.html"' in archive
-    assert 'title="Arklow South Beach"' in archive
+    assert '<span class="best-spot">Arklow South Beach</span>' in archive
     assert '<div class="day off"><span class="num">5</span></div>' in archive  # no page
 
 
@@ -341,3 +341,10 @@ def test_fr_13_3_pinned_row_says_when_the_sun_rises_and_sets(tmp_path):
     assert "<i>↑</i> 07:" in pinned
     assert "<i>↓</i> 16:" in pinned
     assert "--rise: " in page and "--chart-set: " in page
+
+
+def test_fr_25_1_calendar_days_are_filled_in_their_wind_colour(tmp_path):
+    out = site_from(tmp_path, [run_covering(MORNING, 6, 7)])
+    calendar = (out / "days.html").read_text()
+    assert re.search(r'class="day (good|strong)[^"]*" href="days/2026-11-06.html"', calendar)
+    assert 'id="scene"' in calendar and '"date": "2026-11-06"' in calendar
