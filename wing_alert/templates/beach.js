@@ -70,5 +70,5 @@
     return item;
   }
 
-  window.Beach = { ZONE: ZONE, at: at, clock: clock, irishDay: irishDay, toUtc: toUtc, isOut: isOut, isDark: isDark, onWater: onWater, how: how, line: line };
+  window.Beach = { ZONE: ZONE, at: at, clock: clock, irishDay: irishDay, toUtc: toUtc, isOut: isOut, isDark: isDark, onWater: onWater, how: how, times: times, readings: readings, line: line };
 })();

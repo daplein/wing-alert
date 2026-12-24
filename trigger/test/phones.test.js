@@ -3,19 +3,26 @@ import { test } from "node:test";
 
 import worker from "../src/index.js";
 import { sha256 } from "../src/http.js";
+import { answerDelete } from "../src/deleting.js";
 import { answerPhones } from "../src/phones.js";
+import { answerSessions } from "../src/sessions.js";
 
 class FakeKv {
   constructor() {
     this.values = new Map();
+    this.options = new Map();
   }
   async get(key, type) {
     if (!this.values.has(key)) return null;
     const value = this.values.get(key);
     return type === "json" ? JSON.parse(value) : value;
   }
-  async put(key, value) {
+  async put(key, value, options) {
     this.values.set(key, value);
+    this.options.set(key, options);
+  }
+  async list({ prefix }) {
+    return { keys: [...this.values.keys()].filter((key) => key.startsWith(prefix)).map((name) => ({ name })) };
   }
 }
 
@@ -99,4 +106,53 @@ test("fr_21_5 GET /phones also lists every report KV has, with its phone's statu
     ["2026-11-28", "r1", "waiting", undefined],
     ["2026-11-28", "r2", "waiting", undefined],
   ]);
+});
+
+const OLD = "2026-10-20"; // 40 days before NOW
+const FOURTEEN_DAYS = 14 * 24 * 3600;
+const decide = (e, id, status) => answerPhones(request(`/phones/${id}`, { method: "POST", body: { status } }), e, NOW);
+const publicDay = async (e, day, now = NOW) => (await answerSessions(new Request(`https://worker.test/sessions?day=${day}`), e, now)).json();
+
+async function oldReport(reports) {
+  const { e, id } = await env();
+  await e.OBS.put(`sessions:${OLD}`, JSON.stringify(reports(id)), {});
+  return { e, id };
+}
+
+test("fr_29_3 a waiting report is listed however old it is", async () => {
+  const { e } = await oldReport((id) => [{ id: "old", who: "niall", wing: 4, phone: id }]);
+  const { phones, reports } = await (await answerPhones(request("/phones"), e, NOW)).json();
+  assert.deepEqual(phones[0].reports.map((r) => [r.day, r.id]), [["2026-11-28", "r1"], [OLD, "old"]]);
+  assert.equal(reports.at(-1).id, "old");
+});
+
+test("fr_29_1 fr_29_2 approving an old report publishes it, starts its 14 days and names its day", async () => {
+  const { e, id } = await oldReport((id) => [{ id: "old", who: "niall", phone: id }]);
+  assert.deepEqual((await publicDay(e, OLD)).sessions, []);
+  await decide(e, id, "approved");
+  assert.equal(e.OBS.options.get(`sessions:${OLD}`).expirationTtl, FOURTEEN_DAYS);
+  assert.deepEqual((await publicDay(e, OLD)).sessions, [{ id: "old", who: "niall" }]);
+  assert.deepEqual((await publicDay(e, "2026-11-29")).late, [OLD, "2026-11-28"]);
+  assert.deepEqual((await publicDay(e, "2026-12-14", new Date("2026-12-14T12:00:00Z"))).late, []); // forgotten after 14 days
+});
+
+test("fr_29_1 a blocked phone's reports expire and never show", async () => {
+  const { e, id } = await oldReport((id) => [{ id: "old", who: "niall", phone: id }]);
+  await decide(e, id, "blocked");
+  assert.equal(e.OBS.options.get(`sessions:${OLD}`).expirationTtl, FOURTEEN_DAYS);
+  assert.deepEqual(await publicDay(e, OLD), { day: OLD, sessions: [], deleted: [], late: [], waiting: 0 });
+});
+
+test("fr_29_1 a day stays while another phone on it still waits", async () => {
+  const { e, id } = await oldReport((id) => [{ id: "old", phone: id }, { id: "theirs", phone: "another" }]);
+  await decide(e, id, "approved");
+  assert.equal(e.OBS.options.get(`sessions:${OLD}`).expirationTtl, undefined);
+});
+
+test("fr_29_2 David deleting an old report names its day, so git drops it too", async () => {
+  const { e } = await oldReport((id) => [{ id: "old", phone: id }]);
+  const response = await answerDelete(request(`/sessions/old?day=${OLD}`, { method: "DELETE" }), e, NOW);
+  assert.equal(response.status, 200);
+  const answer = await publicDay(e, OLD);
+  assert.deepEqual([answer.deleted, answer.late], [["old"], [OLD]]);
 });

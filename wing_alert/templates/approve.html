@@ -9,6 +9,8 @@
   <form class="token in sec" hidden>
     <div class="step">
       <h2>Open the list</h2>
+      {# A name to save the token under: password managers need one (FR-29.5). #}
+      <input class="unseen" name="username" value="Wing Alert admin" autocomplete="username" readonly tabindex="-1" aria-hidden="true">
       <label>Admin token <input name="token" type="password" autocomplete="current-password"></label>
       <button type="submit" class="btn">Open</button>
       <p>Kept on this phone after the first time.</p>
@@ -19,6 +21,7 @@
     <section class="map waiting"><div class="in sec">
       <h2>Waiting for your OK <span class="count" data-count="waiting"></span></h2>
       <p class="none" data-none="waiting">Nobody is waiting.</p>
+      <p class="help">Approve: what this phone sends goes on the site, now and from then on. Block: it can't send any more.</p>
       <ul class="phones" data-status="waiting"></ul>
     </div></section>
     <div class="in sec">
@@ -29,10 +32,10 @@
         <ul class="phones" data-status="{{ status }}"></ul>
       </section>
       {% endfor %}
-      {# Every report KV still has, from any phone, for deleting (FR-21.5). #}
+      {# Every report KV still has, from any phone, for deleting (FR-21.5, FR-29.3). #}
       <section class="group">
         <h2>Recent reports <span class="count" data-count="reports"></span></h2>
-        <p class="none" data-none="reports">None in the last 14 days.</p>
+        <p class="none" data-none="reports">None at the moment.</p>
         <ul class="all-reports"></ul>
       </section>
       <button type="button" class="link forget">Forget the token on this phone</button>
@@ -42,5 +45,6 @@
 </div>
 {% include "_picture.html" %}
 <script type="application/json" id="spot-names">{{ spot_names | tojson }}</script>
+<script src="{{ root }}beach.js"></script>
 <script src="{{ root }}approve.js" data-worker="{{ worker_url }}"></script>
 {% endblock %}

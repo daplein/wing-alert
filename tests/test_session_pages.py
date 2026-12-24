@@ -269,7 +269,6 @@ def test_fr_21_4_fr_21_5_log_and_approve_pages_can_delete(tmp_path):
     assert "Sent from this phone" in (out / "log/index.html").read_text()
     assert 'LogKit.write("DELETE"' in (out / "log.js").read_text()
     assert "Recent reports" in (out / "log/approve/index.html").read_text()
-    assert "Also delete it from data/sessions/ in git." in (out / "approve.js").read_text()
 
 
 def test_fr_19_4_fr_22_3_log_page_has_going_out_and_im_done(tmp_path):
@@ -357,3 +356,22 @@ def test_fr_28_1_one_card_per_report(tmp_path):
     assert "Not rated yet" in cards["open"]
     assert "<b>Measured at the beach</b> 09:30 14 kn" in cards["open"]
     assert '<a class="btn" href="../log/">Send a report</a>' in page
+
+
+def test_fr_29_3_approve_page_shows_everything_sent(tmp_path):
+    out = build(tmp_path)
+    approve = (out / "log/approve/index.html").read_text()
+    assert approve.index("beach.js") < approve.index("approve.js")
+    assert "Approve: what this phone sends goes on the site" in approve
+    script = (out / "approve.js").read_text()
+    assert "Beach.times(r)" in script and "Beach.readings(r)" in script
+    assert "what they sent was deleted, or is too old and gone" in script  # FR-29.4
+
+
+def test_fr_29_5_the_browser_can_save_the_admin_token(tmp_path):
+    out = build(tmp_path)
+    approve = (out / "log/approve/index.html").read_text()
+    assert approve.index('autocomplete="username"') < approve.index(
+        'autocomplete="current-password"'
+    )
+    assert "if (opened) offerToSave()" in (out / "approve.js").read_text()

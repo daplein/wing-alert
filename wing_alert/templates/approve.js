@@ -1,8 +1,8 @@
-/* The approve page (FR-18.5): lists phones by status, with their recent reports, and
-   approves or blocks them. Everything from a report is shown as text, never HTML. */
+/* The approve page (FR-18.5): lists phones by status, with everything they sent (FR-29.3),
+   and approves or blocks them. Everything from a report is shown as text, never HTML. */
 (function () {
   "use strict";
-  var TOKEN = "wing-admin-token", ZONE = "Europe/Dublin", DAYS_IN_GIT_REACH = 8;
+  var TOKEN = "wing-admin-token", ZONE = Beach.ZONE;
   var worker = document.currentScript.dataset.worker;
   var names = JSON.parse(document.getElementById("spot-names").textContent);
   var page = document.querySelector(".approve"), tokenForm = page.querySelector("form.token");
@@ -29,7 +29,7 @@
   }
 
   function clock(time) {
-    return new Date(time.replace("Z", ":00Z")).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: ZONE });
+    return Beach.at(time).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: ZONE });
   }
   function dayLabel(day) {
     return new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
@@ -43,16 +43,18 @@
     return node;
   }
 
-  /* Spot, day and stars on one line, what they wrote under it. */
+  /* Spot, day and times, how it was, what they wrote, then the rest of what they sent. */
   function reportWords(r, who) {
     var words = element("div", "", "words"), line = words.appendChild(element("p"));
-    var how = r.rating == null ? "no rating" : r.rating ? "★★★★★".slice(0, r.rating) : "looked, didn't go out";
+    var how = Beach.how(r), times = Beach.times(r);
     line.appendChild(element("b", r.place || names[r.spot] || r.spot));
-    line.append(" · " + dayLabel(r.day) + " · ");
+    line.append(" · " + dayLabel(r.day) + (times ? ", " + times : "") + " · ");
     line.appendChild(element("span", how, r.rating ? "stars" : ""));
     if (r.rating) line.lastChild.setAttribute("aria-label", r.rating + " of 5 stars");
     if (who) line.append(" · by " + r.who + (r.status === "approved" ? "" : " (" + r.status + ")"));
-    if (r.note) words.appendChild(element("p", r.note, "wrote"));
+    words.appendChild(element("p", r.note || "No note.", r.note ? "wrote" : "more"));
+    [["Wing", r.wing ? r.wing + " m" : ""], ["Measured", Beach.readings(r)], ["Sent", r.sent ? clock(r.sent) : ""], ["Changed", r.changed ? clock(r.changed) : ""]]
+      .forEach(function (fact) { if (fact[1]) words.appendChild(element("p", fact[0] + ": " + fact[1], "more")); });
     return words;
   }
   function phoneItem(phone) {
@@ -60,7 +62,7 @@
     item.appendChild(element("h3", phone.name));
     item.appendChild(element("p", "First wrote " + clock(phone.first), "since"));
     if (phone.reports.length) item.appendChild(phoneReports(phone, waiting));
-    else item.appendChild(element("p", "No reports in the last 14 days"));
+    else item.appendChild(element("p", waiting ? "Nothing to see: what they sent was deleted, or is too old and gone." : "No reports in the last 14 days."));
     var buttons = item.appendChild(element("div", "", "acts"));
     ACTIONS[phone.status].forEach(function (to) {
       var button = buttons.appendChild(element("button", LABELS[to], "act " + to));
@@ -73,18 +75,15 @@
   function phoneReports(phone, open) {
     var fold = element("details");
     fold.open = open;
-    fold.appendChild(element("summary", count(phone.reports.length) + " in the last 14 days"));
+    fold.appendChild(element("summary", count(phone.reports.length)));
     phone.reports.forEach(function (r) { fold.appendChild(reportWords(r)); });
     return fold;
   }
 
-  /* A report past the daily job's 8 days stays in git after this (FR-21.7). */
+  /* The daily job drops a deleted report from git too, however old (FR-29.2). */
   function reportItem(r) {
-    var item = element("li"), words = item.appendChild(reportWords(r, true));
-    var today = new Date().toLocaleDateString("en-CA", { timeZone: ZONE });
-    if ((Date.parse(today) - Date.parse(r.day)) / 864e5 >= DAYS_IN_GIT_REACH) {
-      words.appendChild(element("p", "Also delete it from data/sessions/ in git.", "by-hand"));
-    }
+    var item = element("li");
+    item.appendChild(reportWords(r, true));
     item.appendChild(deleteButton(r));
     return item;
   }
@@ -121,9 +120,14 @@
     tokenForm.hidden = true;
     page.querySelector(".lists").hidden = false;
   }
+  /* The page never reloads, so browsers that can are asked to save the token (FR-29.5). */
+  function offerToSave() {
+    if (!window.PasswordCredential) return;
+    navigator.credentials.store(new PasswordCredential({ id: tokenForm.elements.username.value, name: "Wing Alert admin", password: token() })).catch(function () {});
+  }
   function refresh() {
     status("Loading…");
-    call("/phones").then(function (answer) { show(answer.phones, answer.reports || []); status(""); })
+    return call("/phones").then(function (answer) { show(answer.phones, answer.reports || []); status(""); return true; })
       .catch(function (error) { if (error.message !== "401") status("Couldn't load: " + error.message); });
   }
   function setStatus(phone, to) {
@@ -137,7 +141,7 @@
   tokenForm.addEventListener("submit", function (event) {
     event.preventDefault();
     localStorage.setItem(TOKEN, tokenForm.elements.token.value.trim());
-    refresh();
+    refresh().then(function (opened) { if (opened) offerToSave(); });
   });
   page.querySelector(".forget").addEventListener("click", function () { localStorage.removeItem(TOKEN); askToken(""); });
   if (token()) refresh(); else askToken("");

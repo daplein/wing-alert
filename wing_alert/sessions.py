@@ -22,11 +22,12 @@ class SessionError(Exception):
 @dataclass(frozen=True)
 class DayAnswer:
     """One day from the Worker: its approved reports, the ids deleted that day (FR-21.6)
-    and how many phones wait for David's OK (FR-18.5)."""
+    how many phones wait for David's OK (FR-18.5), and older days to read too (FR-29.2)."""
 
     sessions: list[Report]
     deleted: list[str] = field(default_factory=list)
     waiting: int = 0
+    late: list[date] = field(default_factory=list)
 
 
 class SessionClient:
@@ -38,7 +39,10 @@ class SessionClient:
         answer = self._answer(day)
         deleted = answer.get("deleted") or []
         return DayAnswer(
-            answer["sessions"], [str(i) for i in deleted], int(answer.get("waiting") or 0)
+            answer["sessions"],
+            [str(i) for i in deleted],
+            int(answer.get("waiting") or 0),
+            [date.fromisoformat(late) for late in answer.get("late") or []],
         )
 
     def _answer(self, day: date) -> dict[str, Any]:

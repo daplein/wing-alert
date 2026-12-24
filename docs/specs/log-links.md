@@ -51,4 +51,4 @@ flowchart LR
   - The daily job removes the deleted ids from `data/sessions/<day>.json`, and removes the file if nothing is left. Otherwise the 8-day copy (FR-14.9) would bring a report back from git.
   - Today's page drops a deleted report when it fetches `/sessions`, even before the next run.
   - *Changes FR-14.9, which only ever added reports.*
-- **FR-21.7** **After 8 days, delete by hand:** the daily job only looks at the last 8 days. Deleting an older report means David edits `data/sessions/<day>.json` in git by hand, as FR-14.6 said for everything before this slice.
+- **FR-21.7** **After 8 days, delete by hand:** the daily job only looks at the last 8 days. Deleting an older report means David edits `data/sessions/<day>.json` in git by hand, as FR-14.6 said for everything before this slice. *Slice 29: no longer needed for reports the approve page lists (FR-29.2).*
