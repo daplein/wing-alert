@@ -311,11 +311,18 @@ test("fr_18_7 reports from before slice 18 have no phone and stay public", async
 });
 
 test("fr_14_9 GET of an empty day and a bad day", async () => {
-  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], deleted: [], waiting: 0 });
+  assert.deepEqual(await (await answerSessions(get("2026-11-28"), env(), NOW)).json(), { day: "2026-11-28", sessions: [], deleted: [], late: [], waiting: 0 });
   assert.equal((await answerSessions(get("yesterday"), env(), NOW)).status, 400);
 });
 
 test("fr_14_7 the day is checked in Irish time", () => {
   assert.equal(irishDay(new Date("2026-06-30T23:30:00Z")), "2026-07-01");
   assert.equal(irishDay(new Date("2026-11-29T23:30:00Z")), "2026-11-29");
+});
+
+test("fr_29_1 a waiting phone's report has no expiry", async () => {
+  const e = env();
+  const { phone } = await (await send(report(), e)).json();
+  assert.equal(phone, "waiting");
+  assert.equal(e.OBS.options.get("sessions:2026-11-29").expirationTtl, undefined);
 });

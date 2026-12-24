@@ -77,18 +77,21 @@ def test_fr_14_9_load_sessions_by_day(tmp_path):
 
 
 class FakeSessions:
-    def __init__(self, fail: bool = False, waiting: int = 0, deleted: list[str] = ()) -> None:
+    def __init__(
+        self, fail: bool = False, waiting: int = 0, deleted: list[str] = (), late: list[date] = ()
+    ) -> None:
         self.days: list[date] = []
         self._fail = fail
         self._waiting = waiting
         self._deleted = list(deleted)
+        self._late = list(late)
 
     def fetch(self, day: date) -> DayAnswer:
         self.days.append(day)
         if self._fail:
             raise SessionError(f"No session reports for {day}: down")
         reports = [report(f"r-{day}")] if day == DAY else []
-        return DayAnswer(reports, self._deleted, self._waiting)
+        return DayAnswer(reports, self._deleted, self._waiting, self._late)
 
 
 class NoForecasts:
@@ -209,3 +212,19 @@ def test_fr_19_8_the_29_nov_readings_moved_from_the_note():
     ]
     assert kept["meter"] == "Kestrel 2000"
     assert "5 kt gusting 10" not in kept["note"]  # the buoy numbers stay in the note
+
+
+def test_fr_29_2_daily_job_reads_late_days_too(tmp_path):
+    old, recent = date(2026, 11, 2), date(2026, 11, 28)
+    sessions = FakeSessions(late=[old, recent])
+    _job(tmp_path, sessions).run(datetime(2026, 11, 29, 17))
+    assert sessions.days[8:] == [old]  # the recent one was already read
+    assert sessions.days.count(recent) == 1
+
+
+@respx.mock
+def test_fr_29_2_the_worker_names_the_late_days():
+    answer = {"day": "2026-11-29", "sessions": [], "late": ["2026-11-02"]}
+    respx.get(SESSIONS_URL).respond(json=answer)
+    with httpx.Client() as http:
+        assert SessionClient(http).fetch(DAY).late == [date(2026, 11, 2)]

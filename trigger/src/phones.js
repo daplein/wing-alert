@@ -1,7 +1,7 @@
 // Phones that send reports, by the SHA-256 of their phone key (FR-18.3, FR-18.4), and
 // the admin side of the approve page (FR-18.5).
 import { allowedOrigin, reply, sha256, utcMinute, writeHeaders } from "./http.js";
-import { irishDay, recentReports } from "./store.js";
+import { irishDay, markLate, readReports, recentReports, statusOf, writeReports } from "./store.js";
 
 const PHONES_KEY = "phones";
 const PHONE_KEY = /^[0-9a-f]{64}$/;
@@ -14,10 +14,6 @@ export async function loadPhones(kv) {
 // The phone's id: the hash of the key the page made; null for a missing or odd key.
 export async function phoneId(key) {
   return typeof key === "string" && PHONE_KEY.test(key) ? sha256(key) : null;
-}
-
-export function statusOf(phones, id) {
-  return phones[id]?.status ?? "waiting";
 }
 
 // A new phone joins as waiting; a known one keeps its status and takes its latest name.
@@ -39,7 +35,7 @@ export async function answerPhones(request, env, now = new Date()) {
   if (!(await isAdmin(request, env))) return reply({ error: "Wrong or missing admin token" }, 401, headers);
   const id = new URL(request.url).pathname.split("/")[2];
   if (request.method === "GET" && !id) return reply(await listAll(env.OBS, now), 200, headers);
-  if (request.method === "POST" && id) return setStatus(request, env.OBS, id, headers);
+  if (request.method === "POST" && id) return setStatus(request, env.OBS, id, headers, now);
   return reply({ error: "Use GET /phones or POST /phones/<id>" }, 405, headers);
 }
 
@@ -64,12 +60,21 @@ async function listAll(kv, now) {
   };
 }
 
-async function setStatus(request, kv, id, headers) {
+async function setStatus(request, kv, id, headers, now) {
   const body = await request.json().catch(() => null);
   if (!STATUSES.includes(body?.status)) return reply({ error: "Status: waiting, approved or blocked" }, 400, headers);
   const phones = await loadPhones(kv);
   if (!phones[id]) return reply({ error: "No such phone" }, 404, headers);
   phones[id].status = body.status;
   await kv.put(PHONES_KEY, JSON.stringify(phones));
+  await settleDays(kv, id, phones, irishDay(now));
   return reply({ id, status: body.status }, 200, headers);
+}
+
+// Decided: this phone's days expire again (FR-29.1), and the daily job reads the approved
+// ones however old they are (FR-29.2).
+async function settleDays(kv, id, phones, today) {
+  const days = [...new Set((await recentReports(kv, today)).filter((r) => r.phone === id).map((r) => r.day))];
+  for (const day of days) await writeReports(kv, day, await readReports(kv, day), phones);
+  if (statusOf(phones, id) === "approved") await markLate(kv, days, today);
 }

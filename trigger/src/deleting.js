@@ -2,9 +2,9 @@
 // report with the admin token (FR-21.4, FR-21.5). The id is kept so it stays deleted (FR-21.6).
 import { dayOk } from "./check.js";
 import { allowedOrigin, reply, writeHeaders } from "./http.js";
-import { isAdmin, statusOf } from "./phones.js";
+import { isAdmin, loadPhones } from "./phones.js";
 import { underCap, vetPhone } from "./sessions.js";
-import { irishDay, markDeleted, readReports, writeReports } from "./store.js";
+import { irishDay, markDeleted, markLate, readReports, statusOf, writeReports } from "./store.js";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const ONE_REPORT_METHODS = "PUT, DELETE, OPTIONS";
@@ -19,8 +19,9 @@ export async function answerDelete(request, env, now = new Date(), fetchFn = fet
   const refused = await refusal(request, env, now, origin, fetchFn, target);
   if (refused) return reply({ error: refused.error }, refused.status, headers);
   const reports = await readReports(env.OBS, target.day);
-  await writeReports(env.OBS, target.day, reports.filter((report) => report.id !== target.id));
+  await writeReports(env.OBS, target.day, reports.filter((report) => report.id !== target.id), await loadPhones(env.OBS));
   await markDeleted(env.OBS, target.day, target.id);
+  await markLate(env.OBS, [target.day], irishDay(now)); // so git drops it too, however old (FR-29.2)
   return reply({ id: target.id, deleted: true }, 200, headers);
 }
 

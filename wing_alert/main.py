@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
 from zoneinfo import ZoneInfo
@@ -26,6 +26,7 @@ from wing_alert.scoring import Window, find_windows, rank
 from wing_alert.sessions import (
     DAYS_FETCHED,
     SESSIONS_URL,
+    DayAnswer,
     SessionArchive,
     SessionClient,
     SessionError,
@@ -106,19 +107,23 @@ class DailyJob:
                 print(error, file=sys.stderr)
 
     def _keep_sessions(self, now: datetime) -> None:
-        """The last 8 days of reports; without the Worker the run carries on (FR-14.9)."""
+        """The last 8 days of reports, then older ones approved or deleted since (FR-29.2);
+        without the Worker the run carries on (FR-14.9)."""
         if not (self._sessions and self._session_archive):
             return
-        for back in range(DAYS_FETCHED):
-            day = now.date() - timedelta(days=back)
-            try:
-                answer = self._sessions.fetch(day)
-            except SessionError as error:
-                print(error, file=sys.stderr)
-                return
-            self._session_archive.merge(day, answer.sessions, answer.deleted)
-            if back == 0:
-                note_waiting(answer.waiting, self._summary)
+        days = [now.date() - timedelta(days=back) for back in range(DAYS_FETCHED)]
+        try:
+            today = self._keep_day(days[0])
+            note_waiting(today.waiting, self._summary)
+            for day in days[1:] + [late for late in today.late if late < days[-1]]:
+                self._keep_day(day)
+        except SessionError as error:
+            print(error, file=sys.stderr)
+
+    def _keep_day(self, day: date) -> DayAnswer:
+        answer = self._sessions.fetch(day)
+        self._session_archive.merge(day, answer.sessions, answer.deleted)
+        return answer
 
     def _station_tides(self, now: datetime) -> dict[str, StationTides]:
         """Each station once per run; a failing one is left out (FR-6.7)."""

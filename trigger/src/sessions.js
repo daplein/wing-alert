@@ -1,8 +1,8 @@
 // Session reports: POST to log one, GET to read a day (FR-14.6 to FR-14.9, FR-18.3 to FR-18.7).
 import { checkReport } from "./check.js";
 import { allowedOrigin, readHeaders, reply, utcMinute, writeHeaders } from "./http.js";
-import { loadPhones, notePhone, phoneId, statusOf, waitingCount } from "./phones.js";
-import { irishDay, readDeleted, readReports, writeReports } from "./store.js";
+import { loadPhones, notePhone, phoneId, waitingCount } from "./phones.js";
+import { irishDay, readDeleted, readLate, readReports, statusOf, writeReports } from "./store.js";
 import { passesBotCheck } from "./turnstile.js";
 
 const DAILY_CAP = 100;
@@ -14,7 +14,7 @@ export async function answerSessions(request, env, now = new Date(), fetchFn = f
   const origin = allowedOrigin(request, env);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: writeHeaders(origin) });
   if (request.method === "POST") return logReport(request, env, now, origin, fetchFn);
-  if (request.method === "GET") return readDay(new URL(request.url), env.OBS);
+  if (request.method === "GET") return readDay(new URL(request.url), env.OBS, irishDay(now));
   return reply({ error: "Use GET or POST" }, 405, readHeaders());
 }
 
@@ -26,7 +26,7 @@ async function logReport(request, env, now, origin, fetchFn) {
   const { phone, phones, report } = vetted;
   const status = statusOf(phones, phone);
   if (!(await underCap(env.OBS, now, status))) return reply({ error: "Too many reports today, try tomorrow" }, 429, headers);
-  const saved = await store(env.OBS, body.day, body.id, phone, { ...report, sent: utcMinute(now) });
+  const saved = await store(env.OBS, body.day, body.id, phone, { ...report, sent: utcMinute(now) }, phones);
   if (!saved) return reply({ error: "Only the phone that sent a report can change it" }, 403, headers);
   await notePhone(env.OBS, phones, phone, report.who, now);
   return reply({ id: saved, phone: status }, 200, headers);
@@ -74,23 +74,24 @@ export async function underCap(kv, now, status) {
 
 // Sending again with the id the page got back replaces that report, but only from the
 // phone that sent it (FR-14.6, FR-18.3). Returns the id, or null for someone else's.
-export async function store(kv, day, id, phone, report) {
+export async function store(kv, day, id, phone, report, phones) {
   const stored = await readReports(kv, day);
   const old = typeof id === "string" ? stored.find((report) => report.id === id) : undefined;
   if (old && old.phone !== phone) return null;
   const keepId = old ? id : crypto.randomUUID();
-  await writeReports(kv, day, [...stored.filter((report) => report.id !== keepId), { id: keepId, ...report, phone }]);
+  await writeReports(kv, day, [...stored.filter((report) => report.id !== keepId), { id: keepId, ...report, phone }], phones);
   return keepId;
 }
 
 // Approved phones' reports only, without the phone's id (FR-18.7); reports from before
 // slice 18 have no phone and stay public. `waiting` counts phones for the daily run (FR-18.5),
-// and `deleted` lists ids the daily job must drop from git (FR-21.6).
-async function readDay(url, kv) {
+// `deleted` lists ids the daily job must drop from git (FR-21.6), and `late` the days it must
+// read again (FR-29.2).
+async function readDay(url, kv, today) {
   const day = url.searchParams.get("day") ?? "";
   if (!DAY.test(day)) return reply({ error: "Use /sessions?day=YYYY-MM-DD" }, 400, readHeaders());
-  const [reports, phones, deleted] = await Promise.all([readReports(kv, day), loadPhones(kv), readDeleted(kv, day)]);
+  const [reports, phones, deleted, late] = await Promise.all([readReports(kv, day), loadPhones(kv), readDeleted(kv, day), readLate(kv, today)]);
   const shown = reports.filter((report) => !report.phone || statusOf(phones, report.phone) === "approved");
   const sessions = shown.map(({ phone: _, ...report }) => report);
-  return reply({ day, sessions, deleted, waiting: waitingCount(phones) }, 200, readHeaders(LIVE_CACHE_SECONDS));
+  return reply({ day, sessions, deleted, late: Object.keys(late).sort(), waiting: waitingCount(phones) }, 200, readHeaders(LIVE_CACHE_SECONDS));
 }
