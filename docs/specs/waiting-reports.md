@@ -1,6 +1,6 @@
 # Waiting reports
 
-Status: **in progress** (24 Dec 2026).
+Status: **done** (24 Dec 2026).
 
 A new phone's first report waits for David's OK (FR-18.4), but it was kept for only 14 days, and the daily job copies only the last 8 days. One was lost that way, and the approve page then showed a name with nothing to decide on.
 
