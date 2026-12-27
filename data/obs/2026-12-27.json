@@ -119,6 +119,14 @@
     "direction": 252,
     "wave_height": 0.8,
     "wave_period": 3
+   },
+   {
+    "time": "2026-12-27T15:05Z",
+    "wind": 27,
+    "gust": 38,
+    "direction": 265,
+    "wave_height": 1,
+    "wave_period": 3
    }
   ],
   "east_pier": [
@@ -231,6 +239,22 @@
     "wind": 25.3,
     "gust": 34.2,
     "direction": 284.9,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-27T14:07Z",
+    "wind": 21.7,
+    "gust": 31.1,
+    "direction": 278.1,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-27T15:07Z",
+    "wind": 27.9,
+    "gust": 40.4,
+    "direction": 277.5,
     "wave_height": null,
     "wave_period": null
    }
