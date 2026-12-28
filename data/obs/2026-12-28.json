@@ -1,0 +1,187 @@
+{
+ "day": "2026-12-28",
+ "about": [
+  {
+   "id": "east_pier",
+   "name": "East Pier",
+   "lat": 53.3002,
+   "lon": -6.1242,
+   "waves": false
+  },
+  {
+   "id": "dublin_bay",
+   "name": "Dublin Bay Buoy",
+   "lat": 53.3319,
+   "lon": -6.0774,
+   "waves": true
+  },
+  {
+   "id": "m2",
+   "name": "M2 buoy",
+   "lat": 53.4836,
+   "lon": -5.4302,
+   "waves": true
+  },
+  {
+   "id": "m5",
+   "name": "M5 buoy",
+   "lat": 51.6904,
+   "lon": -6.7043,
+   "waves": true
+  }
+ ],
+ "stations": {
+  "dublin_bay": [
+   {
+    "time": "2026-12-28T00:05Z",
+    "wind": 14,
+    "gust": 23,
+    "direction": 278,
+    "wave_height": 0.7,
+    "wave_period": 3
+   },
+   {
+    "time": "2026-12-28T01:05Z",
+    "wind": 19,
+    "gust": 26,
+    "direction": 261,
+    "wave_height": 0.7,
+    "wave_period": 3
+   },
+   {
+    "time": "2026-12-28T02:05Z",
+    "wind": 21,
+    "gust": 30,
+    "direction": 278,
+    "wave_height": 0.7,
+    "wave_period": 3
+   },
+   {
+    "time": "2026-12-28T03:05Z",
+    "wind": 18,
+    "gust": 25,
+    "direction": 277,
+    "wave_height": 0.7,
+    "wave_period": 3
+   },
+   {
+    "time": "2026-12-28T04:05Z",
+    "wind": 20,
+    "gust": 26,
+    "direction": 284,
+    "wave_height": 0.7,
+    "wave_period": 3
+   },
+   {
+    "time": "2026-12-28T05:05Z",
+    "wind": 20,
+    "gust": 27,
+    "direction": 278,
+    "wave_height": 0.6,
+    "wave_period": 3
+   }
+  ],
+  "east_pier": [
+   {
+    "time": "2026-12-28T00:06Z",
+    "wind": 20.9,
+    "gust": 30.7,
+    "direction": 295.8,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-28T01:06Z",
+    "wind": 19,
+    "gust": 25.9,
+    "direction": 309.8,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-28T02:06Z",
+    "wind": 20.3,
+    "gust": 26.2,
+    "direction": 302.8,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-28T03:06Z",
+    "wind": 18.7,
+    "gust": 24.7,
+    "direction": 296.1,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-28T04:06Z",
+    "wind": 21.4,
+    "gust": 27.6,
+    "direction": 298.2,
+    "wave_height": null,
+    "wave_period": null
+   },
+   {
+    "time": "2026-12-28T05:06Z",
+    "wind": 19.3,
+    "gust": 28.4,
+    "direction": 292.5,
+    "wave_height": null,
+    "wave_period": null
+   }
+  ],
+  "m2": [
+   {
+    "time": "2026-12-28T00:00Z",
+    "wind": 25.7,
+    "gust": 33.5,
+    "direction": 267,
+    "wave_height": 1.4,
+    "wave_period": 4.2
+   },
+   {
+    "time": "2026-12-28T01:00Z",
+    "wind": 25.2,
+    "gust": 32.1,
+    "direction": 264,
+    "wave_height": 1.8,
+    "wave_period": 4.5
+   },
+   {
+    "time": "2026-12-28T02:00Z",
+    "wind": 23.7,
+    "gust": 30.6,
+    "direction": 272,
+    "wave_height": 1.8,
+    "wave_period": 4.5
+   }
+  ],
+  "m5": [
+   {
+    "time": "2026-12-28T00:00Z",
+    "wind": 18.4,
+    "gust": 25.7,
+    "direction": 281,
+    "wave_height": 2.6,
+    "wave_period": 6
+   },
+   {
+    "time": "2026-12-28T01:00Z",
+    "wind": 17.6,
+    "gust": 27.6,
+    "direction": 279,
+    "wave_height": 2.7,
+    "wave_period": 5.9
+   },
+   {
+    "time": "2026-12-28T02:00Z",
+    "wind": 17.5,
+    "gust": 26,
+    "direction": 281,
+    "wave_height": 2.6,
+    "wave_period": 5.9
+   }
+  ]
+ }
+}
