@@ -1,0 +1,9621 @@
+{
+ "issued": "2026-12-29T22:27",
+ "settings": {
+  "min_wind": 10,
+  "max_wind": 40,
+  "max_gust": 45,
+  "ideal_wind": 20,
+  "min_window_hours": 2,
+  "daylight_margin_minutes": 30,
+  "watch_wave_m": 0.8,
+  "danger_wave_m": 1.5,
+  "long_period_s": 10,
+  "forecast_days": 4,
+  "alert_days": 2,
+  "turnstile_site_key": "0x4AAAAAAGYs5VvyevWCjXv3"
+ },
+ "daylight": {
+  "2026-12-29": {
+   "sunrise": "2026-12-29T08:36",
+   "sunset": "2026-12-29T16:16"
+  },
+  "2026-12-30": {
+   "sunrise": "2026-12-30T08:36",
+   "sunset": "2026-12-30T16:16"
+  },
+  "2026-12-31": {
+   "sunrise": "2026-12-31T08:36",
+   "sunset": "2026-12-31T16:17"
+  },
+  "2027-01-01": {
+   "sunrise": "2027-01-01T08:36",
+   "sunset": "2027-01-01T16:19"
+  }
+ },
+ "windows": [
+  {
+   "spot": "ennereilly",
+   "spot_name": "Ennereilly",
+   "date": "2026-12-29",
+   "start": "2026-12-29T10:00",
+   "end": "2026-12-29T15:00",
+   "wind_min": 18,
+   "wind_max": 23,
+   "gust_max": 31,
+   "direction": "SW",
+   "shore_break": 1,
+   "shore_break_reason": "0.8 m waves at 4 s"
+  },
+  {
+   "spot": "buckroney",
+   "spot_name": "Buckroney",
+   "date": "2026-12-29",
+   "start": "2026-12-29T10:00",
+   "end": "2026-12-29T15:00",
+   "wind_min": 18,
+   "wind_max": 22,
+   "gust_max": 30,
+   "direction": "SSW",
+   "shore_break": 1,
+   "shore_break_reason": "0.8 m waves at 4 s"
+  },
+  {
+   "spot": "wicklow_harbour",
+   "spot_name": "Wicklow Harbour",
+   "date": "2026-12-31",
+   "start": "2026-12-31T10:00",
+   "end": "2026-12-31T15:00",
+   "wind_min": 13,
+   "wind_max": 21,
+   "gust_max": 40,
+   "direction": "WNW",
+   "shore_break": 1,
+   "shore_break_reason": "1.2 m waves at 4 s"
+  },
+  {
+   "spot": "seapoint",
+   "spot_name": "Seapoint",
+   "date": "2026-12-31",
+   "start": "2026-12-31T10:00",
+   "end": "2026-12-31T15:00",
+   "wind_min": 22,
+   "wind_max": 27,
+   "gust_max": 40,
+   "direction": "W",
+   "shore_break": 1,
+   "shore_break_reason": "0.8 m waves at 3 s"
+  },
+  {
+   "spot": "wicklow_harbour",
+   "spot_name": "Wicklow Harbour",
+   "date": "2027-01-01",
+   "start": "2027-01-01T10:00",
+   "end": "2027-01-01T15:00",
+   "wind_min": 12,
+   "wind_max": 15,
+   "gust_max": 25,
+   "direction": "WNW",
+   "shore_break": 0,
+   "shore_break_reason": "0.5 m waves at 3 s"
+  },
+  {
+   "spot": "seapoint",
+   "spot_name": "Seapoint",
+   "date": "2027-01-01",
+   "start": "2027-01-01T10:00",
+   "end": "2027-01-01T15:00",
+   "wind_min": 11,
+   "wind_max": 12,
+   "gust_max": 20,
+   "direction": "W",
+   "shore_break": 0,
+   "shore_break_reason": "0.3 m waves at 2 s"
+  },
+  {
+   "spot": "buckroney",
+   "spot_name": "Buckroney",
+   "date": "2026-12-30",
+   "start": "2026-12-30T10:00",
+   "end": "2026-12-30T13:00",
+   "wind_min": 15,
+   "wind_max": 18,
+   "gust_max": 24,
+   "direction": "SW",
+   "shore_break": 1,
+   "shore_break_reason": "0.9 m waves at 4 s"
+  }
+ ],
+ "spots": [
+  {
+   "id": "arklow",
+   "name": "Arklow South Beach",
+   "lat": 52.7878,
+   "lon": -6.1434,
+   "directions": [
+    337,
+    202
+   ],
+   "sheltered": false,
+   "tide_station": "Arklow",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 18.1,
+     "gust": 23.7,
+     "direction": 244,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 3,
+     "wave_height": 0.5,
+     "wave_period": 3.55
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 16.3,
+     "gust": 21.4,
+     "direction": 240,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 2,
+     "wave_height": 0.52,
+     "wave_period": 3.6
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 19.6,
+     "gust": 26.2,
+     "direction": 234,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 0,
+     "wave_height": 0.54,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 20.2,
+     "gust": 27.0,
+     "direction": 232,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 2,
+     "wave_height": 0.56,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 222,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 2,
+     "wave_height": 0.58,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 18.3,
+     "gust": 24.5,
+     "direction": 224,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 1,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 16.7,
+     "gust": 22.2,
+     "direction": 212,
+     "good": false,
+     "temperature": 9.6,
+     "weather_code": 3,
+     "wave_height": 0.62,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 16.7,
+     "gust": 22.2,
+     "direction": 204,
+     "good": false,
+     "temperature": 9.6,
+     "weather_code": 1,
+     "wave_height": 0.66,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 16.3,
+     "gust": 21.8,
+     "direction": 206,
+     "good": false,
+     "temperature": 9.6,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 16.7,
+     "gust": 21.8,
+     "direction": 202,
+     "good": false,
+     "temperature": 9.2,
+     "weather_code": 1,
+     "wave_height": 0.76,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 17.3,
+     "gust": 22.5,
+     "direction": 212,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 18.5,
+     "gust": 24.7,
+     "direction": 216,
+     "good": false,
+     "temperature": 10.4,
+     "weather_code": 3,
+     "wave_height": 0.86,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 19.2,
+     "gust": 25.9,
+     "direction": 218,
+     "good": false,
+     "temperature": 11.0,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 224,
+     "good": false,
+     "temperature": 11.3,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 23.9,
+     "gust": 32.3,
+     "direction": 224,
+     "good": false,
+     "temperature": 11.1,
+     "weather_code": 3,
+     "wave_height": 1.02,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 23.5,
+     "gust": 31.9,
+     "direction": 226,
+     "good": false,
+     "temperature": 10.8,
+     "weather_code": 51,
+     "wave_height": 1.08,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 19.6,
+     "gust": 26.0,
+     "direction": 226,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 53,
+     "wave_height": 1.1,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 15.7,
+     "gust": 20.6,
+     "direction": 230,
+     "good": false,
+     "temperature": 10.8,
+     "weather_code": 51,
+     "wave_height": 1.14,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 19.6,
+     "gust": 26.2,
+     "direction": 252,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 51,
+     "wave_height": 1.16,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 17.1,
+     "gust": 22.4,
+     "direction": 244,
+     "good": false,
+     "temperature": 10.0,
+     "weather_code": 2,
+     "wave_height": 1.1,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 19.2,
+     "gust": 25.7,
+     "direction": 254,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 12.8,
+     "gust": 16.7,
+     "direction": 240,
+     "good": false,
+     "temperature": 9.2,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 13.4,
+     "gust": 17.3,
+     "direction": 242,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 14.4,
+     "gust": 19.0,
+     "direction": 244,
+     "good": false,
+     "temperature": 8.3,
+     "weather_code": 51,
+     "wave_height": 0.88,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 14.2,
+     "gust": 18.3,
+     "direction": 238,
+     "good": false,
+     "temperature": 7.9,
+     "weather_code": 0,
+     "wave_height": 0.84,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 15.2,
+     "gust": 19.6,
+     "direction": 224,
+     "good": false,
+     "temperature": 8.1,
+     "weather_code": 2,
+     "wave_height": 0.82,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 14.4,
+     "gust": 19.0,
+     "direction": 236,
+     "good": false,
+     "temperature": 7.6,
+     "weather_code": 1,
+     "wave_height": 0.8,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 12.1,
+     "gust": 15.9,
+     "direction": 222,
+     "good": false,
+     "temperature": 7.1,
+     "weather_code": 2,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 15.2,
+     "gust": 19.8,
+     "direction": 220,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 3,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 18.1,
+     "gust": 23.9,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 16.1,
+     "gust": 21.2,
+     "direction": 236,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 1,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 15.9,
+     "gust": 21.2,
+     "direction": 216,
+     "good": false,
+     "temperature": 6.2,
+     "weather_code": 0,
+     "wave_height": 0.8,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 18.1,
+     "gust": 23.5,
+     "direction": 220,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 16.1,
+     "gust": 21.4,
+     "direction": 228,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 16.5,
+     "gust": 21.8,
+     "direction": 232,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 0,
+     "wave_height": 0.86,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 18.3,
+     "gust": 24.1,
+     "direction": 236,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 18.3,
+     "gust": 24.9,
+     "direction": 240,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 3,
+     "wave_height": 0.96,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 16.3,
+     "gust": 22.2,
+     "direction": 270,
+     "good": false,
+     "temperature": 6.2,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 18.1,
+     "gust": 24.1,
+     "direction": 246,
+     "good": false,
+     "temperature": 7.0,
+     "weather_code": 2,
+     "wave_height": 1.0,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 19.6,
+     "gust": 26.2,
+     "direction": 246,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 1,
+     "wave_height": 1.02,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 15.4,
+     "gust": 20.0,
+     "direction": 248,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 2,
+     "wave_height": 0.98,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 17.5,
+     "gust": 22.9,
+     "direction": 238,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 0,
+     "wave_height": 0.94,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 20.8,
+     "gust": 27.8,
+     "direction": 240,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 0,
+     "wave_height": 0.9,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 16.7,
+     "gust": 22.4,
+     "direction": 244,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 2,
+     "wave_height": 0.84,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 12.4,
+     "gust": 17.9,
+     "direction": 208,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 17.7,
+     "gust": 23.5,
+     "direction": 284,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 0.7,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 19.6,
+     "gust": 26.0,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 0,
+     "wave_height": 0.66,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 13.0,
+     "gust": 17.9,
+     "direction": 224,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 2,
+     "wave_height": 0.64,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 25.5,
+     "gust": 34.4,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 0,
+     "wave_height": 0.6,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 24.1,
+     "gust": 32.7,
+     "direction": 278,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 0,
+     "wave_height": 0.64,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 20.4,
+     "gust": 27.0,
+     "direction": 280,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 2,
+     "wave_height": 0.68,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 21.4,
+     "gust": 28.8,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 0.72,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 25.3,
+     "gust": 34.4,
+     "direction": 270,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 21.2,
+     "gust": 28.8,
+     "direction": 282,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 55,
+     "wave_height": 0.86,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 17.5,
+     "gust": 22.9,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 61,
+     "wave_height": 0.94,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 28.0,
+     "gust": 38.7,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 33.0,
+     "gust": 46.3,
+     "direction": 288,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 3,
+     "wave_height": 1.0,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 26.0,
+     "gust": 35.8,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 51,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 30.3,
+     "gust": 42.0,
+     "direction": 288,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 34.2,
+     "gust": 49.0,
+     "direction": 286,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 53,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 23.5,
+     "gust": 31.9,
+     "direction": 296,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 27.2,
+     "gust": 37.5,
+     "direction": 304,
+     "good": false,
+     "temperature": 6.7,
+     "weather_code": 3,
+     "wave_height": 1.02,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 290,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 0,
+     "wave_height": 1.0,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 13.4,
+     "gust": 18.1,
+     "direction": 268,
+     "good": false,
+     "temperature": 6.7,
+     "weather_code": 1,
+     "wave_height": 0.96,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 21.6,
+     "gust": 29.0,
+     "direction": 282,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 0,
+     "wave_height": 0.9,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 13.2,
+     "gust": 17.3,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 0,
+     "wave_height": 0.84,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 17.3,
+     "gust": 22.5,
+     "direction": 282,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 13.2,
+     "gust": 18.5,
+     "direction": 276,
+     "good": false,
+     "temperature": 4.3,
+     "weather_code": 1,
+     "wave_height": 0.78,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 13.5,
+     "gust": 20.1,
+     "direction": 268,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 14.1,
+     "gust": 22.0,
+     "direction": 263,
+     "good": false,
+     "temperature": 3.9,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 13.2,
+     "gust": 21.6,
+     "direction": 260,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 12.1,
+     "gust": 19.6,
+     "direction": 256,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 3,
+     "wave_height": 0.66,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 10.7,
+     "gust": 17.1,
+     "direction": 253,
+     "good": false,
+     "temperature": 2.4,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 8.6,
+     "gust": 13.4,
+     "direction": 258,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.54,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 6.0,
+     "gust": 9.3,
+     "direction": 263,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 4.5,
+     "gust": 6.6,
+     "direction": 268,
+     "good": false,
+     "temperature": 2.3,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 4.3,
+     "gust": 6.4,
+     "direction": 291,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 4.9,
+     "gust": 7.6,
+     "direction": 314,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 5.8,
+     "gust": 9.3,
+     "direction": 337,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.32,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 7.0,
+     "gust": 11.3,
+     "direction": 324,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 3,
+     "wave_height": 0.34,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 8.6,
+     "gust": 13.8,
+     "direction": 311,
+     "good": false,
+     "temperature": 3.3,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 9.9,
+     "gust": 16.1,
+     "direction": 298,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 11.5,
+     "gust": 18.7,
+     "direction": 295,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 2,
+     "wave_height": 0.42,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 13.0,
+     "gust": 21.2,
+     "direction": 292,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 1,
+     "wave_height": 0.44,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 13.8,
+     "gust": 22.5,
+     "direction": 289,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 13.4,
+     "gust": 21.8,
+     "direction": 291,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 12.2,
+     "gust": 20.0,
+     "direction": 292,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 11.3,
+     "gust": 18.5,
+     "direction": 294,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 11.1,
+     "gust": 17.9,
+     "direction": 289,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 11.3,
+     "gust": 17.9,
+     "direction": 284,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 11.3,
+     "gust": 17.7,
+     "direction": 279,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 11.1,
+     "gust": 17.5,
+     "direction": 273,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 11.1,
+     "gust": 17.3,
+     "direction": 267,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 0,
+     "wave_height": 0.44,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 10.9,
+     "gust": 17.3,
+     "direction": 261,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 0,
+     "wave_height": 0.42,
+     "wave_period": 5.15
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 10.9,
+     "gust": 17.5,
+     "direction": 264,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 1,
+     "wave_height": 0.4,
+     "wave_period": 5.3
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 10.9,
+     "gust": 17.7,
+     "direction": 268,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 2,
+     "wave_height": 0.4,
+     "wave_period": 5.45
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T07:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T12:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T20:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T08:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T06:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T09:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T18:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:20",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T07:30",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:10",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T19:35",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:30",
+     "kind": "low"
+    }
+   ]
+  },
+  {
+   "id": "ennereilly",
+   "name": "Ennereilly",
+   "lat": 52.837,
+   "lon": -6.105,
+   "directions": [
+    45,
+    225
+   ],
+   "sheltered": false,
+   "tide_station": "Arklow",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 15.2,
+     "gust": 19.8,
+     "direction": 236,
+     "good": false,
+     "temperature": 9.1,
+     "weather_code": 3,
+     "wave_height": 0.5,
+     "wave_period": 3.55
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 14.0,
+     "gust": 18.5,
+     "direction": 232,
+     "good": false,
+     "temperature": 9.1,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 3.6
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 16.7,
+     "gust": 22.2,
+     "direction": 224,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 2,
+     "wave_height": 0.54,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 22.2,
+     "gust": 30.1,
+     "direction": 226,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 2,
+     "wave_height": 0.56,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 21.0,
+     "gust": 28.0,
+     "direction": 224,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 2,
+     "wave_height": 0.58,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 21.0,
+     "gust": 28.4,
+     "direction": 224,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 1,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 19.8,
+     "gust": 26.6,
+     "direction": 218,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 2,
+     "wave_height": 0.62,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 18.1,
+     "gust": 24.1,
+     "direction": 206,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 1,
+     "wave_height": 0.66,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 18.9,
+     "gust": 25.1,
+     "direction": 204,
+     "good": false,
+     "temperature": 9.8,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 17.3,
+     "gust": 22.9,
+     "direction": 210,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 2,
+     "wave_height": 0.76,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 18.1,
+     "gust": 23.5,
+     "direction": 206,
+     "good": true,
+     "temperature": 9.3,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 19.6,
+     "gust": 26.2,
+     "direction": 208,
+     "good": true,
+     "temperature": 10.4,
+     "weather_code": 3,
+     "wave_height": 0.86,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 19.2,
+     "gust": 25.7,
+     "direction": 214,
+     "good": true,
+     "temperature": 11.1,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 18.9,
+     "gust": 25.1,
+     "direction": 224,
+     "good": true,
+     "temperature": 11.4,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 22.7,
+     "gust": 30.7,
+     "direction": 220,
+     "good": true,
+     "temperature": 11.1,
+     "weather_code": 3,
+     "wave_height": 1.02,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 25.5,
+     "gust": 34.8,
+     "direction": 226,
+     "good": false,
+     "temperature": 10.7,
+     "weather_code": 51,
+     "wave_height": 1.08,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 21.0,
+     "gust": 28.4,
+     "direction": 224,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 53,
+     "wave_height": 1.1,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 17.7,
+     "gust": 23.1,
+     "direction": 238,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 51,
+     "wave_height": 1.14,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 21.6,
+     "gust": 28.6,
+     "direction": 254,
+     "good": false,
+     "temperature": 10.8,
+     "weather_code": 3,
+     "wave_height": 1.16,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 16.1,
+     "gust": 21.0,
+     "direction": 242,
+     "good": false,
+     "temperature": 10.0,
+     "weather_code": 2,
+     "wave_height": 1.1,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 19.0,
+     "gust": 25.1,
+     "direction": 256,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 1,
+     "wave_height": 1.02,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 13.0,
+     "gust": 16.9,
+     "direction": 238,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 15.4,
+     "gust": 20.0,
+     "direction": 238,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 2,
+     "wave_height": 0.92,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 14.4,
+     "gust": 18.9,
+     "direction": 246,
+     "good": false,
+     "temperature": 8.5,
+     "weather_code": 2,
+     "wave_height": 0.88,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 14.8,
+     "gust": 19.2,
+     "direction": 238,
+     "good": false,
+     "temperature": 8.1,
+     "weather_code": 1,
+     "wave_height": 0.84,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 17.1,
+     "gust": 22.5,
+     "direction": 226,
+     "good": false,
+     "temperature": 8.1,
+     "weather_code": 2,
+     "wave_height": 0.82,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 16.1,
+     "gust": 21.4,
+     "direction": 240,
+     "good": false,
+     "temperature": 7.8,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 11.5,
+     "gust": 15.2,
+     "direction": 238,
+     "good": false,
+     "temperature": 7.0,
+     "weather_code": 53,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 16.9,
+     "gust": 22.2,
+     "direction": 230,
+     "good": false,
+     "temperature": 7.0,
+     "weather_code": 3,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 18.1,
+     "gust": 23.5,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 17.1,
+     "gust": 22.5,
+     "direction": 238,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 2,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 16.7,
+     "gust": 22.0,
+     "direction": 220,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 18.7,
+     "gust": 24.5,
+     "direction": 220,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 230,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 1,
+     "wave_height": 0.82,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 16.7,
+     "gust": 22.0,
+     "direction": 230,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 1,
+     "wave_height": 0.86,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 16.3,
+     "gust": 21.6,
+     "direction": 236,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 18.1,
+     "gust": 24.5,
+     "direction": 240,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 22.2,
+     "gust": 29.9,
+     "direction": 260,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 13.2,
+     "gust": 17.5,
+     "direction": 254,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 1,
+     "wave_height": 1.0,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 18.1,
+     "gust": 23.9,
+     "direction": 238,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 15.0,
+     "gust": 19.6,
+     "direction": 252,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 236,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 1,
+     "wave_height": 0.94,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 19.0,
+     "gust": 25.5,
+     "direction": 234,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 1,
+     "wave_height": 0.9,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 13.2,
+     "gust": 18.1,
+     "direction": 230,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 0.84,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 12.8,
+     "gust": 18.1,
+     "direction": 216,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 22.9,
+     "gust": 30.3,
+     "direction": 272,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 0.7,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 21.2,
+     "gust": 28.0,
+     "direction": 270,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 0,
+     "wave_height": 0.66,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 17.1,
+     "gust": 22.5,
+     "direction": 234,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 1,
+     "wave_height": 0.64,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 26.0,
+     "gust": 35.2,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 0.6,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 23.1,
+     "gust": 30.9,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 0,
+     "wave_height": 0.64,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 21.0,
+     "gust": 28.0,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 1,
+     "wave_height": 0.68,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 21.0,
+     "gust": 27.8,
+     "direction": 272,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 3,
+     "wave_height": 0.72,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 23.9,
+     "gust": 32.3,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 22.5,
+     "gust": 30.9,
+     "direction": 280,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 53,
+     "wave_height": 0.86,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 18.3,
+     "gust": 24.1,
+     "direction": 264,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 61,
+     "wave_height": 0.94,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 29.2,
+     "gust": 40.4,
+     "direction": 278,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 31.7,
+     "gust": 44.1,
+     "direction": 286,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 1.0,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 25.9,
+     "gust": 35.6,
+     "direction": 280,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 51,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 27.8,
+     "gust": 38.1,
+     "direction": 286,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 3,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 35.8,
+     "gust": 51.3,
+     "direction": 280,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 53,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 19.0,
+     "gust": 25.9,
+     "direction": 294,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 29.0,
+     "gust": 40.0,
+     "direction": 296,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 51,
+     "wave_height": 1.02,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 19.8,
+     "gust": 26.4,
+     "direction": 294,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 0,
+     "wave_height": 1.0,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 11.3,
+     "gust": 15.4,
+     "direction": 264,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 0,
+     "wave_height": 0.96,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 18.7,
+     "gust": 25.1,
+     "direction": 276,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 0,
+     "wave_height": 0.9,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 14.0,
+     "gust": 18.3,
+     "direction": 266,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 0,
+     "wave_height": 0.84,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 18.1,
+     "gust": 23.5,
+     "direction": 272,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 14.5,
+     "gust": 20.4,
+     "direction": 263,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 15.7,
+     "gust": 23.0,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 1,
+     "wave_height": 0.78,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 14.9,
+     "gust": 22.8,
+     "direction": 262,
+     "good": false,
+     "temperature": 3.9,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 13.0,
+     "gust": 21.2,
+     "direction": 258,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 11.9,
+     "gust": 19.6,
+     "direction": 255,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 2,
+     "wave_height": 0.66,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 10.7,
+     "gust": 17.5,
+     "direction": 251,
+     "good": false,
+     "temperature": 2.4,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 9.1,
+     "gust": 14.8,
+     "direction": 256,
+     "good": false,
+     "temperature": 2.1,
+     "weather_code": 3,
+     "wave_height": 0.54,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 7.4,
+     "gust": 11.9,
+     "direction": 262,
+     "good": false,
+     "temperature": 1.8,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 6.2,
+     "gust": 9.7,
+     "direction": 267,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 5.6,
+     "gust": 8.7,
+     "direction": 287,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 5.2,
+     "gust": 8.6,
+     "direction": 308,
+     "good": false,
+     "temperature": 1.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 5.6,
+     "gust": 9.3,
+     "direction": 328,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.32,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 6.8,
+     "gust": 11.3,
+     "direction": 316,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 3,
+     "wave_height": 0.34,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 8.4,
+     "gust": 13.8,
+     "direction": 305,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 293,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 11.5,
+     "gust": 19.2,
+     "direction": 292,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 2,
+     "wave_height": 0.42,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 13.0,
+     "gust": 22.0,
+     "direction": 290,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 1,
+     "wave_height": 0.44,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 13.6,
+     "gust": 23.1,
+     "direction": 289,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 12.8,
+     "gust": 21.8,
+     "direction": 290,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 11.1,
+     "gust": 19.2,
+     "direction": 291,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 9.9,
+     "gust": 17.1,
+     "direction": 292,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 286,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 10.3,
+     "gust": 16.7,
+     "direction": 281,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 10.5,
+     "gust": 16.7,
+     "direction": 275,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 10.3,
+     "gust": 16.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 10.1,
+     "gust": 16.1,
+     "direction": 266,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 0,
+     "wave_height": 0.44,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 10.1,
+     "gust": 16.3,
+     "direction": 262,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 0,
+     "wave_height": 0.42,
+     "wave_period": 5.15
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 10.5,
+     "gust": 17.3,
+     "direction": 266,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 1,
+     "wave_height": 0.4,
+     "wave_period": 5.3
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 11.1,
+     "gust": 18.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 2,
+     "wave_height": 0.4,
+     "wave_period": 5.45
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T07:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T12:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T20:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T08:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T06:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T09:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T18:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:20",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T07:30",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:10",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T19:35",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:30",
+     "kind": "low"
+    }
+   ]
+  },
+  {
+   "id": "buckroney",
+   "name": "Buckroney",
+   "lat": 52.8462,
+   "lon": -6.0931,
+   "directions": [
+    90,
+    248
+   ],
+   "sheltered": false,
+   "tide_station": "Arklow",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 12.1,
+     "gust": 15.7,
+     "direction": 234,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 3,
+     "wave_height": 0.5,
+     "wave_period": 3.55
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 11.7,
+     "gust": 15.2,
+     "direction": 226,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 3.6
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 12.8,
+     "gust": 17.1,
+     "direction": 216,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 2,
+     "wave_height": 0.54,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 19.6,
+     "gust": 26.0,
+     "direction": 222,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 1,
+     "wave_height": 0.56,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 19.6,
+     "gust": 26.0,
+     "direction": 222,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 2,
+     "wave_height": 0.58,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 19.6,
+     "gust": 26.0,
+     "direction": 220,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 1,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 20.4,
+     "gust": 27.2,
+     "direction": 218,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 2,
+     "wave_height": 0.62,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 17.7,
+     "gust": 23.5,
+     "direction": 210,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 1,
+     "wave_height": 0.66,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 18.3,
+     "gust": 24.1,
+     "direction": 204,
+     "good": false,
+     "temperature": 9.8,
+     "weather_code": 3,
+     "wave_height": 0.72,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 17.3,
+     "gust": 22.5,
+     "direction": 208,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 17.7,
+     "gust": 23.3,
+     "direction": 202,
+     "good": true,
+     "temperature": 9.2,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 19.0,
+     "gust": 25.1,
+     "direction": 206,
+     "good": true,
+     "temperature": 10.4,
+     "weather_code": 3,
+     "wave_height": 0.86,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 18.7,
+     "gust": 25.1,
+     "direction": 216,
+     "good": true,
+     "temperature": 11.2,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 19.0,
+     "gust": 25.7,
+     "direction": 224,
+     "good": true,
+     "temperature": 11.5,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 22.2,
+     "gust": 29.7,
+     "direction": 218,
+     "good": true,
+     "temperature": 11.1,
+     "weather_code": 3,
+     "wave_height": 1.02,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 24.9,
+     "gust": 33.8,
+     "direction": 226,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 51,
+     "wave_height": 1.08,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 20.0,
+     "gust": 26.8,
+     "direction": 228,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 53,
+     "wave_height": 1.1,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 18.9,
+     "gust": 24.9,
+     "direction": 242,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 51,
+     "wave_height": 1.14,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 21.2,
+     "gust": 28.4,
+     "direction": 252,
+     "good": false,
+     "temperature": 10.7,
+     "weather_code": 2,
+     "wave_height": 1.16,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 17.1,
+     "gust": 22.5,
+     "direction": 252,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 1,
+     "wave_height": 1.1,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 17.9,
+     "gust": 23.5,
+     "direction": 256,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 1,
+     "wave_height": 1.02,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 10.5,
+     "gust": 13.6,
+     "direction": 230,
+     "good": false,
+     "temperature": 9.2,
+     "weather_code": 3,
+     "wave_height": 0.96,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 14.4,
+     "gust": 18.7,
+     "direction": 230,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 2,
+     "wave_height": 0.92,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 13.0,
+     "gust": 16.9,
+     "direction": 244,
+     "good": false,
+     "temperature": 8.4,
+     "weather_code": 2,
+     "wave_height": 0.88,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 13.4,
+     "gust": 17.5,
+     "direction": 234,
+     "good": false,
+     "temperature": 8.0,
+     "weather_code": 2,
+     "wave_height": 0.84,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 16.3,
+     "gust": 21.4,
+     "direction": 226,
+     "good": false,
+     "temperature": 8.0,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 13.8,
+     "gust": 18.1,
+     "direction": 236,
+     "good": false,
+     "temperature": 7.7,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 13.2,
+     "gust": 17.1,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 53,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 16.3,
+     "gust": 21.2,
+     "direction": 228,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 3,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 16.1,
+     "gust": 21.2,
+     "direction": 242,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 16.7,
+     "gust": 22.2,
+     "direction": 238,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 16.1,
+     "gust": 21.4,
+     "direction": 220,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 16.3,
+     "gust": 21.4,
+     "direction": 222,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 17.3,
+     "gust": 22.7,
+     "direction": 228,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 0,
+     "wave_height": 0.82,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 15.4,
+     "gust": 20.4,
+     "direction": 230,
+     "good": true,
+     "temperature": 5.9,
+     "weather_code": 1,
+     "wave_height": 0.86,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 16.1,
+     "gust": 21.4,
+     "direction": 236,
+     "good": true,
+     "temperature": 6.2,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 17.5,
+     "gust": 23.7,
+     "direction": 242,
+     "good": true,
+     "temperature": 6.5,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 22.2,
+     "gust": 29.9,
+     "direction": 256,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 12.1,
+     "gust": 15.7,
+     "direction": 252,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 1,
+     "wave_height": 1.0,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 16.5,
+     "gust": 21.8,
+     "direction": 240,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 14.6,
+     "gust": 19.2,
+     "direction": 250,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 1,
+     "wave_height": 0.98,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 16.7,
+     "gust": 22.2,
+     "direction": 230,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 2,
+     "wave_height": 0.94,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 16.1,
+     "gust": 21.6,
+     "direction": 230,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 2,
+     "wave_height": 0.9,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 12.2,
+     "gust": 16.7,
+     "direction": 226,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 3,
+     "wave_height": 0.84,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 12.4,
+     "gust": 17.1,
+     "direction": 228,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 22.2,
+     "gust": 29.2,
+     "direction": 270,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 3,
+     "wave_height": 0.7,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 20.0,
+     "gust": 26.4,
+     "direction": 264,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 0,
+     "wave_height": 0.66,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 18.1,
+     "gust": 24.1,
+     "direction": 232,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 1,
+     "wave_height": 0.64,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 24.5,
+     "gust": 32.9,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 0,
+     "wave_height": 0.6,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 22.0,
+     "gust": 29.4,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 0.64,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 20.2,
+     "gust": 26.6,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 1,
+     "wave_height": 0.68,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 19.2,
+     "gust": 25.5,
+     "direction": 272,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 3,
+     "wave_height": 0.72,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 22.2,
+     "gust": 29.7,
+     "direction": 266,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 21.0,
+     "gust": 28.4,
+     "direction": 280,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 53,
+     "wave_height": 0.86,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 17.5,
+     "gust": 23.3,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 61,
+     "wave_height": 0.94,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 27.4,
+     "gust": 37.9,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 30.3,
+     "gust": 42.4,
+     "direction": 288,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 3,
+     "wave_height": 1.0,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 25.5,
+     "gust": 35.0,
+     "direction": 280,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 51,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 27.0,
+     "gust": 36.9,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 3,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 34.6,
+     "gust": 49.2,
+     "direction": 278,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 53,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 17.3,
+     "gust": 23.5,
+     "direction": 294,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 28.6,
+     "gust": 39.7,
+     "direction": 292,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 51,
+     "wave_height": 1.02,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 19.8,
+     "gust": 26.4,
+     "direction": 298,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 2,
+     "wave_height": 1.0,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 10.5,
+     "gust": 14.6,
+     "direction": 268,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 0,
+     "wave_height": 0.96,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 18.1,
+     "gust": 23.9,
+     "direction": 276,
+     "good": false,
+     "temperature": 6.7,
+     "weather_code": 0,
+     "wave_height": 0.9,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 13.0,
+     "gust": 17.1,
+     "direction": 262,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 0,
+     "wave_height": 0.84,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 16.1,
+     "gust": 20.8,
+     "direction": 272,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 14.3,
+     "gust": 20.0,
+     "direction": 260,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 15.4,
+     "gust": 22.5,
+     "direction": 260,
+     "good": false,
+     "temperature": 4.3,
+     "weather_code": 2,
+     "wave_height": 0.78,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 14.4,
+     "gust": 22.1,
+     "direction": 262,
+     "good": false,
+     "temperature": 3.8,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 13.0,
+     "gust": 21.2,
+     "direction": 258,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 11.9,
+     "gust": 19.6,
+     "direction": 255,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 2,
+     "wave_height": 0.66,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 10.7,
+     "gust": 17.5,
+     "direction": 251,
+     "good": false,
+     "temperature": 2.4,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 9.1,
+     "gust": 14.8,
+     "direction": 256,
+     "good": false,
+     "temperature": 2.1,
+     "weather_code": 3,
+     "wave_height": 0.54,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 7.4,
+     "gust": 11.9,
+     "direction": 262,
+     "good": false,
+     "temperature": 1.8,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 6.2,
+     "gust": 9.7,
+     "direction": 267,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 5.6,
+     "gust": 8.7,
+     "direction": 287,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 5.2,
+     "gust": 8.6,
+     "direction": 308,
+     "good": false,
+     "temperature": 1.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 5.6,
+     "gust": 9.3,
+     "direction": 328,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.32,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 6.8,
+     "gust": 11.3,
+     "direction": 316,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 3,
+     "wave_height": 0.34,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 8.4,
+     "gust": 13.8,
+     "direction": 305,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 293,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 11.5,
+     "gust": 19.2,
+     "direction": 292,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 2,
+     "wave_height": 0.42,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 13.0,
+     "gust": 22.0,
+     "direction": 290,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 1,
+     "wave_height": 0.44,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 13.6,
+     "gust": 23.1,
+     "direction": 289,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 12.8,
+     "gust": 21.8,
+     "direction": 290,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 11.1,
+     "gust": 19.2,
+     "direction": 291,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 9.9,
+     "gust": 17.1,
+     "direction": 292,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 286,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 10.3,
+     "gust": 16.7,
+     "direction": 281,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 10.5,
+     "gust": 16.7,
+     "direction": 275,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 10.3,
+     "gust": 16.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 10.1,
+     "gust": 16.1,
+     "direction": 266,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 0,
+     "wave_height": 0.44,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 10.1,
+     "gust": 16.3,
+     "direction": 262,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 0,
+     "wave_height": 0.42,
+     "wave_period": 5.15
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 10.5,
+     "gust": 17.3,
+     "direction": 266,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 1,
+     "wave_height": 0.4,
+     "wave_period": 5.3
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 11.1,
+     "gust": 18.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 2,
+     "wave_height": 0.4,
+     "wave_period": 5.45
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T07:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T12:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T20:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T08:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T06:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T09:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T18:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:20",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T07:30",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:10",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T19:35",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:30",
+     "kind": "low"
+    }
+   ]
+  },
+  {
+   "id": "brittas",
+   "name": "Brittas Bay",
+   "lat": 52.8831,
+   "lon": -6.0575,
+   "directions": [
+    20,
+    200
+   ],
+   "sheltered": false,
+   "tide_station": "Arklow",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 15.6,
+     "gust": 20.2,
+     "direction": 242,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 3,
+     "wave_height": 0.5,
+     "wave_period": 3.55
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 15.4,
+     "gust": 20.0,
+     "direction": 234,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 3.6
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 16.1,
+     "gust": 21.2,
+     "direction": 218,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 2,
+     "wave_height": 0.54,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 13.8,
+     "gust": 18.3,
+     "direction": 220,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 2,
+     "wave_height": 0.56,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 14.0,
+     "gust": 18.3,
+     "direction": 218,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 3,
+     "wave_height": 0.58,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 13.2,
+     "gust": 16.9,
+     "direction": 214,
+     "good": false,
+     "temperature": 9.5,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 16.1,
+     "gust": 21.2,
+     "direction": 228,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 1,
+     "wave_height": 0.62,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 17.7,
+     "gust": 23.5,
+     "direction": 222,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 1,
+     "wave_height": 0.66,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 20.0,
+     "gust": 27.0,
+     "direction": 220,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 22.0,
+     "gust": 29.4,
+     "direction": 218,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 21.0,
+     "gust": 28.0,
+     "direction": 208,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 20.6,
+     "gust": 27.8,
+     "direction": 202,
+     "good": false,
+     "temperature": 10.3,
+     "weather_code": 3,
+     "wave_height": 0.86,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 18.3,
+     "gust": 24.3,
+     "direction": 210,
+     "good": false,
+     "temperature": 11.1,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 18.3,
+     "gust": 24.5,
+     "direction": 216,
+     "good": false,
+     "temperature": 11.4,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 19.8,
+     "gust": 26.4,
+     "direction": 210,
+     "good": false,
+     "temperature": 11.2,
+     "weather_code": 3,
+     "wave_height": 1.02,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 23.1,
+     "gust": 31.3,
+     "direction": 224,
+     "good": false,
+     "temperature": 10.7,
+     "weather_code": 51,
+     "wave_height": 1.08,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 19.0,
+     "gust": 25.3,
+     "direction": 226,
+     "good": false,
+     "temperature": 10.7,
+     "weather_code": 51,
+     "wave_height": 1.1,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 21.2,
+     "gust": 28.4,
+     "direction": 240,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 51,
+     "wave_height": 1.14,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 18.7,
+     "gust": 26.6,
+     "direction": 252,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 1,
+     "wave_height": 1.16,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 19.2,
+     "gust": 26.4,
+     "direction": 260,
+     "good": false,
+     "temperature": 10.0,
+     "weather_code": 0,
+     "wave_height": 1.1,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 20.6,
+     "gust": 22.2,
+     "direction": 252,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 1,
+     "wave_height": 1.02,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 12.2,
+     "gust": 15.6,
+     "direction": 228,
+     "good": false,
+     "temperature": 9.2,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 15.4,
+     "gust": 21.2,
+     "direction": 244,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 1,
+     "wave_height": 0.92,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 16.7,
+     "gust": 19.6,
+     "direction": 242,
+     "good": false,
+     "temperature": 8.5,
+     "weather_code": 2,
+     "wave_height": 0.88,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 15.4,
+     "gust": 19.8,
+     "direction": 236,
+     "good": false,
+     "temperature": 8.1,
+     "weather_code": 1,
+     "wave_height": 0.84,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 16.1,
+     "gust": 22.0,
+     "direction": 230,
+     "good": false,
+     "temperature": 8.0,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 18.3,
+     "gust": 21.6,
+     "direction": 240,
+     "good": false,
+     "temperature": 7.8,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 19.6,
+     "gust": 23.9,
+     "direction": 248,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 18.9,
+     "gust": 25.5,
+     "direction": 232,
+     "good": false,
+     "temperature": 7.2,
+     "weather_code": 3,
+     "wave_height": 0.78,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 18.3,
+     "gust": 25.5,
+     "direction": 240,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 1,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 16.9,
+     "gust": 24.5,
+     "direction": 238,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 18.9,
+     "gust": 21.4,
+     "direction": 216,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 19.0,
+     "gust": 22.4,
+     "direction": 222,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 17.3,
+     "gust": 23.1,
+     "direction": 226,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 0,
+     "wave_height": 0.82,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 17.1,
+     "gust": 19.2,
+     "direction": 228,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 1,
+     "wave_height": 0.86,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 16.7,
+     "gust": 24.1,
+     "direction": 242,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 2,
+     "wave_height": 0.92,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 17.7,
+     "gust": 25.1,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 51,
+     "wave_height": 0.96,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 18.9,
+     "gust": 27.8,
+     "direction": 250,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 15.7,
+     "gust": 20.0,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 1,
+     "wave_height": 1.0,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 19.6,
+     "gust": 23.9,
+     "direction": 242,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 16.1,
+     "gust": 17.1,
+     "direction": 250,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 2,
+     "wave_height": 0.98,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 20.0,
+     "gust": 22.9,
+     "direction": 238,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 2,
+     "wave_height": 0.94,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 17.1,
+     "gust": 21.2,
+     "direction": 228,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 0.9,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 16.3,
+     "gust": 22.0,
+     "direction": 228,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 2,
+     "wave_height": 0.84,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 15.2,
+     "gust": 19.0,
+     "direction": 234,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 0.76,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 17.1,
+     "gust": 24.1,
+     "direction": 260,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 3,
+     "wave_height": 0.7,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 19.2,
+     "gust": 25.9,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 0,
+     "wave_height": 0.66,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 24.5,
+     "gust": 24.1,
+     "direction": 222,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 1,
+     "wave_height": 0.64,
+     "wave_period": 4.95
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 21.2,
+     "gust": 33.6,
+     "direction": 272,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 0,
+     "wave_height": 0.6,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 16.3,
+     "gust": 29.4,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 0,
+     "wave_height": 0.64,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 17.5,
+     "gust": 24.9,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 3,
+     "wave_height": 0.68,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 16.1,
+     "gust": 20.8,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 3,
+     "wave_height": 0.72,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 19.0,
+     "gust": 26.6,
+     "direction": 270,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 3,
+     "wave_height": 0.8,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 24.5,
+     "gust": 29.0,
+     "direction": 280,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 51,
+     "wave_height": 0.86,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 26.2,
+     "gust": 27.8,
+     "direction": 258,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 53,
+     "wave_height": 0.94,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 23.3,
+     "gust": 35.6,
+     "direction": 276,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 25.5,
+     "gust": 40.0,
+     "direction": 296,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 3,
+     "wave_height": 1.0,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 21.0,
+     "gust": 32.9,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 51,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 24.1,
+     "gust": 31.1,
+     "direction": 288,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 3,
+     "wave_height": 1.04,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 22.7,
+     "gust": 41.0,
+     "direction": 286,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 25.7,
+     "gust": 29.2,
+     "direction": 296,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 16.7,
+     "gust": 39.7,
+     "direction": 292,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 51,
+     "wave_height": 1.02,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 18.7,
+     "gust": 29.5,
+     "direction": 304,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 3,
+     "wave_height": 1.0,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 10.5,
+     "gust": 18.9,
+     "direction": 272,
+     "good": false,
+     "temperature": 6.8,
+     "weather_code": 3,
+     "wave_height": 0.96,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 20.2,
+     "gust": 8.7,
+     "direction": 240,
+     "good": false,
+     "temperature": 6.6,
+     "weather_code": 2,
+     "wave_height": 0.9,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 12.8,
+     "gust": 18.5,
+     "direction": 254,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 1,
+     "wave_height": 0.84,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 20.0,
+     "gust": 20.6,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 20.6,
+     "gust": 22.0,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.4,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 16.7,
+     "gust": 23.6,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 0,
+     "wave_height": 0.78,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 16.5,
+     "gust": 22.3,
+     "direction": 262,
+     "good": false,
+     "temperature": 3.9,
+     "weather_code": 1,
+     "wave_height": 0.78,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 15.6,
+     "gust": 21.2,
+     "direction": 258,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 13.0,
+     "gust": 19.6,
+     "direction": 255,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 2,
+     "wave_height": 0.66,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 12.0,
+     "gust": 17.5,
+     "direction": 251,
+     "good": false,
+     "temperature": 2.4,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 9.1,
+     "gust": 14.8,
+     "direction": 256,
+     "good": false,
+     "temperature": 2.1,
+     "weather_code": 3,
+     "wave_height": 0.54,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 7.4,
+     "gust": 11.9,
+     "direction": 262,
+     "good": false,
+     "temperature": 1.8,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 6.2,
+     "gust": 9.7,
+     "direction": 267,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 5.6,
+     "gust": 8.7,
+     "direction": 287,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 5.2,
+     "gust": 8.6,
+     "direction": 308,
+     "good": false,
+     "temperature": 1.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 5.6,
+     "gust": 9.3,
+     "direction": 328,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.32,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 6.8,
+     "gust": 11.3,
+     "direction": 316,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 3,
+     "wave_height": 0.34,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 8.4,
+     "gust": 13.8,
+     "direction": 305,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 293,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 11.5,
+     "gust": 19.2,
+     "direction": 292,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 2,
+     "wave_height": 0.42,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 13.0,
+     "gust": 22.0,
+     "direction": 290,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 1,
+     "wave_height": 0.44,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 13.6,
+     "gust": 23.1,
+     "direction": 289,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 12.8,
+     "gust": 21.8,
+     "direction": 290,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 11.1,
+     "gust": 19.2,
+     "direction": 291,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 9.9,
+     "gust": 17.1,
+     "direction": 292,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 3,
+     "wave_height": 0.52,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 9.9,
+     "gust": 16.5,
+     "direction": 286,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 10.3,
+     "gust": 16.7,
+     "direction": 281,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 1,
+     "wave_height": 0.5,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 10.5,
+     "gust": 16.7,
+     "direction": 275,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 10.3,
+     "gust": 16.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 10.1,
+     "gust": 16.1,
+     "direction": 266,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 0,
+     "wave_height": 0.44,
+     "wave_period": 5.0
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 10.1,
+     "gust": 16.3,
+     "direction": 262,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 0,
+     "wave_height": 0.42,
+     "wave_period": 5.15
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 10.5,
+     "gust": 17.3,
+     "direction": 266,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 1,
+     "wave_height": 0.4,
+     "wave_period": 5.3
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 11.1,
+     "gust": 18.5,
+     "direction": 271,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 2,
+     "wave_height": 0.4,
+     "wave_period": 5.45
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T07:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T12:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T20:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T08:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T06:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T09:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T18:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:20",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T07:30",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:10",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T19:35",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:30",
+     "kind": "low"
+    }
+   ]
+  },
+  {
+   "id": "wicklow_harbour",
+   "name": "Wicklow Harbour",
+   "lat": 52.982,
+   "lon": -6.035,
+   "directions": [
+    280,
+    20
+   ],
+   "sheltered": false,
+   "tide_station": "Wicklow_MODELLED",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 9.9,
+     "gust": 14.6,
+     "direction": 224,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 1,
+     "wave_height": 0.52,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 9.9,
+     "gust": 15.0,
+     "direction": 210,
+     "good": false,
+     "temperature": 7.2,
+     "weather_code": 0,
+     "wave_height": 0.54,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 9.9,
+     "gust": 15.0,
+     "direction": 194,
+     "good": false,
+     "temperature": 7.6,
+     "weather_code": 1,
+     "wave_height": 0.56,
+     "wave_period": 3.55
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 12.4,
+     "gust": 18.9,
+     "direction": 198,
+     "good": false,
+     "temperature": 7.0,
+     "weather_code": 1,
+     "wave_height": 0.58,
+     "wave_period": 3.6
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 11.5,
+     "gust": 17.1,
+     "direction": 198,
+     "good": false,
+     "temperature": 7.6,
+     "weather_code": 2,
+     "wave_height": 0.6,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 10.9,
+     "gust": 16.1,
+     "direction": 198,
+     "good": false,
+     "temperature": 7.9,
+     "weather_code": 2,
+     "wave_height": 0.6,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 10.5,
+     "gust": 15.7,
+     "direction": 206,
+     "good": false,
+     "temperature": 7.5,
+     "weather_code": 2,
+     "wave_height": 0.62,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 9.3,
+     "gust": 14.2,
+     "direction": 214,
+     "good": false,
+     "temperature": 8.3,
+     "weather_code": 2,
+     "wave_height": 0.68,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 10.5,
+     "gust": 16.1,
+     "direction": 218,
+     "good": false,
+     "temperature": 8.1,
+     "weather_code": 1,
+     "wave_height": 0.72,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 13.0,
+     "gust": 19.8,
+     "direction": 212,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 3,
+     "wave_height": 0.78,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 15.0,
+     "gust": 22.5,
+     "direction": 208,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 14.4,
+     "gust": 22.4,
+     "direction": 220,
+     "good": false,
+     "temperature": 10.2,
+     "weather_code": 3,
+     "wave_height": 0.84,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 13.4,
+     "gust": 21.0,
+     "direction": 228,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 3,
+     "wave_height": 0.88,
+     "wave_period": 4.1
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 15.2,
+     "gust": 23.9,
+     "direction": 230,
+     "good": false,
+     "temperature": 11.4,
+     "weather_code": 3,
+     "wave_height": 0.98,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 15.4,
+     "gust": 24.1,
+     "direction": 224,
+     "good": false,
+     "temperature": 11.4,
+     "weather_code": 3,
+     "wave_height": 1.06,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 15.6,
+     "gust": 24.1,
+     "direction": 224,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 51,
+     "wave_height": 1.16,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 13.4,
+     "gust": 21.0,
+     "direction": 232,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 61,
+     "wave_height": 1.16,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 14.2,
+     "gust": 22.4,
+     "direction": 248,
+     "good": false,
+     "temperature": 10.1,
+     "weather_code": 3,
+     "wave_height": 1.16,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 13.2,
+     "gust": 21.0,
+     "direction": 256,
+     "good": false,
+     "temperature": 9.8,
+     "weather_code": 51,
+     "wave_height": 1.16,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 13.4,
+     "gust": 19.6,
+     "direction": 260,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 51,
+     "wave_height": 1.1,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 13.4,
+     "gust": 20.4,
+     "direction": 258,
+     "good": false,
+     "temperature": 8.0,
+     "weather_code": 0,
+     "wave_height": 1.04,
+     "wave_period": 4.75
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 6.8,
+     "gust": 5.8,
+     "direction": 226,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 1,
+     "wave_height": 0.98,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 6.8,
+     "gust": 9.9,
+     "direction": 234,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 2,
+     "wave_height": 0.92,
+     "wave_period": 4.65
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 5.8,
+     "gust": 9.9,
+     "direction": 198,
+     "good": false,
+     "temperature": 6.9,
+     "weather_code": 3,
+     "wave_height": 0.86,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 6.6,
+     "gust": 11.9,
+     "direction": 212,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 0,
+     "wave_height": 0.8,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 8.6,
+     "gust": 14.2,
+     "direction": 214,
+     "good": false,
+     "temperature": 6.2,
+     "weather_code": 2,
+     "wave_height": 0.8,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 9.1,
+     "gust": 15.4,
+     "direction": 228,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 10.5,
+     "gust": 15.9,
+     "direction": 228,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 10.3,
+     "gust": 13.8,
+     "direction": 220,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 9.5,
+     "gust": 13.8,
+     "direction": 226,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 1,
+     "wave_height": 0.84,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 12.2,
+     "gust": 16.7,
+     "direction": 222,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 2,
+     "wave_height": 0.86,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 11.3,
+     "gust": 16.3,
+     "direction": 224,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 2,
+     "wave_height": 0.88,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 12.4,
+     "gust": 19.2,
+     "direction": 208,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 3,
+     "wave_height": 0.92,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 10.3,
+     "gust": 20.8,
+     "direction": 226,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 51,
+     "wave_height": 0.94,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 12.6,
+     "gust": 17.9,
+     "direction": 226,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 2,
+     "wave_height": 0.98,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 14.4,
+     "gust": 20.6,
+     "direction": 238,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 13.4,
+     "gust": 21.0,
+     "direction": 238,
+     "good": false,
+     "temperature": 5.4,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 14.0,
+     "gust": 23.7,
+     "direction": 242,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 0,
+     "wave_height": 1.08,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 14.4,
+     "gust": 19.8,
+     "direction": 234,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 0,
+     "wave_height": 1.12,
+     "wave_period": 4.4
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 11.3,
+     "gust": 23.1,
+     "direction": 244,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 0,
+     "wave_height": 1.14,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 9.3,
+     "gust": 12.2,
+     "direction": 246,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 0,
+     "wave_height": 1.06,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 13.0,
+     "gust": 16.5,
+     "direction": 218,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 0,
+     "wave_height": 0.96,
+     "wave_period": 4.6
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 8.6,
+     "gust": 15.7,
+     "direction": 206,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 2,
+     "wave_height": 0.88,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 1.2,
+     "gust": 19.2,
+     "direction": 210,
+     "good": false,
+     "temperature": 3.3,
+     "weather_code": 2,
+     "wave_height": 0.8,
+     "wave_period": 4.8
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 7.2,
+     "gust": 14.4,
+     "direction": 218,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 3,
+     "wave_height": 0.74,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 5.6,
+     "gust": 18.3,
+     "direction": 246,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 3,
+     "wave_height": 0.66,
+     "wave_period": 4.9
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 12.6,
+     "gust": 19.0,
+     "direction": 248,
+     "good": false,
+     "temperature": 3.0,
+     "weather_code": 3,
+     "wave_height": 0.64,
+     "wave_period": 4.85
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 19.4,
+     "gust": 20.4,
+     "direction": 208,
+     "good": false,
+     "temperature": 3.8,
+     "weather_code": 3,
+     "wave_height": 0.6,
+     "wave_period": 4.7
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 15.0,
+     "gust": 26.8,
+     "direction": 276,
+     "good": false,
+     "temperature": 4.2,
+     "weather_code": 0,
+     "wave_height": 0.58,
+     "wave_period": 4.55
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 13.8,
+     "gust": 22.9,
+     "direction": 272,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 0,
+     "wave_height": 0.68,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 13.2,
+     "gust": 20.2,
+     "direction": 282,
+     "good": false,
+     "temperature": 3.9,
+     "weather_code": 2,
+     "wave_height": 0.78,
+     "wave_period": 3.9
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 11.5,
+     "gust": 22.4,
+     "direction": 278,
+     "good": false,
+     "temperature": 4.6,
+     "weather_code": 3,
+     "wave_height": 0.88,
+     "wave_period": 3.7
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 14.8,
+     "gust": 24.3,
+     "direction": 282,
+     "good": false,
+     "temperature": 4.3,
+     "weather_code": 2,
+     "wave_height": 0.96,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 16.9,
+     "gust": 27.0,
+     "direction": 284,
+     "good": false,
+     "temperature": 3.9,
+     "weather_code": 51,
+     "wave_height": 1.06,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 20.6,
+     "gust": 17.7,
+     "direction": 264,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 51,
+     "wave_height": 1.14,
+     "wave_period": 4.1
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 20.2,
+     "gust": 38.7,
+     "direction": 286,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 1.18,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 17.7,
+     "gust": 38.1,
+     "direction": 292,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 3,
+     "wave_height": 1.22,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 18.5,
+     "gust": 34.0,
+     "direction": 290,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 51,
+     "wave_height": 1.26,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 18.7,
+     "gust": 40.0,
+     "direction": 296,
+     "good": true,
+     "temperature": 4.7,
+     "weather_code": 3,
+     "wave_height": 1.24,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 17.7,
+     "gust": 34.2,
+     "direction": 288,
+     "good": true,
+     "temperature": 4.6,
+     "weather_code": 51,
+     "wave_height": 1.24,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 20.8,
+     "gust": 30.3,
+     "direction": 302,
+     "good": true,
+     "temperature": 4.9,
+     "weather_code": 51,
+     "wave_height": 1.22,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 13.4,
+     "gust": 32.7,
+     "direction": 292,
+     "good": true,
+     "temperature": 5.4,
+     "weather_code": 51,
+     "wave_height": 1.22,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 13.8,
+     "gust": 26.2,
+     "direction": 296,
+     "good": true,
+     "temperature": 5.7,
+     "weather_code": 3,
+     "wave_height": 1.24,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 12.8,
+     "gust": 24.5,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 1,
+     "wave_height": 1.24,
+     "wave_period": 4.3
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 14.4,
+     "gust": 25.5,
+     "direction": 288,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 0,
+     "wave_height": 1.12,
+     "wave_period": 4.25
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 12.2,
+     "gust": 12.2,
+     "direction": 262,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 0,
+     "wave_height": 1.02,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 14.2,
+     "gust": 15.7,
+     "direction": 266,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 0,
+     "wave_height": 0.9,
+     "wave_period": 4.15
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 14.4,
+     "gust": 18.7,
+     "direction": 251,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 0,
+     "wave_height": 0.92,
+     "wave_period": 4.05
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 10.5,
+     "gust": 21.5,
+     "direction": 259,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 0,
+     "wave_height": 0.92,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 11.7,
+     "gust": 21.1,
+     "direction": 259,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 0,
+     "wave_height": 0.94,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 11.0,
+     "gust": 21.6,
+     "direction": 262,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 1,
+     "wave_height": 0.84,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 10.4,
+     "gust": 19.2,
+     "direction": 259,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 1,
+     "wave_height": 0.76,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 10.2,
+     "gust": 16.5,
+     "direction": 256,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 2,
+     "wave_height": 0.66,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 8.0,
+     "gust": 13.0,
+     "direction": 259,
+     "good": false,
+     "temperature": 2.0,
+     "weather_code": 2,
+     "wave_height": 0.6,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 6.0,
+     "gust": 9.1,
+     "direction": 261,
+     "good": false,
+     "temperature": 1.5,
+     "weather_code": 3,
+     "wave_height": 0.56,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 4.7,
+     "gust": 6.8,
+     "direction": 264,
+     "good": false,
+     "temperature": 1.3,
+     "weather_code": 3,
+     "wave_height": 0.5,
+     "wave_period": 3.8
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 4.5,
+     "gust": 6.8,
+     "direction": 283,
+     "good": false,
+     "temperature": 1.6,
+     "weather_code": 3,
+     "wave_height": 0.46,
+     "wave_period": 3.95
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 5.1,
+     "gust": 8.2,
+     "direction": 302,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.4,
+     "wave_period": 4.1
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 5.8,
+     "gust": 9.9,
+     "direction": 321,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 4.1
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 7.0,
+     "gust": 12.1,
+     "direction": 311,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.4,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 8.7,
+     "gust": 14.8,
+     "direction": 301,
+     "good": false,
+     "temperature": 3.2,
+     "weather_code": 3,
+     "wave_height": 0.44,
+     "wave_period": 3.25
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 10.3,
+     "gust": 17.5,
+     "direction": 291,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 2.95
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 12.1,
+     "gust": 20.6,
+     "direction": 291,
+     "good": true,
+     "temperature": 4.0,
+     "weather_code": 2,
+     "wave_height": 0.5,
+     "wave_period": 3.0
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 14.0,
+     "gust": 23.7,
+     "direction": 290,
+     "good": true,
+     "temperature": 4.7,
+     "weather_code": 1,
+     "wave_height": 0.52,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 14.8,
+     "gust": 25.3,
+     "direction": 290,
+     "good": true,
+     "temperature": 5.2,
+     "weather_code": 0,
+     "wave_height": 0.54,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 14.0,
+     "gust": 23.9,
+     "direction": 292,
+     "good": true,
+     "temperature": 5.4,
+     "weather_code": 1,
+     "wave_height": 0.56,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 12.2,
+     "gust": 21.0,
+     "direction": 293,
+     "good": true,
+     "temperature": 5.3,
+     "weather_code": 2,
+     "wave_height": 0.6,
+     "wave_period": 3.65
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 10.9,
+     "gust": 18.7,
+     "direction": 295,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 3,
+     "wave_height": 0.62,
+     "wave_period": 3.75
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 10.5,
+     "gust": 18.1,
+     "direction": 289,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 2,
+     "wave_height": 0.62,
+     "wave_period": 3.85
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 10.7,
+     "gust": 18.1,
+     "direction": 284,
+     "good": false,
+     "temperature": 4.1,
+     "weather_code": 1,
+     "wave_height": 0.62,
+     "wave_period": 4.0
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 10.9,
+     "gust": 18.3,
+     "direction": 278,
+     "good": false,
+     "temperature": 3.7,
+     "weather_code": 0,
+     "wave_height": 0.62,
+     "wave_period": 4.1
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 10.9,
+     "gust": 18.3,
+     "direction": 276,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 0,
+     "wave_height": 0.58,
+     "wave_period": 4.2
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 11.1,
+     "gust": 18.7,
+     "direction": 275,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 0,
+     "wave_height": 0.56,
+     "wave_period": 4.35
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 11.3,
+     "gust": 19.0,
+     "direction": 273,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 0,
+     "wave_height": 0.52,
+     "wave_period": 4.45
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 11.9,
+     "gust": 20.0,
+     "direction": 276,
+     "good": false,
+     "temperature": 3.8,
+     "weather_code": 0,
+     "wave_height": 0.5,
+     "wave_period": 4.5
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 12.4,
+     "gust": 21.4,
+     "direction": 278,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 4.6
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:15",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T08:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T15:25",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T21:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:10",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T09:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T05:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T10:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T17:15",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:35",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T06:05",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:55",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T18:25",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:45",
+     "kind": "low"
+    }
+   ]
+  },
+  {
+   "id": "seapoint",
+   "name": "Seapoint",
+   "lat": 53.2972,
+   "lon": -6.1589,
+   "directions": [
+    260,
+    90
+   ],
+   "sheltered": true,
+   "tide_station": "Dublin_Port",
+   "hours": [
+    {
+     "time": "2026-12-29T00:00",
+     "wind": 14.4,
+     "gust": 18.5,
+     "direction": 248,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 2,
+     "wave_height": 0.34,
+     "wave_period": 2.55
+    },
+    {
+     "time": "2026-12-29T01:00",
+     "wind": 15.0,
+     "gust": 19.4,
+     "direction": 244,
+     "good": false,
+     "temperature": 8.8,
+     "weather_code": 2,
+     "wave_height": 0.34,
+     "wave_period": 2.6
+    },
+    {
+     "time": "2026-12-29T02:00",
+     "wind": 15.4,
+     "gust": 19.6,
+     "direction": 252,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 3,
+     "wave_height": 0.36,
+     "wave_period": 2.65
+    },
+    {
+     "time": "2026-12-29T03:00",
+     "wind": 18.7,
+     "gust": 24.5,
+     "direction": 260,
+     "good": false,
+     "temperature": 8.9,
+     "weather_code": 1,
+     "wave_height": 0.36,
+     "wave_period": 2.7
+    },
+    {
+     "time": "2026-12-29T04:00",
+     "wind": 17.3,
+     "gust": 22.7,
+     "direction": 256,
+     "good": false,
+     "temperature": 9.1,
+     "weather_code": 2,
+     "wave_height": 0.38,
+     "wave_period": 2.75
+    },
+    {
+     "time": "2026-12-29T05:00",
+     "wind": 12.4,
+     "gust": 15.7,
+     "direction": 244,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 0,
+     "wave_height": 0.38,
+     "wave_period": 2.8
+    },
+    {
+     "time": "2026-12-29T06:00",
+     "wind": 13.4,
+     "gust": 17.3,
+     "direction": 240,
+     "good": false,
+     "temperature": 9.4,
+     "weather_code": 0,
+     "wave_height": 0.4,
+     "wave_period": 2.85
+    },
+    {
+     "time": "2026-12-29T07:00",
+     "wind": 15.7,
+     "gust": 20.2,
+     "direction": 248,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 0,
+     "wave_height": 0.4,
+     "wave_period": 2.85
+    },
+    {
+     "time": "2026-12-29T08:00",
+     "wind": 15.7,
+     "gust": 20.2,
+     "direction": 242,
+     "good": false,
+     "temperature": 9.7,
+     "weather_code": 0,
+     "wave_height": 0.4,
+     "wave_period": 2.85
+    },
+    {
+     "time": "2026-12-29T09:00",
+     "wind": 16.7,
+     "gust": 21.6,
+     "direction": 232,
+     "good": false,
+     "temperature": 9.8,
+     "weather_code": 3,
+     "wave_height": 0.4,
+     "wave_period": 2.9
+    },
+    {
+     "time": "2026-12-29T10:00",
+     "wind": 12.6,
+     "gust": 16.3,
+     "direction": 226,
+     "good": false,
+     "temperature": 9.9,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 3.0
+    },
+    {
+     "time": "2026-12-29T11:00",
+     "wind": 17.7,
+     "gust": 23.5,
+     "direction": 278,
+     "good": true,
+     "temperature": 9.7,
+     "weather_code": 51,
+     "wave_height": 0.42,
+     "wave_period": 3.05
+    },
+    {
+     "time": "2026-12-29T12:00",
+     "wind": 20.2,
+     "gust": 27.0,
+     "direction": 258,
+     "good": false,
+     "temperature": 10.3,
+     "weather_code": 3,
+     "wave_height": 0.44,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-29T13:00",
+     "wind": 18.7,
+     "gust": 24.5,
+     "direction": 254,
+     "good": false,
+     "temperature": 10.7,
+     "weather_code": 3,
+     "wave_height": 0.48,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-29T14:00",
+     "wind": 22.9,
+     "gust": 30.7,
+     "direction": 256,
+     "good": false,
+     "temperature": 10.9,
+     "weather_code": 51,
+     "wave_height": 0.54,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-29T15:00",
+     "wind": 22.2,
+     "gust": 29.7,
+     "direction": 252,
+     "good": false,
+     "temperature": 10.8,
+     "weather_code": 53,
+     "wave_height": 0.58,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-29T16:00",
+     "wind": 21.2,
+     "gust": 28.4,
+     "direction": 248,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 51,
+     "wave_height": 0.62,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-29T17:00",
+     "wind": 21.2,
+     "gust": 28.4,
+     "direction": 262,
+     "good": false,
+     "temperature": 10.6,
+     "weather_code": 51,
+     "wave_height": 0.66,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-29T18:00",
+     "wind": 18.7,
+     "gust": 24.9,
+     "direction": 264,
+     "good": false,
+     "temperature": 9.8,
+     "weather_code": 51,
+     "wave_height": 0.7,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-29T19:00",
+     "wind": 20.6,
+     "gust": 27.8,
+     "direction": 260,
+     "good": false,
+     "temperature": 9.3,
+     "weather_code": 51,
+     "wave_height": 0.68,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2026-12-29T20:00",
+     "wind": 26.0,
+     "gust": 33.4,
+     "direction": 268,
+     "good": false,
+     "temperature": 9.0,
+     "weather_code": 2,
+     "wave_height": 0.64,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2026-12-29T21:00",
+     "wind": 19.2,
+     "gust": 18.3,
+     "direction": 272,
+     "good": false,
+     "temperature": 8.7,
+     "weather_code": 3,
+     "wave_height": 0.62,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2026-12-29T22:00",
+     "wind": 11.9,
+     "gust": 10.5,
+     "direction": 254,
+     "good": false,
+     "temperature": 8.4,
+     "weather_code": 3,
+     "wave_height": 0.56,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2026-12-29T23:00",
+     "wind": 14.2,
+     "gust": 17.3,
+     "direction": 242,
+     "good": false,
+     "temperature": 8.0,
+     "weather_code": 51,
+     "wave_height": 0.52,
+     "wave_period": 3.5
+    },
+    {
+     "time": "2026-12-30T00:00",
+     "wind": 13.8,
+     "gust": 17.7,
+     "direction": 244,
+     "good": false,
+     "temperature": 7.9,
+     "weather_code": 2,
+     "wave_height": 0.46,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-30T01:00",
+     "wind": 12.6,
+     "gust": 16.1,
+     "direction": 236,
+     "good": false,
+     "temperature": 7.6,
+     "weather_code": 51,
+     "wave_height": 0.44,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T02:00",
+     "wind": 15.2,
+     "gust": 18.7,
+     "direction": 236,
+     "good": false,
+     "temperature": 7.6,
+     "weather_code": 2,
+     "wave_height": 0.44,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-30T03:00",
+     "wind": 14.4,
+     "gust": 20.2,
+     "direction": 248,
+     "good": false,
+     "temperature": 7.1,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-30T04:00",
+     "wind": 21.4,
+     "gust": 22.9,
+     "direction": 244,
+     "good": false,
+     "temperature": 7.0,
+     "weather_code": 3,
+     "wave_height": 0.44,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T05:00",
+     "wind": 13.4,
+     "gust": 18.1,
+     "direction": 244,
+     "good": false,
+     "temperature": 6.5,
+     "weather_code": 51,
+     "wave_height": 0.44,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T06:00",
+     "wind": 13.6,
+     "gust": 24.3,
+     "direction": 248,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 1,
+     "wave_height": 0.46,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T07:00",
+     "wind": 15.0,
+     "gust": 15.4,
+     "direction": 222,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 0,
+     "wave_height": 0.5,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T08:00",
+     "wind": 15.9,
+     "gust": 19.4,
+     "direction": 230,
+     "good": false,
+     "temperature": 6.3,
+     "weather_code": 51,
+     "wave_height": 0.52,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T09:00",
+     "wind": 15.0,
+     "gust": 16.9,
+     "direction": 218,
+     "good": false,
+     "temperature": 6.1,
+     "weather_code": 1,
+     "wave_height": 0.56,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T10:00",
+     "wind": 14.6,
+     "gust": 20.4,
+     "direction": 226,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 51,
+     "wave_height": 0.58,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-30T11:00",
+     "wind": 12.6,
+     "gust": 15.7,
+     "direction": 252,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 51,
+     "wave_height": 0.62,
+     "wave_period": 3.25
+    },
+    {
+     "time": "2026-12-30T12:00",
+     "wind": 16.5,
+     "gust": 21.2,
+     "direction": 238,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 0,
+     "wave_height": 0.64,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-30T13:00",
+     "wind": 17.3,
+     "gust": 25.1,
+     "direction": 246,
+     "good": false,
+     "temperature": 6.2,
+     "weather_code": 0,
+     "wave_height": 0.66,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T14:00",
+     "wind": 21.4,
+     "gust": 27.2,
+     "direction": 252,
+     "good": false,
+     "temperature": 6.0,
+     "weather_code": 2,
+     "wave_height": 0.68,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T15:00",
+     "wind": 19.8,
+     "gust": 20.0,
+     "direction": 250,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 1,
+     "wave_height": 0.7,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T16:00",
+     "wind": 14.8,
+     "gust": 22.0,
+     "direction": 248,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 2,
+     "wave_height": 0.68,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T17:00",
+     "wind": 14.6,
+     "gust": 23.7,
+     "direction": 258,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 1,
+     "wave_height": 0.64,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T18:00",
+     "wind": 20.2,
+     "gust": 20.0,
+     "direction": 252,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 0,
+     "wave_height": 0.62,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-30T19:00",
+     "wind": 24.1,
+     "gust": 27.2,
+     "direction": 250,
+     "good": false,
+     "temperature": 5.2,
+     "weather_code": 2,
+     "wave_height": 0.6,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-30T20:00",
+     "wind": 22.4,
+     "gust": 33.0,
+     "direction": 250,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 0,
+     "wave_height": 0.56,
+     "wave_period": 3.25
+    },
+    {
+     "time": "2026-12-30T21:00",
+     "wind": 22.7,
+     "gust": 28.8,
+     "direction": 248,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 3,
+     "wave_height": 0.54,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "wind": 23.7,
+     "gust": 34.2,
+     "direction": 254,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 3,
+     "wave_height": 0.56,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-30T23:00",
+     "wind": 22.5,
+     "gust": 30.7,
+     "direction": 262,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 51,
+     "wave_height": 0.6,
+     "wave_period": 3.1
+    },
+    {
+     "time": "2026-12-31T00:00",
+     "wind": 21.2,
+     "gust": 29.5,
+     "direction": 270,
+     "good": false,
+     "temperature": 5.5,
+     "weather_code": 2,
+     "wave_height": 0.62,
+     "wave_period": 3.1
+    },
+    {
+     "time": "2026-12-31T01:00",
+     "wind": 21.0,
+     "gust": 25.5,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 51,
+     "wave_height": 0.66,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-31T02:00",
+     "wind": 20.2,
+     "gust": 24.9,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 3,
+     "wave_height": 0.68,
+     "wave_period": 3.2
+    },
+    {
+     "time": "2026-12-31T03:00",
+     "wind": 15.2,
+     "gust": 35.2,
+     "direction": 278,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 51,
+     "wave_height": 0.72,
+     "wave_period": 3.25
+    },
+    {
+     "time": "2026-12-31T04:00",
+     "wind": 18.1,
+     "gust": 29.7,
+     "direction": 272,
+     "good": false,
+     "temperature": 5.0,
+     "weather_code": 51,
+     "wave_height": 0.74,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-31T05:00",
+     "wind": 17.3,
+     "gust": 32.3,
+     "direction": 270,
+     "good": false,
+     "temperature": 4.7,
+     "weather_code": 51,
+     "wave_height": 0.76,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-31T06:00",
+     "wind": 26.2,
+     "gust": 32.5,
+     "direction": 268,
+     "good": false,
+     "temperature": 5.3,
+     "weather_code": 51,
+     "wave_height": 0.78,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-31T07:00",
+     "wind": 27.0,
+     "gust": 40.6,
+     "direction": 276,
+     "good": false,
+     "temperature": 5.7,
+     "weather_code": 53,
+     "wave_height": 0.8,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-31T08:00",
+     "wind": 24.1,
+     "gust": 38.5,
+     "direction": 276,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 61,
+     "wave_height": 0.82,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2026-12-31T09:00",
+     "wind": 29.4,
+     "gust": 37.7,
+     "direction": 274,
+     "good": false,
+     "temperature": 5.8,
+     "weather_code": 53,
+     "wave_height": 0.84,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2026-12-31T10:00",
+     "wind": 23.5,
+     "gust": 35.6,
+     "direction": 278,
+     "good": true,
+     "temperature": 5.1,
+     "weather_code": 61,
+     "wave_height": 0.84,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2026-12-31T11:00",
+     "wind": 27.4,
+     "gust": 39.7,
+     "direction": 278,
+     "good": true,
+     "temperature": 5.4,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T12:00",
+     "wind": 26.0,
+     "gust": 36.9,
+     "direction": 282,
+     "good": true,
+     "temperature": 6.1,
+     "weather_code": 51,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T13:00",
+     "wind": 22.9,
+     "gust": 29.7,
+     "direction": 278,
+     "good": true,
+     "temperature": 6.4,
+     "weather_code": 51,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T14:00",
+     "wind": 22.2,
+     "gust": 27.8,
+     "direction": 276,
+     "good": true,
+     "temperature": 6.5,
+     "weather_code": 3,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T15:00",
+     "wind": 24.9,
+     "gust": 37.9,
+     "direction": 282,
+     "good": false,
+     "temperature": 6.4,
+     "weather_code": 0,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T16:00",
+     "wind": 23.7,
+     "gust": 30.1,
+     "direction": 284,
+     "good": false,
+     "temperature": 5.9,
+     "weather_code": 0,
+     "wave_height": 0.82,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T17:00",
+     "wind": 23.5,
+     "gust": 27.4,
+     "direction": 278,
+     "good": false,
+     "temperature": 5.6,
+     "weather_code": 0,
+     "wave_height": 0.8,
+     "wave_period": 3.45
+    },
+    {
+     "time": "2026-12-31T18:00",
+     "wind": 18.3,
+     "gust": 27.4,
+     "direction": 278,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 51,
+     "wave_height": 0.8,
+     "wave_period": 3.4
+    },
+    {
+     "time": "2026-12-31T19:00",
+     "wind": 20.6,
+     "gust": 27.5,
+     "direction": 269,
+     "good": false,
+     "temperature": 4.9,
+     "weather_code": 0,
+     "wave_height": 0.76,
+     "wave_period": 3.35
+    },
+    {
+     "time": "2026-12-31T20:00",
+     "wind": 21.8,
+     "gust": 25.7,
+     "direction": 263,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 2,
+     "wave_height": 0.72,
+     "wave_period": 3.3
+    },
+    {
+     "time": "2026-12-31T21:00",
+     "wind": 19.0,
+     "gust": 24.6,
+     "direction": 258,
+     "good": false,
+     "temperature": 4.5,
+     "weather_code": 0,
+     "wave_height": 0.68,
+     "wave_period": 3.25
+    },
+    {
+     "time": "2026-12-31T22:00",
+     "wind": 17.8,
+     "gust": 23.7,
+     "direction": 253,
+     "good": false,
+     "temperature": 4.0,
+     "weather_code": 1,
+     "wave_height": 0.62,
+     "wave_period": 3.15
+    },
+    {
+     "time": "2026-12-31T23:00",
+     "wind": 15.4,
+     "gust": 22.7,
+     "direction": 251,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 2,
+     "wave_height": 0.58,
+     "wave_period": 3.05
+    },
+    {
+     "time": "2027-01-01T00:00",
+     "wind": 13.9,
+     "gust": 21.2,
+     "direction": 249,
+     "good": false,
+     "temperature": 3.1,
+     "weather_code": 2,
+     "wave_height": 0.52,
+     "wave_period": 3.0
+    },
+    {
+     "time": "2027-01-01T01:00",
+     "wind": 11.5,
+     "gust": 18.7,
+     "direction": 248,
+     "good": false,
+     "temperature": 2.9,
+     "weather_code": 3,
+     "wave_height": 0.44,
+     "wave_period": 2.95
+    },
+    {
+     "time": "2027-01-01T02:00",
+     "wind": 9.7,
+     "gust": 15.6,
+     "direction": 247,
+     "good": false,
+     "temperature": 2.8,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 2.95
+    },
+    {
+     "time": "2027-01-01T03:00",
+     "wind": 8.4,
+     "gust": 13.4,
+     "direction": 246,
+     "good": false,
+     "temperature": 2.7,
+     "weather_code": 3,
+     "wave_height": 0.3,
+     "wave_period": 2.95
+    },
+    {
+     "time": "2027-01-01T04:00",
+     "wind": 8.0,
+     "gust": 12.8,
+     "direction": 255,
+     "good": false,
+     "temperature": 2.5,
+     "weather_code": 3,
+     "wave_height": 0.24,
+     "wave_period": 3.0
+    },
+    {
+     "time": "2027-01-01T05:00",
+     "wind": 8.2,
+     "gust": 12.8,
+     "direction": 263,
+     "good": false,
+     "temperature": 2.4,
+     "weather_code": 3,
+     "wave_height": 0.2,
+     "wave_period": 3.05
+    },
+    {
+     "time": "2027-01-01T06:00",
+     "wind": 8.6,
+     "gust": 13.4,
+     "direction": 272,
+     "good": false,
+     "temperature": 2.2,
+     "weather_code": 3,
+     "wave_height": 0.14,
+     "wave_period": 3.0
+    },
+    {
+     "time": "2027-01-01T07:00",
+     "wind": 8.9,
+     "gust": 14.0,
+     "direction": 273,
+     "good": false,
+     "temperature": 1.9,
+     "weather_code": 2,
+     "wave_height": 0.18,
+     "wave_period": 2.75
+    },
+    {
+     "time": "2027-01-01T08:00",
+     "wind": 9.7,
+     "gust": 15.0,
+     "direction": 274,
+     "good": false,
+     "temperature": 1.6,
+     "weather_code": 1,
+     "wave_height": 0.2,
+     "wave_period": 2.4
+    },
+    {
+     "time": "2027-01-01T09:00",
+     "wind": 10.3,
+     "gust": 16.1,
+     "direction": 275,
+     "good": false,
+     "temperature": 1.7,
+     "weather_code": 0,
+     "wave_height": 0.24,
+     "wave_period": 2.2
+    },
+    {
+     "time": "2027-01-01T10:00",
+     "wind": 11.1,
+     "gust": 17.5,
+     "direction": 277,
+     "good": true,
+     "temperature": 2.4,
+     "weather_code": 1,
+     "wave_height": 0.28,
+     "wave_period": 2.2
+    },
+    {
+     "time": "2027-01-01T11:00",
+     "wind": 11.9,
+     "gust": 19.2,
+     "direction": 278,
+     "good": true,
+     "temperature": 3.4,
+     "weather_code": 2,
+     "wave_height": 0.34,
+     "wave_period": 2.3
+    },
+    {
+     "time": "2027-01-01T12:00",
+     "wind": 12.4,
+     "gust": 20.2,
+     "direction": 280,
+     "good": true,
+     "temperature": 4.3,
+     "weather_code": 3,
+     "wave_height": 0.38,
+     "wave_period": 2.45
+    },
+    {
+     "time": "2027-01-01T13:00",
+     "wind": 12.4,
+     "gust": 20.2,
+     "direction": 281,
+     "good": true,
+     "temperature": 4.8,
+     "weather_code": 3,
+     "wave_height": 0.42,
+     "wave_period": 2.55
+    },
+    {
+     "time": "2027-01-01T14:00",
+     "wind": 12.1,
+     "gust": 19.8,
+     "direction": 281,
+     "good": true,
+     "temperature": 5.1,
+     "weather_code": 3,
+     "wave_height": 0.44,
+     "wave_period": 2.7
+    },
+    {
+     "time": "2027-01-01T15:00",
+     "wind": 11.9,
+     "gust": 19.4,
+     "direction": 282,
+     "good": false,
+     "temperature": 5.1,
+     "weather_code": 2,
+     "wave_height": 0.48,
+     "wave_period": 2.8
+    },
+    {
+     "time": "2027-01-01T16:00",
+     "wind": 11.9,
+     "gust": 19.4,
+     "direction": 277,
+     "good": false,
+     "temperature": 4.8,
+     "weather_code": 1,
+     "wave_height": 0.48,
+     "wave_period": 2.85
+    },
+    {
+     "time": "2027-01-01T17:00",
+     "wind": 12.1,
+     "gust": 19.6,
+     "direction": 272,
+     "good": false,
+     "temperature": 4.3,
+     "weather_code": 1,
+     "wave_height": 0.48,
+     "wave_period": 2.9
+    },
+    {
+     "time": "2027-01-01T18:00",
+     "wind": 12.2,
+     "gust": 19.6,
+     "direction": 267,
+     "good": false,
+     "temperature": 3.8,
+     "weather_code": 0,
+     "wave_height": 0.48,
+     "wave_period": 2.9
+    },
+    {
+     "time": "2027-01-01T19:00",
+     "wind": 12.2,
+     "gust": 19.4,
+     "direction": 266,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 0,
+     "wave_height": 0.46,
+     "wave_period": 2.9
+    },
+    {
+     "time": "2027-01-01T20:00",
+     "wind": 12.1,
+     "gust": 19.0,
+     "direction": 265,
+     "good": false,
+     "temperature": 3.6,
+     "weather_code": 0,
+     "wave_height": 0.44,
+     "wave_period": 2.9
+    },
+    {
+     "time": "2027-01-01T21:00",
+     "wind": 11.9,
+     "gust": 18.7,
+     "direction": 264,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 0,
+     "wave_height": 0.42,
+     "wave_period": 2.85
+    },
+    {
+     "time": "2027-01-01T22:00",
+     "wind": 11.9,
+     "gust": 18.5,
+     "direction": 264,
+     "good": false,
+     "temperature": 3.5,
+     "weather_code": 0,
+     "wave_height": 0.4,
+     "wave_period": 2.8
+    },
+    {
+     "time": "2027-01-01T23:00",
+     "wind": 11.7,
+     "gust": 18.5,
+     "direction": 265,
+     "good": false,
+     "temperature": 3.4,
+     "weather_code": 0,
+     "wave_height": 0.38,
+     "wave_period": 2.8
+    }
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T08:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T15:35",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T21:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T09:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:35",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T05:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T10:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T17:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:35",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T06:25",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:55",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T18:45",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:45",
+     "kind": "low"
+    }
+   ]
+  }
+ ],
+ "tide_stations": {
+  "Arklow": {
+   "name": "Arklow",
+   "levels": [
+    [
+     "2026-12-28T21:00",
+     0.49
+    ],
+    [
+     "2026-12-28T21:30",
+     0.62
+    ],
+    [
+     "2026-12-28T22:00",
+     0.74
+    ],
+    [
+     "2026-12-28T22:30",
+     0.84
+    ],
+    [
+     "2026-12-28T23:00",
+     0.91
+    ],
+    [
+     "2026-12-28T23:30",
+     0.95
+    ],
+    [
+     "2026-12-29T00:00",
+     0.95
+    ],
+    [
+     "2026-12-29T00:30",
+     0.93
+    ],
+    [
+     "2026-12-29T01:00",
+     0.91
+    ],
+    [
+     "2026-12-29T01:30",
+     0.91
+    ],
+    [
+     "2026-12-29T02:00",
+     0.93
+    ],
+    [
+     "2026-12-29T02:30",
+     0.96
+    ],
+    [
+     "2026-12-29T03:00",
+     0.99
+    ],
+    [
+     "2026-12-29T03:30",
+     1.01
+    ],
+    [
+     "2026-12-29T04:00",
+     1.01
+    ],
+    [
+     "2026-12-29T04:30",
+     0.98
+    ],
+    [
+     "2026-12-29T05:00",
+     0.92
+    ],
+    [
+     "2026-12-29T05:30",
+     0.83
+    ],
+    [
+     "2026-12-29T06:00",
+     0.74
+    ],
+    [
+     "2026-12-29T06:30",
+     0.66
+    ],
+    [
+     "2026-12-29T07:00",
+     0.6
+    ],
+    [
+     "2026-12-29T07:30",
+     0.58
+    ],
+    [
+     "2026-12-29T08:00",
+     0.6
+    ],
+    [
+     "2026-12-29T08:30",
+     0.66
+    ],
+    [
+     "2026-12-29T09:00",
+     0.77
+    ],
+    [
+     "2026-12-29T09:30",
+     0.9
+    ],
+    [
+     "2026-12-29T10:00",
+     1.04
+    ],
+    [
+     "2026-12-29T10:30",
+     1.18
+    ],
+    [
+     "2026-12-29T11:00",
+     1.28
+    ],
+    [
+     "2026-12-29T11:30",
+     1.35
+    ],
+    [
+     "2026-12-29T12:00",
+     1.37
+    ],
+    [
+     "2026-12-29T12:30",
+     1.37
+    ],
+    [
+     "2026-12-29T13:00",
+     1.34
+    ],
+    [
+     "2026-12-29T13:30",
+     1.32
+    ],
+    [
+     "2026-12-29T14:00",
+     1.31
+    ],
+    [
+     "2026-12-29T14:30",
+     1.31
+    ],
+    [
+     "2026-12-29T15:00",
+     1.33
+    ],
+    [
+     "2026-12-29T15:30",
+     1.33
+    ],
+    [
+     "2026-12-29T16:00",
+     1.32
+    ],
+    [
+     "2026-12-29T16:30",
+     1.28
+    ],
+    [
+     "2026-12-29T17:00",
+     1.21
+    ],
+    [
+     "2026-12-29T17:30",
+     1.11
+    ],
+    [
+     "2026-12-29T18:00",
+     0.98
+    ],
+    [
+     "2026-12-29T18:30",
+     0.84
+    ],
+    [
+     "2026-12-29T19:00",
+     0.7
+    ],
+    [
+     "2026-12-29T19:30",
+     0.58
+    ],
+    [
+     "2026-12-29T20:00",
+     0.49
+    ],
+    [
+     "2026-12-29T20:30",
+     0.45
+    ],
+    [
+     "2026-12-29T21:00",
+     0.45
+    ],
+    [
+     "2026-12-29T21:30",
+     0.48
+    ],
+    [
+     "2026-12-29T22:00",
+     0.55
+    ],
+    [
+     "2026-12-29T22:30",
+     0.64
+    ],
+    [
+     "2026-12-29T23:00",
+     0.72
+    ],
+    [
+     "2026-12-29T23:30",
+     0.78
+    ],
+    [
+     "2026-12-30T00:00",
+     0.82
+    ],
+    [
+     "2026-12-30T00:30",
+     0.83
+    ],
+    [
+     "2026-12-30T01:00",
+     0.82
+    ],
+    [
+     "2026-12-30T01:30",
+     0.81
+    ],
+    [
+     "2026-12-30T02:00",
+     0.81
+    ],
+    [
+     "2026-12-30T02:30",
+     0.82
+    ],
+    [
+     "2026-12-30T03:00",
+     0.85
+    ],
+    [
+     "2026-12-30T03:30",
+     0.9
+    ],
+    [
+     "2026-12-30T04:00",
+     0.95
+    ],
+    [
+     "2026-12-30T04:30",
+     0.98
+    ],
+    [
+     "2026-12-30T05:00",
+     1.0
+    ],
+    [
+     "2026-12-30T05:30",
+     0.98
+    ],
+    [
+     "2026-12-30T06:00",
+     0.94
+    ],
+    [
+     "2026-12-30T06:30",
+     0.88
+    ],
+    [
+     "2026-12-30T07:00",
+     0.81
+    ],
+    [
+     "2026-12-30T07:30",
+     0.75
+    ],
+    [
+     "2026-12-30T08:00",
+     0.7
+    ],
+    [
+     "2026-12-30T08:30",
+     0.68
+    ],
+    [
+     "2026-12-30T09:00",
+     0.7
+    ],
+    [
+     "2026-12-30T09:30",
+     0.75
+    ],
+    [
+     "2026-12-30T10:00",
+     0.82
+    ],
+    [
+     "2026-12-30T10:30",
+     0.92
+    ],
+    [
+     "2026-12-30T11:00",
+     1.02
+    ],
+    [
+     "2026-12-30T11:30",
+     1.11
+    ],
+    [
+     "2026-12-30T12:00",
+     1.18
+    ],
+    [
+     "2026-12-30T12:30",
+     1.22
+    ],
+    [
+     "2026-12-30T13:00",
+     1.23
+    ],
+    [
+     "2026-12-30T13:30",
+     1.22
+    ],
+    [
+     "2026-12-30T14:00",
+     1.2
+    ],
+    [
+     "2026-12-30T14:30",
+     1.19
+    ],
+    [
+     "2026-12-30T15:00",
+     1.19
+    ],
+    [
+     "2026-12-30T15:30",
+     1.22
+    ],
+    [
+     "2026-12-30T16:00",
+     1.25
+    ],
+    [
+     "2026-12-30T16:30",
+     1.27
+    ],
+    [
+     "2026-12-30T17:00",
+     1.28
+    ],
+    [
+     "2026-12-30T17:30",
+     1.27
+    ],
+    [
+     "2026-12-30T18:00",
+     1.22
+    ],
+    [
+     "2026-12-30T18:30",
+     1.14
+    ],
+    [
+     "2026-12-30T19:00",
+     1.04
+    ],
+    [
+     "2026-12-30T19:30",
+     0.93
+    ],
+    [
+     "2026-12-30T20:00",
+     0.81
+    ],
+    [
+     "2026-12-30T20:30",
+     0.7
+    ],
+    [
+     "2026-12-30T21:00",
+     0.62
+    ],
+    [
+     "2026-12-30T21:30",
+     0.57
+    ],
+    [
+     "2026-12-30T22:00",
+     0.55
+    ],
+    [
+     "2026-12-30T22:30",
+     0.57
+    ],
+    [
+     "2026-12-30T23:00",
+     0.61
+    ],
+    [
+     "2026-12-30T23:30",
+     0.65
+    ],
+    [
+     "2026-12-31T00:00",
+     0.7
+    ],
+    [
+     "2026-12-31T00:30",
+     0.73
+    ],
+    [
+     "2026-12-31T01:00",
+     0.75
+    ],
+    [
+     "2026-12-31T01:30",
+     0.75
+    ],
+    [
+     "2026-12-31T02:00",
+     0.75
+    ],
+    [
+     "2026-12-31T02:30",
+     0.74
+    ],
+    [
+     "2026-12-31T03:00",
+     0.75
+    ],
+    [
+     "2026-12-31T03:30",
+     0.77
+    ],
+    [
+     "2026-12-31T04:00",
+     0.82
+    ],
+    [
+     "2026-12-31T04:30",
+     0.88
+    ],
+    [
+     "2026-12-31T05:00",
+     0.94
+    ],
+    [
+     "2026-12-31T05:30",
+     0.98
+    ],
+    [
+     "2026-12-31T06:00",
+     1.01
+    ],
+    [
+     "2026-12-31T06:30",
+     1.02
+    ],
+    [
+     "2026-12-31T07:00",
+     0.99
+    ],
+    [
+     "2026-12-31T07:30",
+     0.95
+    ],
+    [
+     "2026-12-31T08:00",
+     0.9
+    ],
+    [
+     "2026-12-31T08:30",
+     0.84
+    ],
+    [
+     "2026-12-31T09:00",
+     0.8
+    ],
+    [
+     "2026-12-31T09:30",
+     0.78
+    ],
+    [
+     "2026-12-31T10:00",
+     0.78
+    ],
+    [
+     "2026-12-31T10:30",
+     0.8
+    ],
+    [
+     "2026-12-31T11:00",
+     0.85
+    ],
+    [
+     "2026-12-31T11:30",
+     0.91
+    ],
+    [
+     "2026-12-31T12:00",
+     0.97
+    ],
+    [
+     "2026-12-31T12:30",
+     1.03
+    ],
+    [
+     "2026-12-31T13:00",
+     1.07
+    ],
+    [
+     "2026-12-31T13:30",
+     1.09
+    ],
+    [
+     "2026-12-31T14:00",
+     1.09
+    ],
+    [
+     "2026-12-31T14:30",
+     1.08
+    ],
+    [
+     "2026-12-31T15:00",
+     1.07
+    ],
+    [
+     "2026-12-31T15:30",
+     1.07
+    ],
+    [
+     "2026-12-31T16:00",
+     1.09
+    ],
+    [
+     "2026-12-31T16:30",
+     1.12
+    ],
+    [
+     "2026-12-31T17:00",
+     1.17
+    ],
+    [
+     "2026-12-31T17:30",
+     1.21
+    ],
+    [
+     "2026-12-31T18:00",
+     1.24
+    ],
+    [
+     "2026-12-31T18:30",
+     1.25
+    ],
+    [
+     "2026-12-31T19:00",
+     1.22
+    ],
+    [
+     "2026-12-31T19:30",
+     1.17
+    ],
+    [
+     "2026-12-31T20:00",
+     1.09
+    ],
+    [
+     "2026-12-31T20:30",
+     1.0
+    ],
+    [
+     "2026-12-31T21:00",
+     0.89
+    ],
+    [
+     "2026-12-31T21:30",
+     0.8
+    ],
+    [
+     "2026-12-31T22:00",
+     0.72
+    ],
+    [
+     "2026-12-31T22:30",
+     0.66
+    ],
+    [
+     "2026-12-31T23:00",
+     0.63
+    ],
+    [
+     "2026-12-31T23:30",
+     0.63
+    ],
+    [
+     "2027-01-01T00:00",
+     0.64
+    ],
+    [
+     "2027-01-01T00:30",
+     0.67
+    ],
+    [
+     "2027-01-01T01:00",
+     0.7
+    ],
+    [
+     "2027-01-01T01:30",
+     0.72
+    ],
+    [
+     "2027-01-01T02:00",
+     0.73
+    ],
+    [
+     "2027-01-01T02:30",
+     0.73
+    ],
+    [
+     "2027-01-01T03:00",
+     0.73
+    ],
+    [
+     "2027-01-01T03:30",
+     0.73
+    ],
+    [
+     "2027-01-01T04:00",
+     0.75
+    ],
+    [
+     "2027-01-01T04:30",
+     0.78
+    ],
+    [
+     "2027-01-01T05:00",
+     0.83
+    ],
+    [
+     "2027-01-01T05:30",
+     0.89
+    ],
+    [
+     "2027-01-01T06:00",
+     0.96
+    ],
+    [
+     "2027-01-01T06:30",
+     1.02
+    ],
+    [
+     "2027-01-01T07:00",
+     1.06
+    ],
+    [
+     "2027-01-01T07:30",
+     1.07
+    ],
+    [
+     "2027-01-01T08:00",
+     1.06
+    ],
+    [
+     "2027-01-01T08:30",
+     1.03
+    ],
+    [
+     "2027-01-01T09:00",
+     0.98
+    ],
+    [
+     "2027-01-01T09:30",
+     0.93
+    ],
+    [
+     "2027-01-01T10:00",
+     0.88
+    ],
+    [
+     "2027-01-01T10:30",
+     0.84
+    ],
+    [
+     "2027-01-01T11:00",
+     0.83
+    ],
+    [
+     "2027-01-01T11:30",
+     0.83
+    ],
+    [
+     "2027-01-01T12:00",
+     0.85
+    ],
+    [
+     "2027-01-01T12:30",
+     0.88
+    ],
+    [
+     "2027-01-01T13:00",
+     0.92
+    ],
+    [
+     "2027-01-01T13:30",
+     0.96
+    ],
+    [
+     "2027-01-01T14:00",
+     0.98
+    ],
+    [
+     "2027-01-01T14:30",
+     1.0
+    ],
+    [
+     "2027-01-01T15:00",
+     0.99
+    ],
+    [
+     "2027-01-01T15:30",
+     0.98
+    ],
+    [
+     "2027-01-01T16:00",
+     0.98
+    ],
+    [
+     "2027-01-01T16:30",
+     0.98
+    ],
+    [
+     "2027-01-01T17:00",
+     1.01
+    ],
+    [
+     "2027-01-01T17:30",
+     1.05
+    ],
+    [
+     "2027-01-01T18:00",
+     1.11
+    ],
+    [
+     "2027-01-01T18:30",
+     1.16
+    ],
+    [
+     "2027-01-01T19:00",
+     1.2
+    ],
+    [
+     "2027-01-01T19:30",
+     1.22
+    ],
+    [
+     "2027-01-01T20:00",
+     1.21
+    ],
+    [
+     "2027-01-01T20:30",
+     1.18
+    ],
+    [
+     "2027-01-01T21:00",
+     1.11
+    ],
+    [
+     "2027-01-01T21:30",
+     1.02
+    ],
+    [
+     "2027-01-01T22:00",
+     0.93
+    ],
+    [
+     "2027-01-01T22:30",
+     0.84
+    ],
+    [
+     "2027-01-01T23:00",
+     0.77
+    ],
+    [
+     "2027-01-01T23:30",
+     0.71
+    ],
+    [
+     "2027-01-02T00:00",
+     0.68
+    ],
+    [
+     "2027-01-02T00:30",
+     0.67
+    ],
+    [
+     "2027-01-02T01:00",
+     0.68
+    ],
+    [
+     "2027-01-02T01:30",
+     0.7
+    ],
+    [
+     "2027-01-02T02:00",
+     0.72
+    ],
+    [
+     "2027-01-02T02:30",
+     0.75
+    ],
+    [
+     "2027-01-02T03:00",
+     0.76
+    ]
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T07:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T12:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T20:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T08:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:55",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:00",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T06:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T09:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T18:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:20",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T07:30",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:10",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T19:35",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:30",
+     "kind": "low"
+    }
+   ]
+  },
+  "Dublin_Port": {
+   "name": "Dublin Port",
+   "levels": [
+    [
+     "2026-12-28T21:00",
+     0.63
+    ],
+    [
+     "2026-12-28T21:30",
+     0.8
+    ],
+    [
+     "2026-12-28T22:00",
+     1.06
+    ],
+    [
+     "2026-12-28T22:30",
+     1.38
+    ],
+    [
+     "2026-12-28T23:00",
+     1.73
+    ],
+    [
+     "2026-12-28T23:30",
+     2.09
+    ],
+    [
+     "2026-12-29T00:00",
+     2.43
+    ],
+    [
+     "2026-12-29T00:30",
+     2.76
+    ],
+    [
+     "2026-12-29T01:00",
+     3.06
+    ],
+    [
+     "2026-12-29T01:30",
+     3.34
+    ],
+    [
+     "2026-12-29T02:00",
+     3.57
+    ],
+    [
+     "2026-12-29T02:30",
+     3.76
+    ],
+    [
+     "2026-12-29T03:00",
+     3.87
+    ],
+    [
+     "2026-12-29T03:30",
+     3.89
+    ],
+    [
+     "2026-12-29T04:00",
+     3.81
+    ],
+    [
+     "2026-12-29T04:30",
+     3.61
+    ],
+    [
+     "2026-12-29T05:00",
+     3.32
+    ],
+    [
+     "2026-12-29T05:30",
+     2.94
+    ],
+    [
+     "2026-12-29T06:00",
+     2.52
+    ],
+    [
+     "2026-12-29T06:30",
+     2.09
+    ],
+    [
+     "2026-12-29T07:00",
+     1.7
+    ],
+    [
+     "2026-12-29T07:30",
+     1.39
+    ],
+    [
+     "2026-12-29T08:00",
+     1.17
+    ],
+    [
+     "2026-12-29T08:30",
+     1.07
+    ],
+    [
+     "2026-12-29T09:00",
+     1.08
+    ],
+    [
+     "2026-12-29T09:30",
+     1.21
+    ],
+    [
+     "2026-12-29T10:00",
+     1.42
+    ],
+    [
+     "2026-12-29T10:30",
+     1.71
+    ],
+    [
+     "2026-12-29T11:00",
+     2.04
+    ],
+    [
+     "2026-12-29T11:30",
+     2.38
+    ],
+    [
+     "2026-12-29T12:00",
+     2.72
+    ],
+    [
+     "2026-12-29T12:30",
+     3.05
+    ],
+    [
+     "2026-12-29T13:00",
+     3.35
+    ],
+    [
+     "2026-12-29T13:30",
+     3.62
+    ],
+    [
+     "2026-12-29T14:00",
+     3.86
+    ],
+    [
+     "2026-12-29T14:30",
+     4.07
+    ],
+    [
+     "2026-12-29T15:00",
+     4.22
+    ],
+    [
+     "2026-12-29T15:30",
+     4.29
+    ],
+    [
+     "2026-12-29T16:00",
+     4.27
+    ],
+    [
+     "2026-12-29T16:30",
+     4.13
+    ],
+    [
+     "2026-12-29T17:00",
+     3.89
+    ],
+    [
+     "2026-12-29T17:30",
+     3.54
+    ],
+    [
+     "2026-12-29T18:00",
+     3.11
+    ],
+    [
+     "2026-12-29T18:30",
+     2.63
+    ],
+    [
+     "2026-12-29T19:00",
+     2.14
+    ],
+    [
+     "2026-12-29T19:30",
+     1.68
+    ],
+    [
+     "2026-12-29T20:00",
+     1.29
+    ],
+    [
+     "2026-12-29T20:30",
+     1.0
+    ],
+    [
+     "2026-12-29T21:00",
+     0.82
+    ],
+    [
+     "2026-12-29T21:30",
+     0.77
+    ],
+    [
+     "2026-12-29T22:00",
+     0.82
+    ],
+    [
+     "2026-12-29T22:30",
+     0.97
+    ],
+    [
+     "2026-12-29T23:00",
+     1.2
+    ],
+    [
+     "2026-12-29T23:30",
+     1.48
+    ],
+    [
+     "2026-12-30T00:00",
+     1.78
+    ],
+    [
+     "2026-12-30T00:30",
+     2.09
+    ],
+    [
+     "2026-12-30T01:00",
+     2.4
+    ],
+    [
+     "2026-12-30T01:30",
+     2.69
+    ],
+    [
+     "2026-12-30T02:00",
+     2.96
+    ],
+    [
+     "2026-12-30T02:30",
+     3.22
+    ],
+    [
+     "2026-12-30T03:00",
+     3.44
+    ],
+    [
+     "2026-12-30T03:30",
+     3.61
+    ],
+    [
+     "2026-12-30T04:00",
+     3.71
+    ],
+    [
+     "2026-12-30T04:30",
+     3.72
+    ],
+    [
+     "2026-12-30T05:00",
+     3.64
+    ],
+    [
+     "2026-12-30T05:30",
+     3.45
+    ],
+    [
+     "2026-12-30T06:00",
+     3.18
+    ],
+    [
+     "2026-12-30T06:30",
+     2.85
+    ],
+    [
+     "2026-12-30T07:00",
+     2.48
+    ],
+    [
+     "2026-12-30T07:30",
+     2.11
+    ],
+    [
+     "2026-12-30T08:00",
+     1.78
+    ],
+    [
+     "2026-12-30T08:30",
+     1.51
+    ],
+    [
+     "2026-12-30T09:00",
+     1.34
+    ],
+    [
+     "2026-12-30T09:30",
+     1.25
+    ],
+    [
+     "2026-12-30T10:00",
+     1.27
+    ],
+    [
+     "2026-12-30T10:30",
+     1.38
+    ],
+    [
+     "2026-12-30T11:00",
+     1.57
+    ],
+    [
+     "2026-12-30T11:30",
+     1.81
+    ],
+    [
+     "2026-12-30T12:00",
+     2.09
+    ],
+    [
+     "2026-12-30T12:30",
+     2.38
+    ],
+    [
+     "2026-12-30T13:00",
+     2.67
+    ],
+    [
+     "2026-12-30T13:30",
+     2.96
+    ],
+    [
+     "2026-12-30T14:00",
+     3.22
+    ],
+    [
+     "2026-12-30T14:30",
+     3.47
+    ],
+    [
+     "2026-12-30T15:00",
+     3.7
+    ],
+    [
+     "2026-12-30T15:30",
+     3.9
+    ],
+    [
+     "2026-12-30T16:00",
+     4.03
+    ],
+    [
+     "2026-12-30T16:30",
+     4.1
+    ],
+    [
+     "2026-12-30T17:00",
+     4.07
+    ],
+    [
+     "2026-12-30T17:30",
+     3.95
+    ],
+    [
+     "2026-12-30T18:00",
+     3.73
+    ],
+    [
+     "2026-12-30T18:30",
+     3.42
+    ],
+    [
+     "2026-12-30T19:00",
+     3.03
+    ],
+    [
+     "2026-12-30T19:30",
+     2.61
+    ],
+    [
+     "2026-12-30T20:00",
+     2.18
+    ],
+    [
+     "2026-12-30T20:30",
+     1.79
+    ],
+    [
+     "2026-12-30T21:00",
+     1.45
+    ],
+    [
+     "2026-12-30T21:30",
+     1.2
+    ],
+    [
+     "2026-12-30T22:00",
+     1.04
+    ],
+    [
+     "2026-12-30T22:30",
+     0.99
+    ],
+    [
+     "2026-12-30T23:00",
+     1.03
+    ],
+    [
+     "2026-12-30T23:30",
+     1.15
+    ],
+    [
+     "2026-12-31T00:00",
+     1.34
+    ],
+    [
+     "2026-12-31T00:30",
+     1.57
+    ],
+    [
+     "2026-12-31T01:00",
+     1.83
+    ],
+    [
+     "2026-12-31T01:30",
+     2.09
+    ],
+    [
+     "2026-12-31T02:00",
+     2.35
+    ],
+    [
+     "2026-12-31T02:30",
+     2.61
+    ],
+    [
+     "2026-12-31T03:00",
+     2.87
+    ],
+    [
+     "2026-12-31T03:30",
+     3.1
+    ],
+    [
+     "2026-12-31T04:00",
+     3.31
+    ],
+    [
+     "2026-12-31T04:30",
+     3.46
+    ],
+    [
+     "2026-12-31T05:00",
+     3.56
+    ],
+    [
+     "2026-12-31T05:30",
+     3.57
+    ],
+    [
+     "2026-12-31T06:00",
+     3.5
+    ],
+    [
+     "2026-12-31T06:30",
+     3.35
+    ],
+    [
+     "2026-12-31T07:00",
+     3.12
+    ],
+    [
+     "2026-12-31T07:30",
+     2.83
+    ],
+    [
+     "2026-12-31T08:00",
+     2.52
+    ],
+    [
+     "2026-12-31T08:30",
+     2.2
+    ],
+    [
+     "2026-12-31T09:00",
+     1.92
+    ],
+    [
+     "2026-12-31T09:30",
+     1.68
+    ],
+    [
+     "2026-12-31T10:00",
+     1.52
+    ],
+    [
+     "2026-12-31T10:30",
+     1.44
+    ],
+    [
+     "2026-12-31T11:00",
+     1.44
+    ],
+    [
+     "2026-12-31T11:30",
+     1.52
+    ],
+    [
+     "2026-12-31T12:00",
+     1.66
+    ],
+    [
+     "2026-12-31T12:30",
+     1.85
+    ],
+    [
+     "2026-12-31T13:00",
+     2.08
+    ],
+    [
+     "2026-12-31T13:30",
+     2.33
+    ],
+    [
+     "2026-12-31T14:00",
+     2.57
+    ],
+    [
+     "2026-12-31T14:30",
+     2.82
+    ],
+    [
+     "2026-12-31T15:00",
+     3.06
+    ],
+    [
+     "2026-12-31T15:30",
+     3.29
+    ],
+    [
+     "2026-12-31T16:00",
+     3.51
+    ],
+    [
+     "2026-12-31T16:30",
+     3.69
+    ],
+    [
+     "2026-12-31T17:00",
+     3.82
+    ],
+    [
+     "2026-12-31T17:30",
+     3.89
+    ],
+    [
+     "2026-12-31T18:00",
+     3.88
+    ],
+    [
+     "2026-12-31T18:30",
+     3.78
+    ],
+    [
+     "2026-12-31T19:00",
+     3.59
+    ],
+    [
+     "2026-12-31T19:30",
+     3.33
+    ],
+    [
+     "2026-12-31T20:00",
+     3.0
+    ],
+    [
+     "2026-12-31T20:30",
+     2.64
+    ],
+    [
+     "2026-12-31T21:00",
+     2.27
+    ],
+    [
+     "2026-12-31T21:30",
+     1.92
+    ],
+    [
+     "2026-12-31T22:00",
+     1.62
+    ],
+    [
+     "2026-12-31T22:30",
+     1.4
+    ],
+    [
+     "2026-12-31T23:00",
+     1.25
+    ],
+    [
+     "2026-12-31T23:30",
+     1.19
+    ],
+    [
+     "2027-01-01T00:00",
+     1.21
+    ],
+    [
+     "2027-01-01T00:30",
+     1.3
+    ],
+    [
+     "2027-01-01T01:00",
+     1.45
+    ],
+    [
+     "2027-01-01T01:30",
+     1.64
+    ],
+    [
+     "2027-01-01T02:00",
+     1.86
+    ],
+    [
+     "2027-01-01T02:30",
+     2.09
+    ],
+    [
+     "2027-01-01T03:00",
+     2.32
+    ],
+    [
+     "2027-01-01T03:30",
+     2.56
+    ],
+    [
+     "2027-01-01T04:00",
+     2.79
+    ],
+    [
+     "2027-01-01T04:30",
+     3.02
+    ],
+    [
+     "2027-01-01T05:00",
+     3.21
+    ],
+    [
+     "2027-01-01T05:30",
+     3.37
+    ],
+    [
+     "2027-01-01T06:00",
+     3.46
+    ],
+    [
+     "2027-01-01T06:30",
+     3.49
+    ],
+    [
+     "2027-01-01T07:00",
+     3.44
+    ],
+    [
+     "2027-01-01T07:30",
+     3.32
+    ],
+    [
+     "2027-01-01T08:00",
+     3.13
+    ],
+    [
+     "2027-01-01T08:30",
+     2.88
+    ],
+    [
+     "2027-01-01T09:00",
+     2.6
+    ],
+    [
+     "2027-01-01T09:30",
+     2.32
+    ],
+    [
+     "2027-01-01T10:00",
+     2.06
+    ],
+    [
+     "2027-01-01T10:30",
+     1.84
+    ],
+    [
+     "2027-01-01T11:00",
+     1.68
+    ],
+    [
+     "2027-01-01T11:30",
+     1.58
+    ],
+    [
+     "2027-01-01T12:00",
+     1.55
+    ],
+    [
+     "2027-01-01T12:30",
+     1.59
+    ],
+    [
+     "2027-01-01T13:00",
+     1.7
+    ],
+    [
+     "2027-01-01T13:30",
+     1.84
+    ],
+    [
+     "2027-01-01T14:00",
+     2.03
+    ],
+    [
+     "2027-01-01T14:30",
+     2.23
+    ],
+    [
+     "2027-01-01T15:00",
+     2.45
+    ],
+    [
+     "2027-01-01T15:30",
+     2.67
+    ],
+    [
+     "2027-01-01T16:00",
+     2.89
+    ],
+    [
+     "2027-01-01T16:30",
+     3.11
+    ],
+    [
+     "2027-01-01T17:00",
+     3.31
+    ],
+    [
+     "2027-01-01T17:30",
+     3.49
+    ],
+    [
+     "2027-01-01T18:00",
+     3.63
+    ],
+    [
+     "2027-01-01T18:30",
+     3.71
+    ],
+    [
+     "2027-01-01T19:00",
+     3.72
+    ],
+    [
+     "2027-01-01T19:30",
+     3.65
+    ],
+    [
+     "2027-01-01T20:00",
+     3.5
+    ],
+    [
+     "2027-01-01T20:30",
+     3.28
+    ],
+    [
+     "2027-01-01T21:00",
+     3.0
+    ],
+    [
+     "2027-01-01T21:30",
+     2.69
+    ],
+    [
+     "2027-01-01T22:00",
+     2.36
+    ],
+    [
+     "2027-01-01T22:30",
+     2.04
+    ],
+    [
+     "2027-01-01T23:00",
+     1.77
+    ],
+    [
+     "2027-01-01T23:30",
+     1.56
+    ],
+    [
+     "2027-01-02T00:00",
+     1.41
+    ],
+    [
+     "2027-01-02T00:30",
+     1.34
+    ],
+    [
+     "2027-01-02T01:00",
+     1.34
+    ],
+    [
+     "2027-01-02T01:30",
+     1.41
+    ],
+    [
+     "2027-01-02T02:00",
+     1.53
+    ],
+    [
+     "2027-01-02T02:30",
+     1.69
+    ],
+    [
+     "2027-01-02T03:00",
+     1.89
+    ]
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T08:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T15:35",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T21:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T09:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:35",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T05:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T10:45",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T17:40",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:35",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T06:25",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:55",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T18:45",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:45",
+     "kind": "low"
+    }
+   ]
+  },
+  "Wicklow_MODELLED": {
+   "name": "Wicklow",
+   "levels": [
+    [
+     "2026-12-28T21:00",
+     0.36
+    ],
+    [
+     "2026-12-28T21:30",
+     0.44
+    ],
+    [
+     "2026-12-28T22:00",
+     0.57
+    ],
+    [
+     "2026-12-28T22:30",
+     0.74
+    ],
+    [
+     "2026-12-28T23:00",
+     0.94
+    ],
+    [
+     "2026-12-28T23:30",
+     1.16
+    ],
+    [
+     "2026-12-29T00:00",
+     1.38
+    ],
+    [
+     "2026-12-29T00:30",
+     1.61
+    ],
+    [
+     "2026-12-29T01:00",
+     1.84
+    ],
+    [
+     "2026-12-29T01:30",
+     2.04
+    ],
+    [
+     "2026-12-29T02:00",
+     2.22
+    ],
+    [
+     "2026-12-29T02:30",
+     2.35
+    ],
+    [
+     "2026-12-29T03:00",
+     2.43
+    ],
+    [
+     "2026-12-29T03:30",
+     2.43
+    ],
+    [
+     "2026-12-29T04:00",
+     2.37
+    ],
+    [
+     "2026-12-29T04:30",
+     2.23
+    ],
+    [
+     "2026-12-29T05:00",
+     2.03
+    ],
+    [
+     "2026-12-29T05:30",
+     1.79
+    ],
+    [
+     "2026-12-29T06:00",
+     1.52
+    ],
+    [
+     "2026-12-29T06:30",
+     1.26
+    ],
+    [
+     "2026-12-29T07:00",
+     1.03
+    ],
+    [
+     "2026-12-29T07:30",
+     0.85
+    ],
+    [
+     "2026-12-29T08:00",
+     0.73
+    ],
+    [
+     "2026-12-29T08:30",
+     0.68
+    ],
+    [
+     "2026-12-29T09:00",
+     0.69
+    ],
+    [
+     "2026-12-29T09:30",
+     0.77
+    ],
+    [
+     "2026-12-29T10:00",
+     0.89
+    ],
+    [
+     "2026-12-29T10:30",
+     1.06
+    ],
+    [
+     "2026-12-29T11:00",
+     1.25
+    ],
+    [
+     "2026-12-29T11:30",
+     1.47
+    ],
+    [
+     "2026-12-29T12:00",
+     1.69
+    ],
+    [
+     "2026-12-29T12:30",
+     1.92
+    ],
+    [
+     "2026-12-29T13:00",
+     2.14
+    ],
+    [
+     "2026-12-29T13:30",
+     2.35
+    ],
+    [
+     "2026-12-29T14:00",
+     2.54
+    ],
+    [
+     "2026-12-29T14:30",
+     2.68
+    ],
+    [
+     "2026-12-29T15:00",
+     2.77
+    ],
+    [
+     "2026-12-29T15:30",
+     2.79
+    ],
+    [
+     "2026-12-29T16:00",
+     2.74
+    ],
+    [
+     "2026-12-29T16:30",
+     2.62
+    ],
+    [
+     "2026-12-29T17:00",
+     2.42
+    ],
+    [
+     "2026-12-29T17:30",
+     2.17
+    ],
+    [
+     "2026-12-29T18:00",
+     1.87
+    ],
+    [
+     "2026-12-29T18:30",
+     1.56
+    ],
+    [
+     "2026-12-29T19:00",
+     1.26
+    ],
+    [
+     "2026-12-29T19:30",
+     0.98
+    ],
+    [
+     "2026-12-29T20:00",
+     0.75
+    ],
+    [
+     "2026-12-29T20:30",
+     0.58
+    ],
+    [
+     "2026-12-29T21:00",
+     0.48
+    ],
+    [
+     "2026-12-29T21:30",
+     0.45
+    ],
+    [
+     "2026-12-29T22:00",
+     0.47
+    ],
+    [
+     "2026-12-29T22:30",
+     0.55
+    ],
+    [
+     "2026-12-29T23:00",
+     0.67
+    ],
+    [
+     "2026-12-29T23:30",
+     0.82
+    ],
+    [
+     "2026-12-30T00:00",
+     1.0
+    ],
+    [
+     "2026-12-30T00:30",
+     1.2
+    ],
+    [
+     "2026-12-30T01:00",
+     1.41
+    ],
+    [
+     "2026-12-30T01:30",
+     1.62
+    ],
+    [
+     "2026-12-30T02:00",
+     1.83
+    ],
+    [
+     "2026-12-30T02:30",
+     2.02
+    ],
+    [
+     "2026-12-30T03:00",
+     2.17
+    ],
+    [
+     "2026-12-30T03:30",
+     2.28
+    ],
+    [
+     "2026-12-30T04:00",
+     2.33
+    ],
+    [
+     "2026-12-30T04:30",
+     2.32
+    ],
+    [
+     "2026-12-30T05:00",
+     2.25
+    ],
+    [
+     "2026-12-30T05:30",
+     2.11
+    ],
+    [
+     "2026-12-30T06:00",
+     1.92
+    ],
+    [
+     "2026-12-30T06:30",
+     1.7
+    ],
+    [
+     "2026-12-30T07:00",
+     1.47
+    ],
+    [
+     "2026-12-30T07:30",
+     1.24
+    ],
+    [
+     "2026-12-30T08:00",
+     1.05
+    ],
+    [
+     "2026-12-30T08:30",
+     0.9
+    ],
+    [
+     "2026-12-30T09:00",
+     0.81
+    ],
+    [
+     "2026-12-30T09:30",
+     0.77
+    ],
+    [
+     "2026-12-30T10:00",
+     0.79
+    ],
+    [
+     "2026-12-30T10:30",
+     0.85
+    ],
+    [
+     "2026-12-30T11:00",
+     0.96
+    ],
+    [
+     "2026-12-30T11:30",
+     1.11
+    ],
+    [
+     "2026-12-30T12:00",
+     1.28
+    ],
+    [
+     "2026-12-30T12:30",
+     1.47
+    ],
+    [
+     "2026-12-30T13:00",
+     1.68
+    ],
+    [
+     "2026-12-30T13:30",
+     1.88
+    ],
+    [
+     "2026-12-30T14:00",
+     2.09
+    ],
+    [
+     "2026-12-30T14:30",
+     2.27
+    ],
+    [
+     "2026-12-30T15:00",
+     2.44
+    ],
+    [
+     "2026-12-30T15:30",
+     2.56
+    ],
+    [
+     "2026-12-30T16:00",
+     2.63
+    ],
+    [
+     "2026-12-30T16:30",
+     2.64
+    ],
+    [
+     "2026-12-30T17:00",
+     2.58
+    ],
+    [
+     "2026-12-30T17:30",
+     2.46
+    ],
+    [
+     "2026-12-30T18:00",
+     2.27
+    ],
+    [
+     "2026-12-30T18:30",
+     2.04
+    ],
+    [
+     "2026-12-30T19:00",
+     1.78
+    ],
+    [
+     "2026-12-30T19:30",
+     1.51
+    ],
+    [
+     "2026-12-30T20:00",
+     1.25
+    ],
+    [
+     "2026-12-30T20:30",
+     1.01
+    ],
+    [
+     "2026-12-30T21:00",
+     0.82
+    ],
+    [
+     "2026-12-30T21:30",
+     0.68
+    ],
+    [
+     "2026-12-30T22:00",
+     0.59
+    ],
+    [
+     "2026-12-30T22:30",
+     0.56
+    ],
+    [
+     "2026-12-30T23:00",
+     0.58
+    ],
+    [
+     "2026-12-30T23:30",
+     0.65
+    ],
+    [
+     "2026-12-31T00:00",
+     0.75
+    ],
+    [
+     "2026-12-31T00:30",
+     0.89
+    ],
+    [
+     "2026-12-31T01:00",
+     1.05
+    ],
+    [
+     "2026-12-31T01:30",
+     1.24
+    ],
+    [
+     "2026-12-31T02:00",
+     1.43
+    ],
+    [
+     "2026-12-31T02:30",
+     1.63
+    ],
+    [
+     "2026-12-31T03:00",
+     1.82
+    ],
+    [
+     "2026-12-31T03:30",
+     1.99
+    ],
+    [
+     "2026-12-31T04:00",
+     2.13
+    ],
+    [
+     "2026-12-31T04:30",
+     2.22
+    ],
+    [
+     "2026-12-31T05:00",
+     2.26
+    ],
+    [
+     "2026-12-31T05:30",
+     2.24
+    ],
+    [
+     "2026-12-31T06:00",
+     2.17
+    ],
+    [
+     "2026-12-31T06:30",
+     2.04
+    ],
+    [
+     "2026-12-31T07:00",
+     1.87
+    ],
+    [
+     "2026-12-31T07:30",
+     1.68
+    ],
+    [
+     "2026-12-31T08:00",
+     1.48
+    ],
+    [
+     "2026-12-31T08:30",
+     1.29
+    ],
+    [
+     "2026-12-31T09:00",
+     1.12
+    ],
+    [
+     "2026-12-31T09:30",
+     0.99
+    ],
+    [
+     "2026-12-31T10:00",
+     0.9
+    ],
+    [
+     "2026-12-31T10:30",
+     0.86
+    ],
+    [
+     "2026-12-31T11:00",
+     0.86
+    ],
+    [
+     "2026-12-31T11:30",
+     0.91
+    ],
+    [
+     "2026-12-31T12:00",
+     1.0
+    ],
+    [
+     "2026-12-31T12:30",
+     1.12
+    ],
+    [
+     "2026-12-31T13:00",
+     1.27
+    ],
+    [
+     "2026-12-31T13:30",
+     1.44
+    ],
+    [
+     "2026-12-31T14:00",
+     1.62
+    ],
+    [
+     "2026-12-31T14:30",
+     1.81
+    ],
+    [
+     "2026-12-31T15:00",
+     2.0
+    ],
+    [
+     "2026-12-31T15:30",
+     2.17
+    ],
+    [
+     "2026-12-31T16:00",
+     2.32
+    ],
+    [
+     "2026-12-31T16:30",
+     2.43
+    ],
+    [
+     "2026-12-31T17:00",
+     2.49
+    ],
+    [
+     "2026-12-31T17:30",
+     2.49
+    ],
+    [
+     "2026-12-31T18:00",
+     2.44
+    ],
+    [
+     "2026-12-31T18:30",
+     2.33
+    ],
+    [
+     "2026-12-31T19:00",
+     2.17
+    ],
+    [
+     "2026-12-31T19:30",
+     1.98
+    ],
+    [
+     "2026-12-31T20:00",
+     1.75
+    ],
+    [
+     "2026-12-31T20:30",
+     1.52
+    ],
+    [
+     "2026-12-31T21:00",
+     1.29
+    ],
+    [
+     "2026-12-31T21:30",
+     1.09
+    ],
+    [
+     "2026-12-31T22:00",
+     0.92
+    ],
+    [
+     "2026-12-31T22:30",
+     0.79
+    ],
+    [
+     "2026-12-31T23:00",
+     0.71
+    ],
+    [
+     "2026-12-31T23:30",
+     0.67
+    ],
+    [
+     "2027-01-01T00:00",
+     0.68
+    ],
+    [
+     "2027-01-01T00:30",
+     0.74
+    ],
+    [
+     "2027-01-01T01:00",
+     0.83
+    ],
+    [
+     "2027-01-01T01:30",
+     0.95
+    ],
+    [
+     "2027-01-01T02:00",
+     1.11
+    ],
+    [
+     "2027-01-01T02:30",
+     1.28
+    ],
+    [
+     "2027-01-01T03:00",
+     1.46
+    ],
+    [
+     "2027-01-01T03:30",
+     1.65
+    ],
+    [
+     "2027-01-01T04:00",
+     1.83
+    ],
+    [
+     "2027-01-01T04:30",
+     1.98
+    ],
+    [
+     "2027-01-01T05:00",
+     2.11
+    ],
+    [
+     "2027-01-01T05:30",
+     2.2
+    ],
+    [
+     "2027-01-01T06:00",
+     2.23
+    ],
+    [
+     "2027-01-01T06:30",
+     2.22
+    ],
+    [
+     "2027-01-01T07:00",
+     2.15
+    ],
+    [
+     "2027-01-01T07:30",
+     2.04
+    ],
+    [
+     "2027-01-01T08:00",
+     1.9
+    ],
+    [
+     "2027-01-01T08:30",
+     1.73
+    ],
+    [
+     "2027-01-01T09:00",
+     1.55
+    ],
+    [
+     "2027-01-01T09:30",
+     1.37
+    ],
+    [
+     "2027-01-01T10:00",
+     1.21
+    ],
+    [
+     "2027-01-01T10:30",
+     1.08
+    ],
+    [
+     "2027-01-01T11:00",
+     0.98
+    ],
+    [
+     "2027-01-01T11:30",
+     0.93
+    ],
+    [
+     "2027-01-01T12:00",
+     0.91
+    ],
+    [
+     "2027-01-01T12:30",
+     0.94
+    ],
+    [
+     "2027-01-01T13:00",
+     1.0
+    ],
+    [
+     "2027-01-01T13:30",
+     1.1
+    ],
+    [
+     "2027-01-01T14:00",
+     1.23
+    ],
+    [
+     "2027-01-01T14:30",
+     1.38
+    ],
+    [
+     "2027-01-01T15:00",
+     1.55
+    ],
+    [
+     "2027-01-01T15:30",
+     1.73
+    ],
+    [
+     "2027-01-01T16:00",
+     1.9
+    ],
+    [
+     "2027-01-01T16:30",
+     2.06
+    ],
+    [
+     "2027-01-01T17:00",
+     2.2
+    ],
+    [
+     "2027-01-01T17:30",
+     2.3
+    ],
+    [
+     "2027-01-01T18:00",
+     2.37
+    ],
+    [
+     "2027-01-01T18:30",
+     2.38
+    ],
+    [
+     "2027-01-01T19:00",
+     2.35
+    ],
+    [
+     "2027-01-01T19:30",
+     2.26
+    ],
+    [
+     "2027-01-01T20:00",
+     2.13
+    ],
+    [
+     "2027-01-01T20:30",
+     1.97
+    ],
+    [
+     "2027-01-01T21:00",
+     1.77
+    ],
+    [
+     "2027-01-01T21:30",
+     1.57
+    ],
+    [
+     "2027-01-01T22:00",
+     1.37
+    ],
+    [
+     "2027-01-01T22:30",
+     1.18
+    ],
+    [
+     "2027-01-01T23:00",
+     1.02
+    ],
+    [
+     "2027-01-01T23:30",
+     0.89
+    ],
+    [
+     "2027-01-02T00:00",
+     0.8
+    ],
+    [
+     "2027-01-02T00:30",
+     0.76
+    ],
+    [
+     "2027-01-02T01:00",
+     0.76
+    ],
+    [
+     "2027-01-02T01:30",
+     0.81
+    ],
+    [
+     "2027-01-02T02:00",
+     0.9
+    ],
+    [
+     "2027-01-02T02:30",
+     1.02
+    ],
+    [
+     "2027-01-02T03:00",
+     1.16
+    ]
+   ],
+   "tides": [
+    {
+     "time": "2026-12-29T03:15",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T08:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-29T15:25",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-29T21:30",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T04:10",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T09:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-30T16:20",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-30T22:35",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T05:05",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T10:40",
+     "kind": "low"
+    },
+    {
+     "time": "2026-12-31T17:15",
+     "kind": "high"
+    },
+    {
+     "time": "2026-12-31T23:35",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T06:05",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-01T11:55",
+     "kind": "low"
+    },
+    {
+     "time": "2027-01-01T18:25",
+     "kind": "high"
+    },
+    {
+     "time": "2027-01-02T00:45",
+     "kind": "low"
+    }
+   ]
+  }
+ }
+}
